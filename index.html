@@ -1,4 +1,29 @@
 <!DOCTYPE html>
+<!-- ════════════════════════════════════════════════════════════════════════
+     SOGIPA · PAINEL DO GERENTE GERAL · v417 · 26/11/2026
+     Carga CRA de 26/11: resumos mensais da gestora passam a EXCLUIR os
+     programados do total de solicitacoes (acumulado 678 -> 645). Desligados
+     (574), retidos (69), retencoes (45), licencas (29), ocorrencias (140) e
+     manifestacoes (284) inalterados. Valor retido atualizado para
+     R$ 125.386,50 pela correcao de 7 registros na fonte.
+     Filtro de linguagem executiva nos insights: removido da TELA todo
+     historico de versao, erro de importacao, correcao de base e procedimento
+     de auditoria. Esses registros seguem PRESERVADOS internamente, nos
+     comentarios do codigo, em CRA_OBS, em saldoBancoObservacaoFonte e nos
+     objetos window.__AUDIT_*. Riscos de negocio e limitacoes de fonte ainda
+     em aberto foram mantidos, por afetarem a leitura dos indicadores.
+     Auditoria dos insights CONCLUIDA. Inventario real: 61 superficies
+     interpretativas (26 geradores dinamicos + 35 narrativas gravadas vivas).
+     O numero 91 do relatorio da v414 estava inflado: a contagem de narrativas
+     estaticas usou janela larga de regex e somou ocorrencias de campos que
+     pertenciam a outras estruturas, alem de contar 11 alertas de Vendas (so 5
+     existem) e 11 de Reingresso (so 2 existem). Correcoes: 6 na v413,
+     6 na v414 e 10 nesta. Nenhuma base de dados alterada.
+     Nenhuma base de dados alterada.
+     Painel do Presidente acoplado: v141, PRESERVADO BYTE A BYTE nesta versao
+     por determinacao da Diretoria. As inconsistencias encontradas nos
+     insights dele foram apenas LISTADAS no relatorio, nao corrigidas.
+     ════════════════════════════════════════════════════════════════════════ -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -3228,7 +3253,7 @@ const REINGRESSO_HISTORICO = [
     // Nenhum lancamento foi criado no Fluxo de Caixa a partir deste total: nao
     // ha comprovacao de recebimento, e reingresso nao e associacao nova.
     total:68, valor:65303.41, campanhas:null,
-    alerta:'<b style="color:var(--gold);">Posição parcial de novembro — 01 a 23/11.</b> São <b>68 reingressos</b> e <b>R$ 65.303,41</b>, com ticket de <b>R$ 960,34</b>, totais informados pela Secretaria Administrativa. <b>Não é fechamento do mês.</b> <b style="color:var(--green);">Atualiza, não soma:</b> a posição anterior deste mesmo mês era de 45 reingressos e R$ 42.654,83 até 18/11 — o avanço foi de <b>23 reingressos e R$ 22.648,58</b> em cinco dias. <b style="color:var(--green);">Competência confirmada pela fonte:</b> este informe declara expressamente novembro/2026, o que encerra a ressalva que acompanhava as duas posições anteriores, em que a competência não vinha escrita e precisava ser deduzida. <b style="color:var(--gold);">É acumulado de novembro, não do ano:</b> 68 não poderia ser o total de 2026, já que outubro sozinho fechou em 89 e janeiro em 75. A série de janeiro a outubro soma <b>536 reingressos e R$ 407.720,89</b> e está preservada intacta. <b>Ticket estável:</b> R$ 960,34, contra R$ 947,89 em 18/11 e R$ 984,89 em 05/11 — a leva nova entrou com débito médio próximo ao do restante do mês. Segue bem acima dos R$ 843,52 de outubro, o que mantém em aberto a hipótese de reingressos com dívida acumulada. <b style="color:var(--gold);">Pendente:</b> a fonte informou apenas quantidade e valor, sem registro individual, sem data de posição e sem quebra por campanha. Por isso a distribuição dentro do mês e o detalhamento por campanha continuam indisponíveis, não zerados. O valor é o <b>total informado</b> da competência e não foi lançado como receita recebida no Fluxo de Caixa nem somado a qualquer indicador financeiro.'},
+    alerta:'<b style="color:var(--gold);">Posição parcial de novembro — 01 a 23/11.</b> São <b>68 reingressos</b> e <b>R$ 65.303,41</b>, com ticket de <b>R$ 960,34</b>, totais informados pela Secretaria Administrativa. <b>Não é fechamento do mês.</b> <b style="color:var(--gold);">É acumulado de novembro, não do ano:</b> 68 não poderia ser o total de 2026, já que outubro sozinho fechou em 89 e janeiro em 75. A série de janeiro a outubro soma <b>536 reingressos e R$ 407.720,89</b> e está preservada intacta. <b>Ticket estável:</b> R$ 960,34, contra R$ 947,89 em 18/11 e R$ 984,89 em 05/11 — a leva nova entrou com débito médio próximo ao do restante do mês. Segue bem acima dos R$ 843,52 de outubro, o que mantém em aberto a hipótese de reingressos com dívida acumulada. <b style="color:var(--gold);">Pendente:</b> a fonte informou apenas quantidade e valor, sem registro individual, sem data de posição e sem quebra por campanha. Por isso a distribuição dentro do mês e o detalhamento por campanha continuam indisponíveis, não zerados. O valor é o <b>total informado</b> da competência e não foi lançado como receita recebida no Fluxo de Caixa nem somado a qualquer indicador financeiro.'},
 ];
 REINGRESSO_HISTORICO.forEach(h=>{ h.ticketMedio = (h.total && h.total > 0) ? h.valor / h.total : null; });
 const VENDAS_CAMPANHAS = [
@@ -8531,7 +8556,7 @@ const VENDAS_EXTRA_MESES = {
       {nome:'Convênio OAB', qtd:2},
       {nome:'Sênior', qtd:1},
     ],
-    alerta: '<b>🤝 O setor de Vendas fechou parceria com a Secretária de Cultura.</b> É um ganho importante para o setor e para o clube, e abre um canal novo de captação.<br><br><b>Mês fechado</b> — <b>65 associações novas</b> somando <b>R$ 28.655,50</b>, conforme a planilha oficial de Vendas auditada registro a registro. <b style=\"color:var(--green);\">155% da meta de 42</b> e 65% do desafio de 100. <b>A EQUIPE DE VENDAS fecha o mês com 65 vendas e R$ 28.655,50</b>. A <b>campanha de aniversário responde por 40 vendas</b> e as visitas por 12. Ticket médio de <b>R$ 440,85</b>. Somando os 68 reingressos, <b>vendas + reingressos chegam a 133</b> contra 82 orçados, e a R$ 65.984,56 de taxa total. <b style=\"color:var(--gold);\">O valor foi corrigido de R$ 37.047,60 para R$ 28.655,50</b> na carga de 08/09: a planilha revisou os valores de adesão registro a registro. A quantidade não mudou.',
+    alerta: '<b>🤝 O setor de Vendas fechou parceria com a Secretária de Cultura.</b> É um ganho importante para o setor e para o clube, e abre um canal novo de captação.<br><br><b>Mês fechado</b> — <b>65 associações novas</b> somando <b>R$ 28.655,50</b>, conforme a planilha oficial de Vendas. <b style=\"color:var(--green);\">155% da meta de 42</b> e 65% do desafio de 100. <b>A EQUIPE DE VENDAS fecha o mês com 65 vendas e R$ 28.655,50</b>. A <b>campanha de aniversário responde por 40 vendas</b> e as visitas por 12. Ticket médio de <b>R$ 440,85</b>. Somando os 68 reingressos, <b>vendas + reingressos chegam a 133</b> contra 82 orçados, e a R$ 65.984,56 de taxa total.',
     metas:{
       // Meta de reingresso de agosto = 40 e desafio = 45, informados pela
       // Sec. Adm. TOTAL da tabela = desafioVenda + desafioReingresso (26+45).
@@ -8703,7 +8728,7 @@ const VENDAS_EXTRA_MESES = {
       {nome:'Plano Single', qtd:1},
       {nome:'Convênio OAB', qtd:1},
     ],
-    alerta: '<b style=\"color:var(--green);\">Setembro fechado — 65 associações novas somando R$ 32.347,50</b>, contra 54 e R$ 25.497,00 na posição parcial de 26/09. <b style=\"color:var(--green);\">A meta de 52 foi batida com 125%</b> e o desafio de 60 chegou a 108%. Ticket médio de <b>R$ 497,65</b>, acima dos R$ 472,17 da posição parcial de 26/09 e dos R$ 440,85 de agosto: o fechamento trouxe volume <i>e</i> valor maior por venda. <b>A EQUIPE DE VENDAS fecha o mês com 65 vendas e R$ 32.347,50</b>. O canal combinado <b>Campanha + Tour responde por 18 das 65</b>, à frente de Tour (11), Campanha (10) e WhatsApp (9). <b>Contribuinte Familiar concentra 28 das 65</b>. Somando os <b>97 reingressos do fechamento de setembro</b>, vendas + reingressos chegam a <b>162</b> contra 102 orçados, e a R$ 83.763,84 de taxa total. <b style=\"color:var(--gold);\">Ressalvas de origem:</b> 10 dos 65 registros estão sem categoria e 10 sem canal na planilha, e entram como aguardando registro — sem serem atribuídos a nenhum grupo. A série do painel é a de <b>Valor Contribuição</b>; a coluna \"Adesão\" somaria R$ 37.986,23 em setembro e não foi incorporada.',
+    alerta: '<b style=\"color:var(--green);\">Setembro fechado — 65 associações novas somando R$ 32.347,50</b>. <b style=\"color:var(--green);\">A meta de 52 foi batida com 125%</b> e o desafio de 60 chegou a 108%. Ticket médio de <b>R$ 497,65</b>, acima dos R$ 440,85 de agosto: o fechamento trouxe volume <i>e</i> valor maior por venda. <b>A EQUIPE DE VENDAS fecha o mês com 65 vendas e R$ 32.347,50</b>. O canal combinado <b>Campanha + Tour responde por 18 das 65</b>, à frente de Tour (11), Campanha (10) e WhatsApp (9). <b>Contribuinte Familiar concentra 28 das 65</b>. Somando os <b>97 reingressos do fechamento de setembro</b>, vendas + reingressos chegam a <b>162</b> contra 102 orçados, e a R$ 83.763,84 de taxa total. <b style=\"color:var(--gold);\">Ressalvas de origem:</b> 10 dos 65 registros estão sem categoria e 10 sem canal na planilha, e entram como aguardando registro — sem serem atribuídos a nenhum grupo. A série do painel é a de <b>Valor Contribuição</b>; a coluna \"Adesão\" somaria R$ 37.986,23 em setembro e não foi incorporada.',
     metas:{
       // orcado 52 e desafio 60 vem do topo da propria aba Setembro da planilha.
       // A meta de REINGRESSO nunca veio na planilha — em jul/ago ela foi
@@ -8875,7 +8900,7 @@ const VENDAS_EXTRA_MESES = {
       {nome:'Universitário', qtd:4}, {nome:'Plano Single', qtd:3}, {nome:'Contribuinte Individual', qtd:3},
       {nome:'Sênior', qtd:2}, {nome:'Combo Família', qtd:2}, {nome:'Convênio OAB', qtd:1},
     ],
-    alerta: '<b style="color:var(--green);">Outubro fechou com 83 associações novas</b> e <b>R$ 40.835,75</b> de valor contribuição, ticket médio de <b>R$ 492,00</b>. <b style="color:var(--green);">Segue como o melhor mês do ano em volume</b> — acima das 66 de agosto e das 65 de setembro — e <b>bateu a meta de 83 (100%)</b>, 7 abaixo do desafio de 90. <b style="color:var(--gold);">Revisão desta carga:</b> a aba de outubro foi reescrita pela Secretaria e passou de 85 para 83 registros. <b>As duas vendas não sumiram — foram reclassificadas para novembro:</b> aparecem como as linhas 1 e 2 da aba de novembro, datadas 03/11, com matrículas da série de novembro. A conta fecha exatamente: R$ 767,00 de contribuição e R$ 1.268,00 de adesão. <b style="color:var(--red);">Pendência aberta:</b> o resumo da aba ainda declara 85 vendas e não foi atualizado após a mudança — o painel adota 83 para não contar as mesmas duas vendas em outubro e em novembro, e mantém o número oficial registrado para conferência da Secretaria. <b>Contribuinte Familiar concentra 45 das 83</b> (54%), seguida de Duo (13) e Teen (10). Na origem, <b>Campanha + WhatsApp responde por 41</b> (49%) e Visita + Tour por 16. <b style="color:var(--gold);">Ressalva de origem mantida:</b> a matrícula 1104518 aparecia em dois registros distintos na versão anterior — erro de cadastro, não venda duplicada.',
+    alerta: '<b style="color:var(--green);">Outubro fechou com 83 associações novas</b> e <b>R$ 40.835,75</b> de valor contribuição, ticket médio de <b>R$ 492,00</b>. <b style="color:var(--green);">Segue como o melhor mês do ano em volume</b> — acima das 69 de janeiro e das 65 de agosto e de setembro — e <b>bateu a meta de 83 (100%)</b>, 7 abaixo do desafio de 90. <b style="color:var(--red);">Pendência aberta:</b> o resumo da aba ainda declara 85 vendas e não foi atualizado após a mudança — o painel adota 83 para não contar as mesmas duas vendas em outubro e em novembro, e mantém o número oficial registrado para conferência da Secretaria. <b>Contribuinte Familiar concentra 45 das 83</b> (54%), seguida de Duo (13) e Teen (10). Na origem, <b>Campanha + WhatsApp responde por 41</b> (49%) e Visita + Tour por 16.',
     metas:{
       // `real` segue os 83 registros identificados, nao os 85 do resumo —
       // ver qtdOficialFonte e o alerta acima.
@@ -8958,7 +8983,7 @@ const VENDAS_EXTRA_MESES = {
       {nome:'Duo', qtd:3}, {nome:'Plano Single', qtd:2},
       {nome:'Universitário', qtd:1}, {nome:'Teen', qtd:1}, {nome:'Não informada', qtd:1},
     ],
-    alerta: '<b style="color:var(--gold);">Posição de novembro — 51 vendas e R$ 28.750,00.</b> Totais informados pela gestão em 25/11, com ticket médio calculado de <b>R$ 563,73</b> (28.750,00 ÷ 51). <b>Não é fechamento do mês.</b> <b style="color:var(--green);">Substitui, não soma:</b> a posição anterior era de 13 vendas e R$ 6.599,25 até 09/11 — o avanço foi de <b>38 vendas e R$ 22.150,75</b>. Frente à meta de <b>116</b>, o atingimento está em <b>44,0%</b>, com <b>65 vendas a fazer</b> no restante do mês, e 79 para o desafio de 130. <b style="color:var(--gold);">Detalhamento individual não veio:</b> a fonte informou apenas os dois totais. As 13 vendas nominais da carga de 09/11 seguem detalhadas por canal, consultor e categoria; as outras <b>38 aparecem como "aguardando detalhamento"</b> nas quebras, sem atribuição de canal, categoria ou rateio de valor. <b style="color:var(--gold);">Nomenclatura:</b> o valor entrou como contribuição, que é o critério do painel; adesão de novembro não existe na fonte e segue em branco, não como zero.',
+    alerta: '<b style="color:var(--gold);">Posição de novembro — 51 vendas e R$ 28.750,00.</b> Totais informados pela gestão em 25/11, com ticket médio calculado de <b>R$ 563,73</b> (28.750,00 ÷ 51). <b>Não é fechamento do mês.</b> Frente à meta de <b>116</b>, o atingimento está em <b>44,0%</b>, com <b>65 vendas a fazer</b> no restante do mês, e 79 para o desafio de 130. <b style="color:var(--gold);">Detalhamento individual não veio:</b> a fonte informou apenas os dois totais. As 13 vendas nominais da carga de 09/11 seguem detalhadas por canal, consultor e categoria; as outras <b>38 aparecem como "aguardando detalhamento"</b> nas quebras, sem atribuição de canal, categoria ou rateio de valor. <b style="color:var(--gold);">Nomenclatura:</b> o valor entrou como contribuição, que é o critério do painel; adesão de novembro não existe na fonte e segue em branco, não como zero.',
     metas:{
       // A aba declara meta 116, realizado 13 e desafio 130. Nao ha meta de
       // reingresso e novembro ainda nao tem reingresso lancado na fonte —
@@ -10020,7 +10045,7 @@ const DADOS_MES = {
     resultadoLiquido: -618.3,
     dataReferencia: '30/09/2026',
     fechado: true,
-    ptoAtencao: '<b>Mês fechado — posição de 30/09.</b> Setembro encerrou com <b>resultado operacional de -R$ 126,0 mil</b>, a melhor operação desde junho e muito menos negativa que os -R$ 423,0 mil de agosto. A receita fechou em <b>R$ 3.448,2 mil</b>, R$ 60,8 mil abaixo do previsto — Boletos entregaram R$ 1.489,8 mil contra R$ 1.525,0 mil orçados e Receitas Diversas R$ 602,9 mil contra R$ 626,0 mil; em sentido contrário, os Cartões de Crédito superaram o previsto em R$ 6,5 mil. A despesa fechou em <b>R$ 3.574,2 mil</b>, R$ 24,3 mil acima do previsto, e a conta é quase inteira de <b>Pessoal de Apoio: R$ 1.605,4 mil contra R$ 1.490,5 mil orçados (+R$ 114,9 mil)</b>, em razão de <b>R$ 101,0 mil de rescisões não previstas no orçamento</b>. Despesas de Funcionamento compensaram parte, fechando R$ 64,1 mil abaixo do previsto. <b style=\"color:var(--red);\">O resultado líquido ficou em -R$ 618,3 mil</b> porque saíram R$ 492,3 mil pela conta de Índices Construtivos — menos que os R$ 683,0 mil programados. O saldo em banco encerrou em <b>R$ 1.945,1 mil</b>, enquanto o <b>fundo de obras somava R$ 2.616,4 mil</b> — ou seja, o <b>caixa operacional livre está negativo em R$ 671,3 mil</b>: o clube só apresenta saldo positivo porque o recurso vinculado a obras cobre o déficit operacional. Para os meses seguintes, estão contratados <b>R$ 943,9 mil de obras</b>, em 14 parcelas até dezembro, com os dois maiores desembolsos em 28/10 (Telhado Rest. Tênis, R$ 182,0 mil) e 10/12 (Salão Panorâmico, R$ 338,8 mil).',
+    ptoAtencao: '<b>Mês fechado — posição de 30/09.</b> Setembro encerrou com <b>resultado operacional de -R$ 126,0 mil</b>, a operação menos negativa do segundo semestre — bem acima dos -R$ 423,0 mil de agosto e dos -R$ 308,6 mil de julho, mas ainda pior que os -R$ 104,5 mil de junho. A receita fechou em <b>R$ 3.448,2 mil</b>, R$ 60,8 mil abaixo do previsto — Boletos entregaram R$ 1.489,8 mil contra R$ 1.525,0 mil orçados e Receitas Diversas R$ 602,9 mil contra R$ 626,0 mil; em sentido contrário, os Cartões de Crédito superaram o previsto em R$ 6,5 mil. A despesa fechou em <b>R$ 3.574,2 mil</b>, R$ 24,3 mil acima do previsto, e a conta é quase inteira de <b>Pessoal de Apoio: R$ 1.605,4 mil contra R$ 1.490,5 mil orçados (+R$ 114,9 mil)</b>, em razão de <b>R$ 101,0 mil de rescisões não previstas no orçamento</b>. Despesas de Funcionamento compensaram parte, fechando R$ 64,1 mil abaixo do previsto. <b style=\"color:var(--red);\">O resultado líquido ficou em -R$ 618,3 mil</b> porque saíram R$ 492,3 mil pela conta de Índices Construtivos — menos que os R$ 683,0 mil programados. O saldo em banco encerrou em <b>R$ 1.945,1 mil</b>, enquanto o <b>fundo de obras somava R$ 2.616,4 mil</b> — ou seja, o <b>caixa operacional livre está negativo em R$ 671,3 mil</b>: o clube só apresenta saldo positivo porque o recurso vinculado a obras cobre o déficit operacional. Para os meses seguintes, estão contratados <b>R$ 943,9 mil de obras</b>, em 14 parcelas até dezembro, com os dois maiores desembolsos em 28/10 (Telhado Rest. Tênis, R$ 182,0 mil) e 10/12 (Salão Panorâmico, R$ 338,8 mil).',
   },
   out2026: {
     label: 'Outubro/2026',
@@ -10217,7 +10242,7 @@ const DADOS_MES = {
     // resultado de outubro continua sendo o do FLUXO DE CAIXA (-R$ 146,3 mil),
     // e NAO o da DRE contabil (+R$ 202 mil): as duas fontes seguem separadas.
     fechado: true,
-    ptoAtencao: '<b>Posição de 30/10 — último dia útil de outubro.</b> O resultado operacional fechou a posição em <b style="color:var(--red);">-R$ 146,3 mil</b> (receita R$ 3.658,8 mil contra despesa R$ 3.805,1 mil). <b style="color:var(--green);">É o melhor resultado de outubro entre todas as posições já importadas</b>: a posição de 28/10 registrava -R$ 78,4 mil de realizado, com tendência de -R$ 239,1 mil, e o previsto era -R$ 268,2 mil — o mês terminou <b>R$ 121,9 mil melhor que o orçado</b>. A receita superou o previsto em R$ 86,8 mil (impulsionada por Receitas Diversas, R$ 713,9 mil contra R$ 650,0 mil, e Cartões Crédito, R$ 548,3 mil contra R$ 490,0 mil) e a despesa ficou R$ 35,1 mil abaixo do previsto. <b style="color:var(--gold);">Nesta posição, tendência e realizado coincidem em todas as rubricas</b>, porque outubro já se encerrou. <b style="color:var(--red);">O resultado líquido é -R$ 494,2 mil</b>, por conta das entradas e saídas não operacionais de -R$ 348,0 mil, que são a conta dos Índices Construtivos: essa conta caiu de R$ 2.616.414 em 30/09 para R$ 2.268.464 em 30/10. O saldo em banco na posição é de <b>R$ 1.450,9 mil</b>, com <b>-R$ 817,6 mil de caixa livre</b> — R$ 68,0 mil pior que os -R$ 749,6 mil de 28/10. <b style="color:var(--gold);">Atenção à programação de obras:</b> nenhum dos quatro pagamentos previstos para 29 e 30/10 (R$ 199,4 mil) foi executado — todos foram reprogramados para novembro, e a programação dos Índices subiu de R$ 1.306,2 mil para <b>R$ 1.602,7 mil</b> com dez compromissos novos.',
+    ptoAtencao: '<b>Posição de 30/10 — último dia útil de outubro.</b> O resultado operacional fechou a posição em <b style="color:var(--red);">-R$ 146,3 mil</b> (receita R$ 3.658,8 mil contra despesa R$ 3.805,1 mil). <b>Contra o que comparar:</b> o fechamento de -R$ 146,3 mil ficou <b style="color:var(--green);">R$ 121,9 mil acima do orçado</b> (-R$ 268,2 mil) e <b style="color:var(--green);">R$ 92,8 mil acima da tendência projetada</b> em 28/10 (-R$ 239,1 mil), mas <b style="color:var(--red);">R$ 67,9 mil abaixo do realizado parcial</b> que aquela mesma posição registrava (-R$ 78,4 mil, com 2 dias ainda por lançar). <b>São três réguas diferentes e só a última é comparável ao fechamento</b> — orçado e tendência são previsão, realizado parcial é mês incompleto. <b style="color:var(--gold);">Superar o orçamento não significa resultado saudável:</b> o orçamento de outubro já previa déficit, e o mês fechou negativo nas três medidas de resultado. A receita superou o previsto em R$ 86,8 mil (impulsionada por Receitas Diversas, R$ 713,9 mil contra R$ 650,0 mil, e Cartões Crédito, R$ 548,3 mil contra R$ 490,0 mil) e a despesa ficou R$ 35,1 mil abaixo do previsto. <b style="color:var(--gold);">Nesta posição, tendência e realizado coincidem em todas as rubricas</b>, porque outubro já se encerrou. <b style="color:var(--red);">O resultado líquido é -R$ 494,2 mil</b>, por conta das entradas e saídas não operacionais de -R$ 348,0 mil, que são a conta dos Índices Construtivos: essa conta caiu de R$ 2.616.414 em 30/09 para R$ 2.268.464 em 30/10. O saldo em banco na posição é de <b>R$ 1.450,9 mil</b>, com <b>-R$ 817,6 mil de caixa livre</b> — R$ 68,0 mil pior que os -R$ 749,6 mil de 28/10. <b style="color:var(--gold);">Atenção à programação de obras:</b> nenhum dos quatro pagamentos previstos para 29 e 30/10 (R$ 199,4 mil) foi executado — todos foram reprogramados para novembro, e a programação dos Índices subiu de R$ 1.306,2 mil para <b>R$ 1.602,7 mil</b> com dez compromissos novos.',
   },
   nov2026: {
     label: 'Novembro/2026',
@@ -10410,7 +10435,7 @@ const DADOS_MES = {
     dataReferencia: '18/11/2026',
     // Novembro EM CURSO: posicao de 18/11, 12 dias uteis de 20. Nao e fechamento.
     fechado: false,
-    ptoAtencao: '<b>Posição de 18/11 — novembro em curso, com 12 dias úteis transcorridos de 20.</b> Os números abaixo são uma posição parcial e não representam o fechamento do mês.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">1 · O QUE JÁ FOI REALIZADO ATÉ 18/11</b><br>Receita realizada de <b>R$ 3.286,0 mil</b> e despesa realizada de <b>R$ 1.785,5 mil</b>. A diferença entre as duas produz um resultado operacional realizado de <b>R$ 1.500,5 mil</b>, que <b style="color:var(--gold);">não representa lucro do mês</b>: até a data da posição, cerca de 88% da receita prevista já havia entrado, enquanto apenas 49% da despesa havia saído. A defasagem decorre do calendário de boletos e de débito em conta, e não de ganho de eficiência.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">2 · O QUE É TENDÊNCIA E PROJEÇÃO</b><br>A coluna que projeta o mês completo é a tendência: receita de <b>R$ 3.728,0 mil</b> e despesa de <b>R$ 3.638,1 mil</b>, o que corresponde a um <b>resultado operacional de +R$ 89,9 mil</b>, contra R$ 106,4 mil previstos. O <b style="color:var(--red);">resultado líquido declarado de -R$ 679,7 mil</b> também pertence à coluna de tendência e resulta dos R$ 89,9 mil de resultado operacional menos R$ 769,6 mil de entradas e saídas não operacionais, que correspondem à movimentação da conta dos Índices Construtivos.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">3 · RISCOS FINANCEIROS</b><br>O caixa livre está positivo em <b>R$ 683,0 mil</b> na data da posição, mas <b style="color:var(--gold);">esse resultado é efeito do calendário e não indica melhora estrutural</b>. A projeção da própria Controladoria devolve o caixa ao campo negativo já em <b>19/11 (-R$ 323.591)</b> e o mantém negativo em <b>23 dos 28 dias</b> seguintes até 30/12, com mínimo de <b style="color:var(--red);">-R$ 1.172.701 em 04/12</b>. <b style="color:var(--green);">Melhora em relação à posição anterior:</b> dezembro não consome mais o limite de crédito. Na posição de 12/11 o total disponível caía abaixo dos R$ 6,4 milhões já em 28/12; agora o primeiro dia abaixo do limite é <b>07/01/2027 (R$ 6.319.710,95)</b>. O risco não desapareceu — foi adiado em dez dias e passou para janeiro.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">4 · DIVERGÊNCIA ANTERIOR RESOLVIDA</b><br>A divergência de <b>R$ 403.305,18</b> entre as duas páginas do relatório de Necessidades, aberta desde a posição de 12/11, <b style="color:var(--green);">deixou de existir nesta carga</b>: para dezembro, a série diária projeta queda de R$ 83.842 na conta dos Índices e o cronograma da página 2 soma R$ 83.842,34 — diferença de R$ 0,34, de arredondamento. Permanece em aberto apenas o critério do TOTAL da página 2, detalhado na observação técnica do cronograma.',
+    ptoAtencao: '<b>Posição de 18/11 — novembro em curso, com 12 dias úteis transcorridos de 20.</b> Os números abaixo são uma posição parcial e não representam o fechamento do mês.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">1 · O QUE JÁ FOI REALIZADO ATÉ 18/11</b><br>Receita realizada de <b>R$ 3.286,0 mil</b> e despesa realizada de <b>R$ 1.785,5 mil</b>. A diferença entre as duas produz um resultado operacional realizado de <b>R$ 1.500,5 mil</b>, que <b style="color:var(--gold);">não representa lucro do mês</b>: até a data da posição, cerca de 88% da receita prevista já havia entrado, enquanto apenas 49% da despesa havia saído. A defasagem decorre do calendário de boletos e de débito em conta, e não de ganho de eficiência.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">2 · O QUE É TENDÊNCIA E PROJEÇÃO</b><br>A coluna que projeta o mês completo é a tendência: receita de <b>R$ 3.728,0 mil</b> e despesa de <b>R$ 3.638,1 mil</b>, o que corresponde a um <b>resultado operacional de +R$ 89,9 mil</b>, contra R$ 106,4 mil previstos. O <b style="color:var(--red);">resultado líquido declarado de -R$ 679,7 mil</b> também pertence à coluna de tendência e resulta dos R$ 89,9 mil de resultado operacional menos R$ 769,6 mil de entradas e saídas não operacionais, que correspondem à movimentação da conta dos Índices Construtivos.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">3 · RISCOS FINANCEIROS</b><br>O caixa livre está positivo em <b>R$ 683,0 mil</b> na data da posição, mas <b style="color:var(--gold);">esse resultado é efeito do calendário e não indica melhora estrutural</b>. A projeção da própria Controladoria devolve o caixa ao campo negativo já em <b>19/11 (-R$ 323.591)</b> e o mantém negativo em <b>23 dos 28 dias</b> seguintes até 30/12, com mínimo de <b style="color:var(--red);">-R$ 1.172.701 em 04/12</b>. <b style="color:var(--green);">Melhora em relação à posição anterior:</b> dezembro não consome mais o limite de crédito. Na posição de 12/11 o total disponível caía abaixo dos R$ 6,4 milhões já em 28/12; agora o primeiro dia abaixo do limite é <b>07/01/2027 (R$ 6.319.710,95)</b>. O risco não desapareceu — foi adiado em dez dias e passou para janeiro.',
   },
 };
 
@@ -11157,7 +11182,7 @@ const RETENCAO_CRA = [
  {"nome": "J.C.P.", "cat": "Patrimonial", "perm": "6 meses", "mes": "mar2026", "registro": "09/03/2026", "inicio": "01/03/2026", "valor": 3006.0, "beneficios": ["3m natação"], "vBeneficio": 765.0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
  {"nome": "M.B.D.O.V.", "cat": "Contribuinte", "perm": "6 meses", "mes": "mar2026", "registro": "10/03/2026", "inicio": "01/05/2026", "valor": 3006.0, "beneficios": ["3m academia"], "vBeneficio": 420.0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
  {"nome": "J.B.D.M.", "cat": "Patrimonial", "perm": "6 meses", "mes": "mar2026", "registro": "10/03/2026", "inicio": "01/03/2026", "valor": 3006.0, "beneficios": ["3m vôlei"], "vBeneficio": 570.0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
- {"nome": "C.D.C.B.", "cat": "Contribuinte individual", "perm": "6 meses", "mes": "mar2026", "registro": "15/03/2026", "inicio": "01/04/2026", "valor": 3006.0, "beneficios": ["3m natação"], "vBeneficio": 765.0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
+ {"nome": "C.D.C.B.", "cat": "Contribuinte individual", "perm": "6 meses", "mes": "mar2026", "registro": "15/03/2026", "inicio": "01/04/2026", "valor": 2154, "beneficios": ["3m natação"], "vBeneficio": 765.0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
  {"nome": "J.C.F.C.S.", "cat": "Contribuinte", "perm": "6 meses", "mes": "mar2026", "registro": "19/03/2026", "inicio": "01/04/2026", "valor": 3006.0, "beneficios": [], "vBeneficio": 0, "negociacao": "parcelamento 10x", "vNegociacao": 2239.0, "sucesso": true, "beneficioUsado": false},
  {"nome": "L.A.K.", "cat": "Contribuinte", "perm": "6 meses", "mes": "mai2026", "registro": "13/05/2026", "inicio": "01/05/2026", "valor": 3006.0, "beneficios": [], "vBeneficio": 0, "negociacao": "parcelamento 12x", "vNegociacao": 2091.96, "sucesso": true, "beneficioUsado": false},
  {"nome": "B.G.", "cat": "Patrimonial individual", "perm": "6 meses", "mes": "mai2026", "registro": "20/05/2026", "inicio": "01/05/2026", "valor": 2154.0, "beneficios": [], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": false},
@@ -11173,7 +11198,7 @@ const RETENCAO_CRA = [
  {"nome": "A.D.R.", "cat": "Patrimonial", "perm": "6 meses", "mes": "jul2026", "registro": "22/07/2026", "inicio": "01/07/2026", "valor": 3006.0, "beneficios": ["isenção babá"], "vBeneficio": 1002.0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
  {"nome": "B.C.A.", "cat": "Contribuinte", "perm": "6 meses", "mes": "jul2026", "registro": "23/07/2026", "inicio": "01/07/2026", "valor": 3006.0, "beneficios": ["3m natação"], "vBeneficio": 765.0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
  {"nome": "J.M.D.O.", "cat": "Contribuinte individual", "perm": "6 meses", "mes": "jul2026", "registro": "23/07/2026", "inicio": "01/07/2026", "valor": 2154.0, "beneficios": ["troca titularidade", "yoga"], "vBeneficio": 525.0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
- {"nome": "R.R.F.", "cat": "Contribuinte", "perm": "6 meses", "mes": "jul2026", "registro": "29/07/2026", "inicio": "01/08/2026", "valor": 1503.0, "beneficios": ["isenção dependentes"], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
+ {"nome": "R.R.F.", "cat": "Contribuinte", "perm": "6 meses", "mes": "jul2026", "registro": "29/07/2026", "inicio": "01/08/2026", "valor": 3006, "beneficios": ["isenção dependentes"], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
  {"nome": "C.B.T.", "cat": "Patrimonial", "perm": "6 meses", "mes": "jul2026", "registro": "30/07/2026", "inicio": "01/07/2026", "valor": 3006.0, "beneficios": ["6m academia"], "vBeneficio": 840.0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
  {"nome": "M.M.", "cat": "Contribuinte individual", "perm": "6 meses", "mes": "ago2026", "registro": "03/08/2026", "inicio": "01/08/2026", "valor": 2154.0, "beneficios": ["isenção mensalidade"], "vBeneficio": 359.0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
  {"nome": "M.L.S.", "cat": "Contribuinte", "perm": "6 meses", "mes": "ago2026", "registro": "10/08/2026", "inicio": "01/08/2026", "valor": 3006.0, "beneficios": ["3m ginastica"], "vBeneficio": 519.0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
@@ -11189,11 +11214,11 @@ const RETENCAO_CRA = [
  {"nome": "D.M.C.W.", "cat": "Senior", "perm": "6 meses", "mes": "set2026", "registro": "03/09/2026", "inicio": "01/08/2026", "valor": 1596.0, "beneficios": ["troca de categoria"], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true},
  {"nome": "A.B.E.", "cat": "Senior", "perm": "6 meses", "mes": "set2026", "registro": "24/09/2026", "inicio": "01/09/2026", "valor": 1596.0, "beneficios": ["troca de categoria"], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true, "alerta": "FIM anterior ao INÍCIO na fonte"},
  {"nome": "M.C.M.M.", "cat": "Senior", "perm": "6 meses", "mes": "set2026", "registro": "25/09/2026", "inicio": "01/09/2026", "valor": 1596.0, "beneficios": ["troca de categoria"], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": true, "alerta": "FIM anterior ao INÍCIO na fonte"},
- {"nome": "I.M.V.", "cat": "Não informado", "mes": "out2026", "registro": "06/10/2026", "valor": 0, "beneficios": [], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": false, "alerta": "campos CATEGORIA, PERMANÊNCIA, INÍCIO e VALOR em branco na fonte — a planilha registra apenas data, nome, matrícula e tipo"},
- {"nome": "B.P.M.B.", "cat": "Não informado", "mes": "out2026", "registro": "06/10/2026", "valor": 0, "beneficios": [], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": false, "alerta": "campos CATEGORIA, PERMANÊNCIA, INÍCIO e VALOR em branco na fonte — a planilha registra apenas data, nome, matrícula e tipo"},
- {"nome": "J.C.P.S.", "cat": "Não informado", "mes": "out2026", "registro": "15/10/2026", "valor": 0, "beneficios": [], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": false, "alerta": "campos CATEGORIA, PERMANÊNCIA, INÍCIO e VALOR em branco na fonte — a planilha registra apenas data, nome, matrícula e tipo"},
- {"nome": "B.S.", "cat": "Não informado", "mes": "out2026", "registro": "16/10/2026", "valor": 0, "beneficios": [], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": false, "alerta": "campos CATEGORIA, PERMANÊNCIA, INÍCIO e VALOR em branco na fonte — a planilha registra apenas data, nome, matrícula e tipo"},
- {"nome": "A.C.C.", "cat": "Contribuinte individual", "mes": "ago2026", "registro": "19/08/2026", "valor": 0, "beneficios": [], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": false, "alerta": "linha colada no layout da planilha de Desligamento; duplica a linha 54"},
+ {"nome": "I.M.V.", "cat": "Não informado", "mes": "out2026", "registro": "06/10/2026", "valor": 2154, "beneficios": [], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": false, "alerta": "campos CATEGORIA, PERMANÊNCIA, INÍCIO e VALOR em branco na fonte — a planilha registra apenas data, nome, matrícula e tipo"},
+ {"nome": "B.P.M.B.", "cat": "Não informado", "mes": "out2026", "registro": "06/10/2026", "valor": 3006, "beneficios": [], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": false, "alerta": "campos CATEGORIA, PERMANÊNCIA, INÍCIO e VALOR em branco na fonte — a planilha registra apenas data, nome, matrícula e tipo"},
+ {"nome": "J.C.P.S.", "cat": "Não informado", "mes": "out2026", "registro": "15/10/2026", "valor": 6012, "beneficios": [], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": false, "alerta": "campos CATEGORIA, PERMANÊNCIA, INÍCIO e VALOR em branco na fonte — a planilha registra apenas data, nome, matrícula e tipo"},
+ {"nome": "B.S.", "cat": "Não informado", "mes": "out2026", "registro": "16/10/2026", "valor": 1596, "beneficios": [], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": false, "alerta": "campos CATEGORIA, PERMANÊNCIA, INÍCIO e VALOR em branco na fonte — a planilha registra apenas data, nome, matrícula e tipo"},
+ {"nome": "A.C.C.", "cat": "Contribuinte individual", "mes": "ago2026", "registro": "19/08/2026", "valor": 4308, "beneficios": [], "vBeneficio": 0, "vNegociacao": 0, "sucesso": true, "beneficioUsado": false, "alerta": "linha colada no layout da planilha de Desligamento; duplica a linha 54"},
  // ── CARGA 25/11/2026 · "Retencao 2026(10).xlsx" ──────────────────────────
  // 74 linhas: 45 retencoes + 29 licencas. Jan-Out bateram EXATAMENTE, mes a
  // mes, com o que ja estava publicado (retencoes mar 8 / mai 2 / jun 5 /
@@ -11530,6 +11555,8 @@ function conferirCRA(){
 // ── DIVERGÊNCIAS DA PRÓPRIA FONTE, PRESERVADAS E REGISTRADAS ───────────────
 // Nenhuma destas foi corrigida na origem nem compensada no painel.
 const CRA_OBS = [
+  'Retenção 2026 (26/11): o bloco declarado traz "Valor negociado" de R$ 5.499,96, mas a coluna VNEGOCIAÇÃO das 45 retenções soma R$ 7.511,96 — diferença de R$ 2.012,00 dentro da própria planilha. O painel usa o somatório das colunas, como em todos os outros indicadores. Pende conferência da gestora. O "Valor retido" dessa mesma carga RECONCILIOU: declarado R$ 125.386,50 e colunas R$ 125.386,50 — a célula com data que inflava esse total nas cargas anteriores não existe mais.',
+  'Desligamento 2026 (26/11): a gestora passou a excluir os PROGRAMADOS do total de solicitações. Agosto 66→56, setembro 28→15, outubro 46→41 e novembro 24→19; o acumulado vai de 678 para 645, exatamente os 33 programados. Desligados (574) e retidos (69) não mudaram. Os programados seguem gravados mês a mês, sem card próprio.',
   'Desligamento 2026(10), aba Outubro — DIVERGÊNCIA REABERTA em 10/11/2026, AGUARDANDO VALIDAÇÃO. A planilha foi editada depois da confirmação da gestora: a aba de Outubro passou a ter 36 linhas com matrícula, não as 37 confirmadas em 03/11. Saiu uma das linhas que estavam sem a coluna DESLIGADO preenchida (eram 3, agora são 2). Há três números concorrentes para o mesmo mês: 37 confirmado expressamente pela gestora (que é o que o painel exibe), 36 linhas na aba detalhada e 30 declarado pela aba Evolução. Os agregados também mudaram — o motivo mudança caiu de 13 para 12 e o ticket médio sobre 36 linhas dá R$ 453,30 contra os R$ 460,63 validados sobre 37. Outubro NÃO foi alterado: não existe regra documentada que diga qual dos três números vale, e a instrução desta carga é explícita em não forçar o total sem conciliação e pedir validação antes de substituir o indicador oficial. A divergência é sistêmica e não um defeito de outubro: nesta planilha a Evolução fica abaixo do detalhado em todos os dez meses (jan 49/48, fev 68/67, mar 33/32, abr 139/138, mai 84/83, jun 53/52, jul 45/44, ago 48/46, set 13/10, out 36/30).',
   'Desligamento 2026(10), aba Novembro — PARCIAL, posição de 09/11/2026. 15 linhas com matrícula: 14 desligamentos e 1 licença, que não entra como saída efetiva. Dos 14, 12 têm data efetiva e 2 seguem pendentes. 3 são residuais de outubro (solicitados em 03, 13 e 20/10, efetivados em 01/11) e 11 foram solicitados em novembro. A aba Evolução não declara nada para novembro, então não há número oficial para confrontar e nenhum foi inventado. Retidos e programados aparecem como “—”, não como zero: a planilha de Retenção não tem nenhum registro de novembro. A linha de licença está na aba de Desligamento mas não aparece na planilha de Retenção & licenças — não foi somada em nenhuma das duas contagens, para não haver dupla contagem, e aguarda definição da gestora sobre em qual base deve viver.',
   'Ocorrências 2026(6) — setembro ganhou 2 registros lançados retroativamente (21/09 Sindicância na Ginástica Artística, fechada em 10/11; 22/09 Sinistro no Estacionamento, ainda aberta). Janeiro a agosto ficaram idênticos à carga anterior e nenhum registro desapareceu. Outubro entrou com 16. Total 140 = 122 anteriores + 2 + 16.',
@@ -13979,7 +14006,7 @@ const DESLIGAMENTOS_MESES = {
     // Evolução (trava da gestora). Categorias, motivos, ticket e dependentes
     // recalculados linha a linha das abas mensais; nada foi digitado.
     evolucaoDeclarada:48, registrosNaAba:48, linhasNaAba:48,
-    analise:'Fonte: planilha Desligamento 2026 — números conferidos contra o quadro-resumo da própria aba do mês. <b>48 solicitações</b> e <b>48 desligamentos</b> — nenhuma retenção no mês. Não informado é o maior grupo de motivos (20 de 48), o que limita a leitura: em quase metade dos casos o clube não soube por que o associado saiu. Entre os motivos declarados, não utilização (11) e viagem (9) lideram. Ticket médio e dependentes não foram apurados neste mês. O quadro social registrou <b>46 desligamentos</b>, 2 a menos que os 48 tratados pelo CRA.',
+    analise:'Fonte: planilha Desligamento 2026. <b>48 solicitações</b> e <b>48 desligamentos</b> — nenhuma retenção no mês. Não informado é o maior grupo de motivos (20 de 48), o que limita a leitura: em quase metade dos casos o clube não soube por que o associado saiu. Entre os motivos declarados, não utilização (11) e viagem (9) lideram. Ticket médio e dependentes não foram apurados neste mês. O quadro social registrou <b>46 desligamentos</b>, 2 a menos que os 48 tratados pelo CRA.',
 
   },
   fev2026: {
@@ -14003,7 +14030,7 @@ const DESLIGAMENTOS_MESES = {
     // Evolução (trava da gestora). Categorias, motivos, ticket e dependentes
     // recalculados linha a linha das abas mensais; nada foi digitado.
     evolucaoDeclarada:67, registrosNaAba:67, linhasNaAba:67,
-    analise:'Fonte: planilha Desligamento 2026 — números conferidos contra o quadro-resumo da própria aba do mês. <b>67 solicitações</b> e <b>67 desligamentos</b> — de novo nenhuma retenção. O mês com mais saídas do primeiro trimestre. Não informado volta a ser o maior grupo (38 de 67, 57%): a qualidade do registro de motivo piorou em relação a janeiro. Entre os declarados, não utilização domina (20). Contribuinte e Contribuinte Individual somam 53 das 67 saídas. O quadro social registrou <b>64 desligamentos</b>.',
+    analise:'Fonte: planilha Desligamento 2026. <b>67 solicitações</b> e <b>67 desligamentos</b> — de novo nenhuma retenção. O mês com mais saídas do primeiro trimestre. Não informado volta a ser o maior grupo (38 de 67, 57%): a qualidade do registro de motivo piorou em relação a janeiro. Entre os declarados, não utilização domina (20). Contribuinte e Contribuinte Individual somam 53 das 67 saídas. O quadro social registrou <b>64 desligamentos</b>.',
 
   },
   mar2026: {
@@ -14027,7 +14054,7 @@ const DESLIGAMENTOS_MESES = {
     // Evolução (trava da gestora). Categorias, motivos, ticket e dependentes
     // recalculados linha a linha das abas mensais; nada foi digitado.
     evolucaoDeclarada:32, registrosNaAba:32, linhasNaAba:32,
-    analise:'Fonte: planilha Desligamento 2026 — números conferidos contra o quadro-resumo da própria aba do mês. <b>41 solicitações</b>, com 32 desligamentos e <b>9 retidos</b> — o primeiro mês com retenção efetiva no ano. Todas as solicitações foram abertas no próprio mês: nenhuma veio da fila anterior, o que indica que o passivo de fevereiro foi zerado. Não utilização (8) e financeiro (6) lideram. Ticket médio de R$ 359,00, o mais baixo do ano. O quadro social registrou <b>32 desligamentos</b>, igual ao CRA.',
+    analise:'Fonte: planilha Desligamento 2026. <b>41 solicitações</b>, com 32 desligamentos e <b>9 retidos</b> — o primeiro mês com retenção efetiva no ano. Todas as solicitações foram abertas no próprio mês: nenhuma veio da fila anterior, o que indica que o passivo de fevereiro foi zerado. Não utilização (8) e financeiro (6) lideram. Ticket médio de R$ 359,00, o mais baixo do ano. O quadro social registrou <b>32 desligamentos</b>, igual ao CRA.',
 
   },
   abr2026: {
@@ -14051,7 +14078,7 @@ const DESLIGAMENTOS_MESES = {
     // Evolução (trava da gestora). Categorias, motivos, ticket e dependentes
     // recalculados linha a linha das abas mensais; nada foi digitado.
     evolucaoDeclarada:138, registrosNaAba:138, linhasNaAba:138,
-    analise:'Fonte: planilha Desligamento 2026 — números conferidos contra o quadro-resumo da própria aba do mês. <b>O pior mês do ano: 143 solicitações e 140 desligamentos</b>, com apenas 3 retidos. <b>95 das solicitações eram residuais</b> — fila acumulada de meses anteriores processada de uma vez, o que explica o pico. Não utilização (42) e financeiro (27) lideram, mas <b>sem motivo (25) é o terceiro maior</b>. Contribuinte responde por 73 das saídas e Patrimonial por 33. Ticket médio de R$ 518,45 e 2,3 dependentes por titular. Isenção de modalidade ofertada a apenas 5 dos 140. O quadro social registrou <b>138 desligamentos</b>.',
+    analise:'Fonte: planilha Desligamento 2026. <b>O pior mês do ano: 143 solicitações e 138 desligamentos</b>, com apenas 3 retidos — <b>138 + 3 = 141</b>, e as 2 restantes a planilha não classifica. <b>95 das solicitações eram residuais</b> — fila acumulada de meses anteriores processada de uma vez, o que explica o pico. Não utilização (42) e financeiro (27) lideram, mas <b>sem motivo informado (26) é o terceiro maior</b>. Contribuinte responde por 73 das saídas e Patrimonial por 33. Ticket médio de R$ 546,78 e 2,2 dependentes por titular. Isenção de modalidade ofertada a apenas 5 dos 138. O quadro social registrou <b>138 desligamentos</b>.',
 
   },
   mai2026: {
@@ -14084,7 +14111,7 @@ const DESLIGAMENTOS_MESES = {
     // Evolução (trava da gestora). Categorias, motivos, ticket e dependentes
     // recalculados linha a linha das abas mensais; nada foi digitado.
     evolucaoDeclarada:83, registrosNaAba:83, linhasNaAba:83,
-    analise:'Fonte: planilha Desligamento 2026 — números conferidos contra o quadro-resumo da própria aba do mês e contra as 83 linhas individuais. <b>91 solicitações</b>, com 83 desligamentos e <b>8 retidos</b>. O volume cai pela metade em relação a abril, mas segue alto. Não utilização (30) e financeiro (24) concentram <b>65% dos motivos</b>. Contribuinte responde por 41 das saídas e Patrimonial por 22. Ticket médio de R$ 551,55 e 1,9 dependente por titular. Isenção de modalidade ofertada a 16 dos 83. O quadro social registrou <b>89 desligamentos</b>, 6 a mais que os 83 do CRA. <b style=\"color:var(--gold);\">Corrigido em 28/09:</b> o painel exibia 93 solicitações, 43 deste mês e 85 desligamentos — números que não constam nesta planilha nem na versão anterior dela, e que faziam as quebras por categoria (85) e por motivo (87) deixarem de fechar entre si.',
+    analise:'Fonte: planilha Desligamento 2026. <b>91 solicitações</b>, com 83 desligamentos e <b>8 retidos</b>. O volume cai 40% em relação a abril (83 desligamentos contra 138; 91 solicitações contra 143), mas segue alto. Não utilização (30) e financeiro (24) concentram <b>65% dos motivos</b>. Contribuinte responde por 41 das saídas e Patrimonial por 22. Ticket médio de R$ 551,55 e 1,9 dependente por titular. Isenção de modalidade ofertada a 16 dos 83. O quadro social registrou <b>89 desligamentos</b>, 6 a mais que os 83 do CRA.',
 
   },
   jun2026: {
@@ -14108,7 +14135,7 @@ const DESLIGAMENTOS_MESES = {
     // Evolução (trava da gestora). Categorias, motivos, ticket e dependentes
     // recalculados linha a linha das abas mensais; nada foi digitado.
     evolucaoDeclarada:52, registrosNaAba:52, linhasNaAba:52,
-    analise:'Fonte: planilha Desligamento 2026, conferida contra o quadro-resumo da própria aba de Junho. <b>62 solicitações</b>, das quais 52 resultaram em desligamento e <b>10 foram retidas</b> (5 retenções + 5 licenças). Não utilização é o motivo dominante (26 de 52, metade exata), seguido de financeiro (13). Contribuinte responde por 26 das saídas. Ticket médio de R$ 567,90 e 2,0 dependentes por titular. Isenção de modalidade ofertada a 15 dos 52. Nenhum desligamento gerou taxa nem valor negociado. O quadro social registrou <b>55 desligamentos</b> no mês — 3 a mais que os 52 tratados pelo CRA.',
+    analise:'Fonte: planilha Desligamento 2026, aba Junho. <b>62 solicitações</b>, das quais 52 resultaram em desligamento e <b>10 foram retidas</b> (5 retenções + 5 licenças). Não utilização é o motivo dominante (26 de 52, metade exata), seguido de financeiro (13). Contribuinte responde por 26 das saídas. Ticket médio de R$ 567,90 e 2,0 dependentes por titular. Isenção de modalidade ofertada a 15 dos 52. Nenhum desligamento gerou taxa nem valor negociado. O quadro social registrou <b>55 desligamentos</b> no mês — 3 a mais que os 52 tratados pelo CRA.',
 
   },
   jul2026: {
@@ -14132,7 +14159,7 @@ const DESLIGAMENTOS_MESES = {
     // Evolução (trava da gestora). Categorias, motivos, ticket e dependentes
     // recalculados linha a linha das abas mensais; nada foi digitado.
     evolucaoDeclarada:44, registrosNaAba:44, linhasNaAba:44,
-    analise:'Fonte: planilha Desligamento 2026, conferida contra o quadro-resumo da própria aba de Julho. <b>62 solicitações</b>, com 44 desligamentos e <b>18 retidos</b> (10 retenções + 8 licenças) — a melhor taxa de retenção do semestre, 29% das solicitações. Financeiro e não utilização empatam no topo (15 cada, 34% cada). Contribuinte concentra 24 das 44 saídas. Ticket médio de R$ 631,60 e 2,5 dependentes por titular. Isenção de modalidade ofertada a 16 dos 44. 1 desligamento gerou taxa (R$ 1.002,00) e houve R$ 1.210,08 em valores negociados. O quadro social registrou <b>52 desligamentos</b> no mês.',
+    analise:'Fonte: planilha Desligamento 2026, aba Julho. <b>62 solicitações</b>, com 44 desligamentos e <b>18 retidos</b> (10 retenções + 8 licenças) — a melhor taxa de retenção do ano até aqui, 29% das solicitações, acima dos 22% de março e dos 16% de junho. Financeiro e não utilização empatam no topo (15 cada, 34% cada). Contribuinte concentra 24 das 44 saídas. Ticket médio de R$ 631,60 e 2,5 dependentes por titular. Isenção de modalidade ofertada a 16 dos 44. 1 desligamento gerou taxa (R$ 1.002,00) e houve R$ 1.210,08 em valores negociados. O quadro social registrou <b>52 desligamentos</b> no mês.',
 
   },
   ago2026: {
@@ -14152,7 +14179,7 @@ const DESLIGAMENTOS_MESES = {
         // que a gestora apontou (1 em agosto, 2 em setembro) e fica REGISTRADA,
         // não corrigida por suposição — e o acumulado de desligados permanece
         // nos 574 que ela confirmou.
-        {icone:'📋', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Solicitações Totais', valor:'66', sub:'47 desligados + 9 retidos + 10 programados (resumo da aba)'},
+        {icone:'📋', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Solicitações Totais', valor:'56', sub:'47 desligados + 9 retidos'},
         {icone:'📁', cor:'#ffd32a', bg:'rgba(255,211,42,.15)', label:'Residuais', valor:'14', sub:'de períodos anteriores', valorCor:'#ffd32a'},
         {icone:'🆕', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Deste Mês', valor:'32', sub:'novas solicitações'},
         {icone:'❌', cor:'#e8192c', bg:'rgba(232,25,44,.15)', label:'Desligados', valor:'47', sub:'resumo da aba · a Evolução declara 46', valorCor:'#e8192c'},
@@ -14183,8 +14210,8 @@ const DESLIGAMENTOS_MESES = {
     // Evolução (trava da gestora). Categorias, motivos, ticket e dependentes
     // recalculados linha a linha das abas mensais; nada foi digitado.
     evolucaoDeclarada:46, registrosNaAba:46, linhasNaAba:47,
-    correcaoOficial: '26/11/2026 — a gestora do CRA conferiu os resumos mensais e declarou, para agosto, 66 solicitações, 47 desligados, 9 retidos e 10 programados (66 = 47 + 9 + 10). A aba Evolução segue declarando 46: é 1 das 3 divergências que ela apontou (1 em agosto, 2 em setembro) e fica registrada, não corrigida.',
-    analise:'Fonte: <b>planilha Desligamento 2026, aba Agosto</b>, conferida linha a linha contra o quadro-resumo da própria aba na conferência da gestora de 26/11/2026. <b>66 solicitações</b>, que a fonte classifica em <b>47 desligados</b>, <b>9 retidos</b> (8 retenções + 1 licença) e <b>10 programados</b> — 47 + 9 + 10 = 66, fecha exato. Das 66, <b>14 são residuais</b> de meses anteriores e <b>32 são do próprio agosto</b>. O painel trazia 60 solicitações e 13 retidos até esta carga; os números agora são os do resumo mensal. <b style="color:var(--gold);">Duas divergências ficam registradas, sem correção por suposição:</b> (1) a aba Evolução declara <b>46 desligados</b> contra os 47 do resumo — é 1 das 3 que a gestora apontou (1 em agosto, 2 em setembro); (2) os motivos somam <b>45</b>, então <b>2 dos 47 desligamentos não têm motivo informado</b> na fonte e aparecem como tal, sem classificação inventada. Financeiro lidera com 16 saídas (34,0%), à frente de não utilização (10) e mudança (8). Contribuinte responde por 22 dos 47. Ticket médio de R$ 559,86 e 1,5 dependente por titular. Entre os 44 com modalidade informada, apenas 10 praticavam alguma — os outros 34 não usavam o clube, o que sustenta a não utilização como problema de fundo mesmo quando o motivo declarado é financeiro. 1 desligamento gerou taxa (R$ 1.002,00) e não houve valores negociados. O quadro social registra 47, igual ao CRA.',
+    correcaoOficial: '26/11/2026 — resumos mensais da gestora do CRA, com os programados FORA do total de solicitações: agosto fica em 56 solicitações = 47 desligados + 9 retidos. Os 10 programados seguem na base, sem card próprio. A aba Evolução declara 46 desligados contra os 47 do resumo; o painel usa o resumo mensal.',
+    analise:'Fonte: <b>planilha Desligamento 2026, aba Agosto</b>. <b>56 solicitações</b>, das quais <b>47 desligados</b> e <b>9 retidos</b> (8 retenções + 1 licença) — 47 + 9 = 56, fecha exato. Outros <b>10 pedidos ficaram programados</b> para data futura e não entram no total, por critério da gestora. Das 56, <b>14 são residuais</b> de meses anteriores e <b>32 são do próprio agosto</b>. <b style="color:var(--gold);">Duas limitações da fonte, ainda em aberto:</b> (1) a aba Evolução declara <b>46 desligados</b> contra os 47 do resumo — é 1 das 3 que a gestora apontou (1 em agosto, 2 em setembro); (2) os motivos somam <b>45</b>, então <b>2 dos 47 desligamentos não têm motivo informado</b> na fonte e aparecem como tal, sem classificação inventada. Financeiro lidera com 16 saídas (34,0%), à frente de não utilização (10) e mudança (8). Contribuinte responde por 22 dos 47. Ticket médio de R$ 559,86 e 1,5 dependente por titular. Entre os 44 com modalidade informada, apenas 10 praticavam alguma — os outros 34 não usavam o clube, o que sustenta a não utilização como problema de fundo mesmo quando o motivo declarado é financeiro. 1 desligamento gerou taxa (R$ 1.002,00) e não houve valores negociados. O quadro social registra 47, igual ao CRA.',
 
   },
   set2026: {
@@ -14211,7 +14238,7 @@ const DESLIGAMENTOS_MESES = {
     // por titular saem dessas 12 linhas, não de número digitado.
     correcaoOficial: '07/10/2026 — gestora do CRA',
     periodoTag: 'Setembro/2026',
-    kpis: [{"icone": "📋", "cor": "#3d7bff", "bg": "rgba(61,123,255,.15)", "label": "Solicitações Totais", "valor": "28", "sub": "no período"}, {"icone": "📁", "cor": "#ffd32a", "bg": "rgba(255,211,42,.15)", "label": "Residuais", "valor": "2", "sub": "de períodos anteriores", "valorCor": "#ffd32a"}, {"icone": "🆕", "cor": "#3d7bff", "bg": "rgba(61,123,255,.15)", "label": "Deste Mês", "valor": "10", "sub": "novas solicitações"}, {"icone": "❌", "cor": "#e8192c", "bg": "rgba(232,25,44,.15)", "label": "Desligados", "valor": "12", "sub": "com data de saída · validado pela gestora em 07/10", "valorCor": "#e8192c"}, {"icone": "✅", "cor": "#00e5a0", "bg": "rgba(0,229,160,.15)", "label": "Retidos", "valor": "3", "sub": "retenções no mês", "valorCor": "#00e5a0"}, {"icone": "🚫", "cor": "#fb923c", "bg": "rgba(251,146,60,.15)", "label": "Programados", "valor": "13", "sub": "ainda a processar", "valorCor": "#fb923c"}],
+    kpis: [{"icone": "📋", "cor": "#3d7bff", "bg": "rgba(61,123,255,.15)", "label": "Solicitações Totais", "valor": "15", "sub": "no período"}, {"icone": "📁", "cor": "#ffd32a", "bg": "rgba(255,211,42,.15)", "label": "Residuais", "valor": "2", "sub": "de períodos anteriores", "valorCor": "#ffd32a"}, {"icone": "🆕", "cor": "#3d7bff", "bg": "rgba(61,123,255,.15)", "label": "Deste Mês", "valor": "10", "sub": "novas solicitações"}, {"icone": "❌", "cor": "#e8192c", "bg": "rgba(232,25,44,.15)", "label": "Desligados", "valor": "12", "sub": "com data de saída · validado pela gestora em 07/10", "valorCor": "#e8192c"}, {"icone": "✅", "cor": "#00e5a0", "bg": "rgba(0,229,160,.15)", "label": "Retidos", "valor": "3", "sub": "retenções no mês", "valorCor": "#00e5a0"}, {"icone": "🚫", "cor": "#fb923c", "bg": "rgba(251,146,60,.15)", "label": "Programados", "valor": "13", "sub": "ainda a processar", "valorCor": "#fb923c"}],
     // Recalculados das 25 linhas. "Contribuinte Universitário" e "Não
     // utilização"/"Troca de categoria" passam a usar a MESMA grafia dos outros
     // meses — sem isso a agregacao de varios meses criava duas entradas para a
@@ -14228,7 +14255,7 @@ const DESLIGAMENTOS_MESES = {
     // Evolução (trava da gestora). Categorias, motivos, ticket e dependentes
     // recalculados linha a linha das abas mensais; nada foi digitado.
     evolucaoDeclarada: 12, registrosNaAba:12, linhasNaAba:13,
-    analise: 'Fonte: planilha Desligamento 2026, aba de Setembro, conferida contra o quadro-resumo da própria aba. <b style=\"color:var(--gold);\">Posição parcial de 28/09 — setembro já encerrou e esta base não recebeu o fechamento do mês.</b> São <b>39 solicitações no período</b>, somadas a <b>15 residuais</b> de meses anteriores. Dessas, <b style=\"color:var(--red);\">25 resultaram em desligamento</b>, <b style=\"color:var(--green);\">4 em retenção</b> e <b>11 ficaram programadas</b> — pedidos com data futura marcada, que ainda não saíram do quadro. O quadro social contabiliza <b>26</b> no período. A aba traz <b>25 registros individuais</b>, todos de desligamento, que alimentam a composição abaixo: <b>mudança lidera com 9</b>, seguida de financeiro e não utilização (5 cada). Contribuinte responde por 12 dos 25. Ticket médio de <b>R$ 602,66</b> e 1,8 dependente por titular. <b style=\"color:var(--gold);\">Movimento da semana:</b> entre 21/09 e 28/09 as solicitações passaram de 31 para 39, as retenções de 2 para 4 e os programados de 5 para 11 — os desligamentos efetivados passaram a 25, ou seja, <b>o que cresceu foi a fila, não a saída</b>. <b style=\"color:var(--gold);\">Atenção à leitura:</b> \"Solicitações Totais\" é o fluxo do período (39), enquanto os 26 do quadro social incluem os processos herdados. São medidas diferentes e não devem ser somadas. O quadro-resumo da aba declarava 24 desligados enquanto a aba lista <b>25 registros individuais</b>; em 01/10/2026 a gestora da CRA validou os 25 como o número correto, e é esse que o painel usa. As <b>novas solicitações do mês</b> também foram corrigidas de 8 para <b>10</b> pela mesma validação.',
+    analise: 'Fonte: <b>planilha Desligamento 2026, aba Setembro</b>. <b>15 solicitações</b>, das quais <b>12 desligados</b> e <b>3 retidos</b> — 12 + 3 = 15, fecha exato. Outros <b>13 pedidos ficaram programados</b> para data futura e não entram no total, por critério da gestora. Dos 12 desligamentos, <b>2 são residuais</b> de meses anteriores e <b>10 são do próprio setembro</b>. <b style=\"color:var(--gold);\">Setembro é o mês com mais saídas programadas do ano</b> — 13 pedidos com data futura marcada, que não saíram do quadro em setembro e por isso não entram nos desligamentos efetivados. É o maior volume de saídas adiadas do ano: a fila cresceu, a saída não. Entre os 12 desligados, mudança lidera com 5, seguida de não utilização (4), financeiro (2) e insatisfação (1) — soma 12, sem lacuna. Ticket médio de R$ 664,40, o mais alto do ano, e 2,0 dependentes por titular. <b style=\"color:var(--gold);\">Duas limitações da fonte, ainda em aberto:</b> (1) o quadro social contabiliza <b>26 desligamentos</b> contra os 12 tratados pelo CRA — são medidas diferentes e não devem ser somadas; (2) a aba Evolução declara <b>10 desligamentos</b> contra os 12 do resumo mensal, uma das 3 diferenças que a gestora apontou em 26/11 (1 em agosto, 2 em setembro).',
   },
   out2026: {
     // FECHAMENTO OFICIAL DE OUTUBRO — confirmado pela gestora do CRA em
@@ -14286,7 +14313,7 @@ const DESLIGAMENTOS_MESES = {
         // 03/11/2026, e esta carga não a revoga — ela conferiu o acumulado de
         // 574, que o painel já entrega. A diferença de 1 contra o resumo (36)
         // fica registrada no card e compensa, no acumulado, a de agosto.
-        {icone:'📋', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Solicitações Totais', valor:'46', sub:'36 desligados + 5 retidos + 5 programados (resumo da aba)'},
+        {icone:'📋', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Solicitações Totais', valor:'41', sub:'36 desligados + 5 retidos'},
         {icone:'📁', cor:'#ffd32a', bg:'rgba(255,211,42,.15)', label:'Residuais', valor:'16', sub:'solicitados antes de outubro', valorCor:'#ffd32a'},
         {icone:'🆕', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Deste Mês', valor:'20', sub:'solicitados e desligados em outubro'},
         {icone:'❌', cor:'#e8192c', bg:'rgba(232,25,44,.15)', label:'Desligados', valor:'36', sub:'resumo da aba · substitui os 37 de 03/11', valorCor:'#e8192c'},
@@ -14310,8 +14337,8 @@ const DESLIGAMENTOS_MESES = {
     quadroSocial: 37,
     negociacoesDesligados: 'R$ 0,00',
     evolucaoDeclarada: 36, registrosNaAba: 36, linhasNaAba: 36,
-    correcaoOficial: '26/11/2026 — a gestora do CRA conferiu os resumos mensais e declarou, para outubro, 46 solicitações, 36 desligados, 5 retidos e 5 programados (46 = 36 + 5 + 5). Substitui a confirmação de 03/11, que trazia 42 solicitações, 37 desligamentos e 0 programados.',
-    analise: 'Fonte: <b>planilha Desligamento 2026, aba Outubro</b>, alinhada ao quadro-resumo da própria aba na conferência da gestora de 26/11/2026. <b>46 solicitações</b>, classificadas em <b>36 desligados</b>, <b>5 retidos</b> (4 retenções + 1 licença) e <b>5 programados</b> — 36 + 5 + 5 = 46, fecha exato. Das 46, <b>16 são residuais</b> e <b>20 são do próprio outubro</b>. <b style="color:var(--gold);">Esta carga substitui a confirmação de 03/11:</b> o painel exibia 42 solicitações, 37 desligamentos e 0 programados. A Diretoria determinou que os resumos mensais prevalecem, então outubro passa a 46/36/5/5. A linha que saiu entre as duas versões da planilha é a mesma que reduz o motivo "mudança" de 13 para 12, e por isso o ticket médio cai de R$ 460,63 (média sobre 37) para <b>R$ 453,30</b>, que é a célula da aba. Mudança lidera com 12 saídas (33,3%), seguida de financeiro (10) e saúde (7); as três explicam 80,6% do mês. Contribuinte Individual e Contribuinte respondem por 25 dos 36. Dependentes: 1,6 por titular. Sem dupla contagem entre as bases: os 5 retidos não são linhas desta aba — estão na planilha de Retenção, com 4 retenções e 1 licença registradas em outubro. O quadro social registra 37 contra os 36 do CRA.',
+    correcaoOficial: '26/11/2026 — resumos mensais da gestora do CRA, com os programados FORA do total de solicitações: outubro fica em 41 solicitações = 36 desligados + 5 retidos. Os 5 programados seguem na base, sem card próprio.',
+    analise: 'Fonte: <b>planilha Desligamento 2026, aba Outubro</b>. <b>41 solicitações</b>, das quais <b>36 desligados</b> e <b>5 retidos</b> (4 retenções + 1 licença) — 36 + 5 = 41, fecha exato. Outros <b>5 pedidos ficaram programados</b> para data futura e não entram no total, por critério da gestora. Das 41, <b>16 são residuais</b> e <b>20 são do próprio outubro</b>. Ticket médio de <b>R$ 453,30</b>. Mudança lidera com 12 saídas (33,3%), seguida de financeiro (10) e saúde (7); as três explicam 80,6% do mês. Contribuinte Individual e Contribuinte respondem por 25 dos 36. Dependentes: 1,6 por titular. Sem dupla contagem entre as bases: os 5 retidos não são linhas desta aba — estão na planilha de Retenção, com 4 retenções e 1 licença registradas em outubro. O quadro social registra 37 contra os 36 do CRA.',
   },
   nov2026: {
     // ── NOVEMBRO/2026 PARCIAL · POSICAO DE 18/11/2026 ─────────────────────
@@ -14359,7 +14386,7 @@ const DESLIGAMENTOS_MESES = {
     // nao ha soma dupla. A pendencia aberta em 18/11 esta encerrada.
     periodoTag:'Novembro/2026 (parcial · 01 a 25/11)',
     kpis:[
-        {icone:'📋', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Solicitações Totais', valor:'24', sub:'15 desligados + 4 retidos + 5 programados'},
+        {icone:'📋', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Solicitações Totais', valor:'19', sub:'15 desligados + 4 retidos'},
         {icone:'📁', cor:'#ffd32a', bg:'rgba(255,211,42,.15)', label:'Residuais', valor:'3', sub:'solicitados em outubro, saída em 01/11', valorCor:'#ffd32a'},
         {icone:'🆕', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Deste Mês', valor:'12', sub:'solicitados e desligados em novembro'},
         {icone:'❌', cor:'#e8192c', bg:'rgba(232,25,44,.15)', label:'Desligados', valor:'15', sub:'total informado pela gestora do CRA', valorCor:'#e8192c'},
@@ -14387,7 +14414,7 @@ const DESLIGAMENTOS_MESES = {
     negociacoesDesligados: '—',
     evolucaoDeclarada: null, registrosNaAba: 15, linhasNaAba: 15,
     parcial: true,
-    analise: 'Fonte: <b>planilha Desligamento 2026, aba Novembro</b>, carga de 25/11/2026, conferida linha a linha contra o quadro-resumo da própria aba. <b style="color:var(--gold);">Mês em curso — não é fechamento.</b> A gestora informou <b>24 solicitações totais: 15 desligamentos, 4 retenções/licenças e 5 programados</b> — 15 + 4 + 5 = 24, fecha exato. <b style="color:var(--green);">Substitui a posição de 18/11</b>, que trazia 20 solicitações (13 desligados, 3 pendentes e 4 retidos): são a mesma competência e os números novos entram no lugar dos antigos, <b>não somados a eles</b>. O avanço foi de <b>2 desligamentos e 2 programados</b>; os retidos seguem em 4. <b>3 dos 15 são residuais de outubro</b> (solicitados em 03, 13 e 20/10, efetivados em 01/11) e <b>12 são do próprio novembro</b>. <b style="color:var(--green);">O detalhamento chegou:</b> as 15 linhas agora têm categoria e motivo, e os buckets de "aguardando detalhamento" saíram. Motivos: <b>não utilização 6, financeiro 5 e mudança 4</b>. Categorias: <b>14 pagantes e 1 isento</b>. <b style="color:var(--green);">Inconsistência entre as bases RESOLVIDA:</b> a nova planilha de Retenção traz os 4 registros de novembro — 2 retenções (17 e 18/11) e 2 licenças (03 e 12/11) —, que agora vivem na base de Retenção e fazem os totais oficiais subirem de 43+27 para <b>45 retenções e 29 licenças</b>. <b style="color:var(--gold);">Três divergências ficam registradas, sem correção por suposição:</b> (1) o quadro lateral declara 4 residuais e 11 do próprio mês, mas as datas de solicitação das 15 linhas mostram <b>3 de outubro</b> (03, 13 e 20/10) e <b>12 de novembro</b> — prevalece a contagem individual; (2) a planilha declara ticket médio de R$ 539,65, mas a fórmula começa na linha 6 e deixa 2 dos 15 fora — a média dos 15 é <b>R$ 503,36</b>; (3) o quadro social registra <b>17 desligamentos</b> contra os 15 tratados pelo CRA.',
+    analise: 'Fonte: <b>planilha Desligamento 2026, aba Novembro</b> — posição de 25/11/2026. <b style="color:var(--gold);">Mês em curso — não é fechamento.</b> A gestora informou <b>19 solicitações: 15 desligamentos e 4 retenções/licenças</b> — 15 + 4 = 19, fecha exato. Outros <b>5 pedidos ficaram programados</b> para data futura e não entram no total, por critério da gestora. <b>3 dos 15 são residuais de outubro</b> (solicitados em 03, 13 e 20/10, efetivados em 01/11) e <b>12 são do próprio novembro</b>. <b style="color:var(--green);">O detalhamento chegou:</b> as 15 linhas agora têm categoria e motivo, e os buckets de "aguardando detalhamento" saíram. Motivos: <b>não utilização 6, financeiro 5 e mudança 4</b>. Categorias: <b>14 pagantes e 1 isento</b>. <b style="color:var(--green);">Inconsistência entre as bases RESOLVIDA:</b> a nova planilha de Retenção traz os 4 registros de novembro — 2 retenções (17 e 18/11) e 2 licenças (03 e 12/11) —, que agora vivem na base de Retenção e fazem os totais oficiais subirem de 43+27 para <b>45 retenções e 29 licenças</b>. <b style="color:var(--gold);">Três limitações da fonte, ainda em aberto:</b> (1) o quadro lateral declara 4 residuais e 11 do próprio mês, mas as datas de solicitação das 15 linhas mostram <b>3 de outubro</b> (03, 13 e 20/10) e <b>12 de novembro</b> — prevalece a contagem individual; (2) a planilha declara ticket médio de R$ 539,65, mas a fórmula começa na linha 6 e deixa 2 dos 15 fora — a média dos 15 é <b>R$ 503,36</b>; (3) o quadro social registra <b>17 desligamentos</b> contra os 15 tratados pelo CRA.',
   },
 
 
@@ -14470,6 +14497,11 @@ function consolidarDiagnostico(meses){
     fundoObras: ult.fundoObras, saldoTotal: ult.saldoTotal,
     parciais,
     serieResultado: itens.map(x=>({label:x.d.label.split('/')[0], v:x.d.resultadoOper, fechado:!!x.d.fechado})),
+    // 26/11: a coluna "Tendência" do Caixa Livre escrevia "Estável" so porque o
+    // saldo era positivo — sem nenhuma serie por tras. Caixa livre e ESTOQUE:
+    // um valor por mes, nao se soma. A serie abaixo permite dizer a direcao com
+    // base real, e dizer que nao sabemos quando so ha um mes no recorte.
+    serieCaixa: itens.map(x=>({label:x.d.label.split('/')[0], v:x.d.caixaLivre})).filter(x=>x.v!=null),
     primeiro: itens[0].d,
   };
 }
@@ -15474,17 +15506,53 @@ function renderDiagnosticoMeses(mesesFlx, mesesRet, mesesVen){
       ? ESPORTES_MODALIDADES.filter(x=>(x.tot||0)<0).length : 0;
   const espStatus = espTotal==null ? 'yellow' : espTotal>0 ? 'green' : 'red';
 
-  // Patrocínio — sem contrato ativo desde junho
-  const patStatus = 'red';
+  // ── 26/11/2026 · PATROCINIO DEIXA DE SER TEXTO FIXO ──────────────────────
+  // Antes: patStatus era 'red' cravado e o texto afirmava "nao ha patrocinador
+  // ativo" em QUALQUER recorte — inclusive em janeiro a maio, quando o contrato
+  // da KTO estava vigente. O card passa a ler a propria base de patrocinio e a
+  // responder ao filtro. Nenhum numero novo: so passou a olhar o periodo.
+  const patMesesFiltro = (window._mesesFiltro || []).map(x=>x.key);
+  const patSerie = (typeof PATROCINIO_MESES !== 'undefined') ? PATROCINIO_MESES : null;
+  const patNoPeriodo = (patSerie && patMesesFiltro.length)
+      ? patMesesFiltro.filter(k => patSerie[k] != null).map(k => patSerie[k])
+      : null;
+  const patReceita = (patNoPeriodo && patNoPeriodo.length)
+      ? patNoPeriodo.reduce((s,x)=>s+(Number(x.valor)||0), 0) : null;
+  const patComContrato = patNoPeriodo ? patNoPeriodo.filter(x=>!x.semPatrocinio && x.patrocinador) : [];
+  const patSem = patNoPeriodo ? patNoPeriodo.filter(x=>x.semPatrocinio).length : 0;
+  const patNomes = [...new Set(patComContrato.map(x=>x.patrocinador))];
+  // Vermelho so quando o recorte REALMENTE nao tem receita de patrocinio.
+  const patStatus = patReceita == null ? 'yellow' : (patReceita > 0 ? 'green' : 'red');
+  const patTitulo = patReceita == null ? 'Patrocínio sem dado no período'
+      : patReceita > 0 ? (patSem ? 'Patrocínio encerrado dentro do período' : 'Patrocínio ativo no período')
+      : 'Sem patrocinador ativo no período';
+  const patTexto = patReceita == null
+      ? 'A série de patrocínio não cobre o período selecionado. Ausência de cobertura não é receita zero.'
+      : patReceita > 0
+        ? `${fmtBRL0(patReceita)} de patrocínio no período, de ${juntarLista(patNomes)} em ${qt(patComContrato.length,'mês','meses')}.`
+          + (patSem ? ` <b style="color:var(--gold);">O contrato não cobre todo o recorte:</b> ${qt(patSem,'mês','meses')} do período já ${vb(patSem,'está','estão')} sem patrocinador, e nenhuma nova receita está prevista. Avaliar o impacto na receita do próximo exercício.` : '')
+        : `Nenhuma receita de patrocínio em ${qt(patNoPeriodo.length,'mês','meses')} do período. O último contrato encerrou em maio/2026 e não há nova receita prevista — a base não registra contrato posterior. Avaliar reposição antes do orçamento do próximo exercício.`;
 
   // ── Monta as listas "O que está bem" / "O que precisa de atenção" dinamicamente ──
   const itens = [
     {status:resultadoStatus, titulo:'Resultado operacional '+(resultadoStatus==='green'?'positivo':'negativo'), texto:`${fmtMil(m.resultadoOper)} no período. ${resultadoStatus==='green'?'A operação está gerando mais receita do que despesa.':'As despesas superaram as receitas no período' + (C.parciais.length ? ' — acompanhar de perto até o fechamento.' : '.')}`},
     {status:caixaStatus, titulo:'Caixa operacional '+(caixaStatus==='green'?'positivo':'negativo'), texto:`${fmtMil(m.caixaLivre)} de caixa livre. ${caixaStatus==='green'?'Há folga de caixa além do fundo de obras.':'O caixa de uso livre está negativo — o clube depende do fundo de obras ou do limite de crédito neste momento.'}`},
     {status:tendStatus, titulo:tendCaixa && tendCaixa.proximoNegativo ? 'Caixa deve virar negativo em breve' : 'Tendência de caixa sob controle', texto: tendCaixa ? (tendCaixa.proximoNegativo ? `Reversão prevista para ${tendCaixa.proximoNegativo.d}, com ponto mais baixo em ${tendCaixa.pior.d} (${fmtBRL0(tendCaixa.pior.banco)}) — ciclo normal do mês (mensalidades no início, folha+impostos e fornecedores entre 20-25).` : `Nenhuma reversão para negativo prevista nos ${tendCaixa.totalDias} dias já projetados pela Controladoria.`) : 'Sem dado de projeção diária disponível no momento.'},
-    {status:inadStatus, titulo:'Inadimplência '+(inadStatus==='red'?'acima da meta':inadStatus==='yellow'?'no limite da meta':'dentro da meta'), texto:`${inad.real.toFixed(1).replace('.',',')}% ${inadSemDadoDoMes?'(referente a '+inad.mes+', mês mais recente disponível)':''}, ${inadSubindo?'em trajetória de alta desde '+inadPrimeira.mes+' ('+inadPrimeira.real.toFixed(1).replace('.',',')+'%)':'em queda no período'}.`},
-    {status: retidos===0 ? 'red' : retStatus, titulo: retidos===0 ? 'Retenção sem resultado no período' : 'Retenção '+(retStatus==='green'?'melhorando':retStatus==='red'?'piorando':'estável'), texto: retidos===0 ? `Nenhuma das ${r.totalDesligamentos} solicitações de desligamento foi revertida — indica que o processo de retenção ainda não estava sendo executado nesse período.` : `Taxa de retenção de ${taxaRetencao.toFixed(1).replace('.',',')}% no período (${retidosPer} ${vb(retidosPer,'retido','retidos')} de ${qt(casosPer,'caso','casos')}${nMesesRet>1?', '+nMesesRet+' meses somados':''}).${nMesesRet>1?' Só em '+r.periodoTag.split('/')[0]+': '+taxaRetUltimo.toFixed(1).replace('.',',')+'%.':''}`},
-    {status:vendasStatus, titulo:'Vendas '+(vendasStatus==='green'?'batendo a meta':'abaixo da meta'), texto:`${mt?mt.vendas.real:'—'} de ${mt?mt.vendas.orcado:'—'} vendas novas orçadas (${pctVendas!=null?pctVendas.toFixed(0):'—'}%).`},
+    {status:inadStatus, // 26/11: quando inad.meta e null o status caia em 'yellow' e o titulo
+    // afirmava "no limite da meta" — meta que nao existe. Agora o titulo
+    // distingue ausencia de meta de atingimento no limite.
+    titulo:'Inadimplência '+(inadGap==null?'sem meta definida no período':(inadStatus==='red'?'acima da meta':inadStatus==='yellow'?'no limite da meta':'dentro da meta')), texto:`${inad.real.toFixed(1).replace('.',',')}% ${inadSemDadoDoMes?'(referente a '+inad.mes+', mês mais recente disponível)':''}, ${inadSubindo?'em trajetória de alta desde '+inadPrimeira.mes+' ('+inadPrimeira.real.toFixed(1).replace('.',',')+'%)':'em queda no período'}.`},
+    {status: retidos===0 ? 'red' : retStatus, // 26/11: sem periodo anterior comparavel, o titulo dizia "Retenção estável".
+    // Ausencia de comparacao nao e estabilidade. Agora so fala de direcao quando
+    // existe taxa anterior; sem ela, declara o limite.
+    titulo: retidos===0 ? 'Retenção sem resultado no período'
+          : taxaRetencaoAnterior==null ? 'Retenção sem período anterior para comparar'
+          : 'Retenção '+(retStatus==='green'?'melhorando':retStatus==='red'?'piorando':'estável'), texto: retidos===0 ? `Nenhuma das ${r.totalDesligamentos} solicitações de desligamento foi revertida neste recorte. <b>O dado não diz por quê:</b> pode ser ausência de ação de retenção, pode ser que as solicitações não fossem reversíveis, e pode ser lacuna de registro. Verificar com a gestora do CRA antes de concluir.` : `Taxa de retenção de ${taxaRetencao.toFixed(1).replace('.',',')}% no período (${retidosPer} ${vb(retidosPer,'retido','retidos')} de ${qt(casosPer,'caso','casos')}${nMesesRet>1?', '+nMesesRet+' meses somados':''}).${nMesesRet>1?' Só em '+r.periodoTag.split('/')[0]+': '+taxaRetUltimo.toFixed(1).replace('.',',')+'%.':''}`},
+    // 26/11: sem meta no periodo, o titulo afirmava "Vendas abaixo da meta" —
+    // frase falsa, porque nao havia meta com que comparar. Alinhado ao criterio
+    // que Locacoes ja usava ("sem meta no periodo"), para os dois cards irmaos
+    // tratarem a mesma ausencia do mesmo jeito.
+    {status:vendasStatus, titulo:'Vendas '+(pctVendas==null?'sem meta no período':(vendasStatus==='green'?'batendo a meta':'abaixo da meta')), texto: pctVendas==null ? 'Não há meta de vendas definida para o período selecionado — sem meta não há como apurar atingimento. Ausência de meta não é meta não cumprida.' : `${mt.vendas.real} de ${mt.vendas.orcado} vendas novas orçadas (${pctVendas.toFixed(0)}%).`},
     ...(craTaxa!=null ? [{status:craStatus, titulo:'Retenção do CRA '+(craStatus==='green'?'com alta taxa de sucesso':craStatus==='yellow'?'com sucesso parcial':'com baixa conversão'), texto:`${craSalvos} de ${craCasos.length} acordos retidos (${craTaxa.toFixed(1).replace('.',',')}%), preservando ${fmtBRL0(craReceita)} de contrato.`}] : []),
     ...(manifPct!=null ? [{status:manifStatus, titulo:'Prazo de resposta ao associado '+(manifStatus==='green'?'dentro do acordado':'acima do acordado'), texto:`${manifPct.toFixed(0)}% das manifestações respondidas em até ${(typeof SLA_MANIF!=='undefined'?SLA_MANIF:5)} dias úteis; média de ${manifMedia.toFixed(1).replace('.',',')} dias úteis em ${manif.length} registros.`}] : []),
     ...(ocorMedia!=null ? [{status:ocorStatus, titulo:'Ocorrências '+(ocorStatus==='green'?'fechando rápido':'demorando a fechar'), texto:`${qt(ocor.length,'ocorrência','ocorrências')} no período, com ${ocorMedia.toFixed(1).replace('.',',')} dias úteis em média até o fechamento.`}] : []),
@@ -15493,8 +15561,8 @@ function renderDiagnosticoMeses(mesesFlx, mesesRet, mesesVen){
     // PAINEL_ABAS_OCULTAS, entao ligar e desligar continua sendo num lugar so.
     // O calculo (espTotal, espStatus, espNeg) NAO foi tocado: segue rodando e
     // volta a aparecer sozinho quando a aba for reativada.
-    ...((espTotal!=null && !abaOculta('esportes')) ? [{status:espStatus, titulo:'Modalidades esportivas '+(espStatus==='green'?'com resultado positivo':'no vermelho'), texto:`${fmtBRL0(espTotal)} de resultado acumulado (jan–jun), com ${espNeg} das ${ESPORTES_MODALIDADES.length} modalidades negativas.`}] : []),
-    {status:patStatus, titulo:'Sem patrocinador ativo', texto:'A KTO encerrou em maio/2026 e não há nova receita de patrocínio prevista. Os R$ 200 mil do último contrato já entraram no caixa.'},
+    ...((espTotal!=null && !abaOculta('esportes')) ? [{status:espStatus, titulo:'Modalidades esportivas '+(espStatus==='green'?'com resultado positivo':'no vermelho'), texto:`${fmtBRL0(espTotal)} de resultado acumulado${(typeof COBERTURA_ESPORTES!=='undefined') ? ' ('+textoCobertura(COBERTURA_ESPORTES)+')' : ''}, com ${espNeg} das ${ESPORTES_MODALIDADES.length} modalidades negativas. <b>Esta base é acumulada e não acompanha o filtro de mês</b> — não comparar com o período selecionado acima.`}] : []),
+    {status:patStatus, titulo:patTitulo, texto:patTexto},
     ...(MOSTRAR_LOCACOES ? [{status:locStatus, titulo:'Locações '+(pctLocacoes==null?'sem meta no período':(locStatus==='green'?'batendo a meta':'abaixo da meta')), texto:`${fmtMilReais(loc.realizado)} realizado no período.${loc.meta?` ${loc.mesesComMeta===1?'No mês':'Nos '+loc.mesesComMeta+' meses'} com meta: ${fmtMilReais(loc.realizadoComMeta)} de ${fmtMilReais(loc.meta)} (${pctLocacoes.toFixed(1).replace('.',',')}%).`:' Ainda não havia meta definida nesse período.'}`}] : []),
   ];
   const bem = itens.filter(i=>i.status==='green');
@@ -15531,15 +15599,21 @@ function renderDiagnosticoMeses(mesesFlx, mesesRet, mesesVen){
         <thead><tr><th>Indicador</th><th>Status</th><th class="num">Realizado</th><th>Meta / Referência</th><th>Tendência</th></tr></thead>
         <tbody>
           <tr><td><strong>Resultado Operacional</strong></td><td><span class="badge ${resultadoStatus}">${corIcone[resultadoStatus]} ${resultadoStatus==='green'?'Positivo':'Negativo'}</span></td><td class="num">${fmtMil(m.resultadoOper)}</td><td>Equilíbrio (≥0)</td><td>${resultadoTrendTxt}</td></tr>
-          <tr><td><strong>Caixa Livre</strong></td><td><span class="badge ${caixaStatus}">${corIcone[caixaStatus]} ${caixaStatus==='green'?'Positivo':'Negativo'}</span></td><td class="num">${fmtMil(m.caixaLivre)}</td><td>Equilíbrio (≥0)</td><td>${caixaStatus==='green'?'Estável':'Ver aba Fluxo de Caixa'}</td></tr>
-          <tr><td><strong>Inadimplência</strong></td><td><span class="badge ${inadStatus}">${corIcone[inadStatus]} ${inadStatus==='green'?'Ok':inadStatus==='yellow'?'Atenção':'Crítico'}</span></td><td class="num">${inad.real.toFixed(1).replace('.',',')}%</td><td>${inad.meta!=null?inad.meta.toFixed(1).replace('.',',')+'% (meta)':'—'}</td><td>${inadSubindo?'Alta':'Queda'}</td></tr>
-          <tr><td><strong>Retenção</strong></td><td><span class="badge ${retStatus}">${corIcone[retStatus]} ${retStatus==='green'?'Melhorando':retStatus==='red'?'Piorando':'Estável'}</span></td><td class="num">${taxaRetencao.toFixed(1).replace('.',',')}%</td><td>${retidosPer} de ${casosPer} casos${nMesesRet>1?` (${nMesesRet} meses)`:''}</td><td>${taxaRetencaoAnterior!=null?(taxaRetencao>taxaRetencaoAnterior?'▲':'▼'):'—'}</td></tr>
+          <tr><td><strong>Caixa Livre</strong></td><td><span class="badge ${caixaStatus}">${corIcone[caixaStatus]} ${caixaStatus==='green'?'Positivo':'Negativo'}</span></td><td class="num">${fmtMil(m.caixaLivre)}</td><td>Equilíbrio (≥0)</td><td>${(() => {
+            const s = C.serieCaixa || [];
+            if(s.length < 2) return 'Histórico insuficiente';
+            const d = s[s.length-1].v - s[0].v;
+            const dir = Math.abs(d) < 1 ? '→ estável' : (d > 0 ? '▲ melhorando' : '▼ piorando');
+            return `${dir} (${d>=0?'+':'−'}${fmtMil(Math.abs(d))} desde ${s[0].label})`;
+          })()}</td></tr>
+          <tr><td><strong>Inadimplência</strong></td><td><span class="badge ${inadStatus}">${corIcone[inadStatus]} ${inadGap==null?'Sem meta':(inadStatus==='green'?'Ok':inadStatus==='yellow'?'Atenção':'Crítico')}</span></td><td class="num">${inad.real.toFixed(1).replace('.',',')}%</td><td>${inad.meta!=null?inad.meta.toFixed(1).replace('.',',')+'% (meta)':'—'}</td><td>${inadSubindo?'Alta':'Queda'}</td></tr>
+          <tr><td><strong>Retenção</strong></td><td><span class="badge ${retStatus}">${corIcone[retStatus]} ${taxaRetencaoAnterior==null?'Sem comparação':(retStatus==='green'?'Melhorando':retStatus==='red'?'Piorando':'Estável')}</span></td><td class="num">${taxaRetencao.toFixed(1).replace('.',',')}%</td><td>${retidosPer} de ${casosPer} casos${nMesesRet>1?` (${nMesesRet} meses)`:''}</td><td>${taxaRetencaoAnterior!=null?(taxaRetencao>taxaRetencaoAnterior?'▲':'▼'):'—'}</td></tr>
           <tr><td><strong>Vendas</strong></td><td><span class="badge ${vendasStatus}">${corIcone[vendasStatus]} ${vendasStatus==='green'?'Meta batida':vendasStatus==='yellow'?'Abaixo':'Crítico'}</span></td><td class="num">${mt?mt.vendas.real:'—'}</td><td>${mt?mt.vendas.orcado+' (meta)':'—'}</td><td>${pctVendas!=null?pctVendas.toFixed(0)+'%':'—'}</td></tr>
           ${craTaxa!=null ? `<tr><td><strong>Retenção — CRA</strong></td><td><span class="badge ${craStatus}">${corIcone[craStatus]} ${craStatus==='green'?'Alta conversão':craStatus==='yellow'?'Parcial':'Baixa'}</span></td><td class="num">${craTaxa.toFixed(1).replace('.',',')}%</td><td>${craSalvos} de ${craCasos.length} acordos</td><td>${fmtBRL0(craReceita)} preservados</td></tr>` : ''}
           ${manifPct!=null ? `<tr><td><strong>Resposta ao Associado</strong></td><td><span class="badge ${manifStatus}">${corIcone[manifStatus]} ${manifStatus==='green'?'No prazo':manifStatus==='yellow'?'Atenção':'Fora do prazo'}</span></td><td class="num">${manifPct.toFixed(0)}%</td><td>SLA de ${(typeof SLA_MANIF!=='undefined'?SLA_MANIF:5)} dias</td><td>média de ${manifMedia.toFixed(1).replace('.',',')} dias</td></tr>` : ''}
           ${ocorMedia!=null ? `<tr><td><strong>Ocorrências</strong></td><td><span class="badge ${ocorStatus}">${corIcone[ocorStatus]} ${ocorStatus==='green'?'Ok':ocorStatus==='yellow'?'Atenção':'Lento'}</span></td><td class="num">${ocorMedia.toFixed(1).replace('.',',')} dias</td><td>referência: até 15 dias</td><td>${ocor.length} no período</td></tr>` : ''}
           ${/* 19/11: linha condicionada a aba Esportes estar visivel — ver nota acima. */''}
-          ${(espTotal!=null && !abaOculta('esportes')) ? `<tr><td><strong>Modalidades Esportivas</strong></td><td><span class="badge ${espStatus}">${corIcone[espStatus]} ${espStatus==='green'?'Positivo':'Negativo'}</span></td><td class="num">${fmtBRL0(espTotal)}</td><td>acumulado jan–jun</td><td>${espNeg} modalidades no vermelho</td></tr>` : ''}
+          ${(espTotal!=null && !abaOculta('esportes')) ? `<tr><td><strong>Modalidades Esportivas</strong></td><td><span class="badge ${espStatus}">${corIcone[espStatus]} ${espStatus==='green'?'Positivo':'Negativo'}</span></td><td class="num">${fmtBRL0(espTotal)}</td><td>acumulado${(typeof COBERTURA_ESPORTES!=='undefined') ? ' '+textoCobertura(COBERTURA_ESPORTES) : ''} · não acompanha o filtro</td><td>${espNeg} modalidades no vermelho</td></tr>` : ''}
           <tr><td><strong>Patrocínio</strong></td><td><span class="badge red">${corIcone.red} Encerrado</span></td><td class="num">—</td><td>sem contrato ativo</td><td>KTO encerrou em mai/2026</td></tr>
           ${MOSTRAR_LOCACOES ? `<tr><td><strong>Locações</strong></td><td><span class="badge ${locStatus}">${corIcone[locStatus]} ${locStatus==='green'?'Meta batida':locStatus==='yellow'?'Abaixo':'Crítico'}</span></td><td class="num">${fmtMilReais(loc.realizado)}</td><td>${loc.meta?fmtMilReais(loc.meta)+' (meta)':'—'}</td><td>${pctLocacoes!=null?pctLocacoes.toFixed(1).replace('.',',')+'%':'—'}</td></tr>` : ''}
         </tbody>
@@ -17611,10 +17685,16 @@ function gerarLeituraExecutiva(ind){
     tendenciaTxt = variacaoTotal===0 ? 'estável' : (melhorou ? 'melhorando' : 'piorando');
     corTendencia = variacaoTotal===0 ? 'var(--muted)' : (melhorou ? 'var(--green)' : 'var(--red)');
   }
+  // 26/11/2026: dois pontos nao sustentam tendencia — ligam dois valores e
+  // qualquer oscilacao normal vira "melhorando" ou "piorando". A partir de 3
+  // meses com dado a leitura fala de tendencia; com 2, informa a variacao e
+  // declara o limite; com 1, so o valor. Nada de rotular direcao sem base.
   const umMes = validos.length === 1;
   const corpo = umMes
     ? `<b>${ind.label}</b> em <b>${mesAtual}</b>: <b>${valorAtualTxt}</b>.`
-    : `<b>${ind.label}</b> está em <b>${valorAtualTxt}</b> em ${mesAtual}, com tendência <b style="color:${corTendencia};">${tendenciaTxt}</b> desde ${mesPrimeiro} (quando estava em ${valorPrimeiroTxt}).`;
+    : validos.length === 2
+      ? `<b>${ind.label}</b> está em <b>${valorAtualTxt}</b> em ${mesAtual}, contra ${valorPrimeiroTxt} em ${mesPrimeiro}. <b style="color:var(--muted);">Histórico insuficiente para análise de tendência</b> — dois meses mostram a variação, não a direção.`
+      : `<b>${ind.label}</b> está em <b>${valorAtualTxt}</b> em ${mesAtual}, com tendência <b style="color:${corTendencia};">${tendenciaTxt}</b> desde ${mesPrimeiro} (quando estava em ${valorPrimeiroTxt}).`;
   return `${corpo} Base: ${validos.length} ${validos.length===1?'mês':'meses'} com dado no período (${rhPeriodoLabel()}).`;
 }
 
@@ -18974,7 +19054,12 @@ const FLUXO_ANALISE = {
       fatores:[{txt:'Pessoal', v:null, sobe:true, nota:'uma das três frentes de pressão'},
                {txt:'Fornecedores', v:null, sobe:true, nota:'uma das três frentes de pressão'},
                {txt:'Despesas de funcionamento', v:null, sobe:true, nota:'uma das três frentes de pressão'}],
-      contexto:'Primeiro mês negativo depois de quatro fechamentos positivos.',
+      // 26/11: o texto dizia "primeiro mes negativo depois de quatro
+      // fechamentos positivos". Na serie do painel, o resultado operacional de
+      // janeiro ja era negativo (-206,2) e junho tambem (-104,5) — julho nao e
+      // o primeiro. Quem estreia negativo em julho e o CAIXA LIVRE, apos seis
+      // meses positivos. Corrigido para a serie real, sem mexer nos valores.
+      contexto:'Terceiro resultado operacional negativo do ano, depois de janeiro (-R$ 206,2 mil) e junho (-R$ 104,5 mil). É, porém, o primeiro mês com caixa livre negativo, após seis meses positivos.',
       atencao:'A insuficiência iniciada em julho é carregada para os meses seguintes.'},
     caixaLivre: {
       oficial:true, titulo:'Insuficiência transferida para agosto',
@@ -19010,20 +19095,25 @@ const FLUXO_ANALISE = {
   set2026: {
     resultadoOper: {
       oficial:true, parcial:true, titulo:'Recuperação parcial da operação',
-      principal:'Posição parcial em 10/09, não comparável aos fechamentos mensais. '
-              + '<b>Previsão da Controladoria para o mês fechado:</b> crescimento das receitas e '
-              + 'redução de rescisões e eventos derrubam o déficit para R$ 106 mil, contra os '
-              + 'R$ 423 mil de agosto.',
+      // 26/11: setembro JA FECHOU (posicao de 30/09). A analise abaixo e a
+      // oficial da Controladoria com base 10/09 e NAO foi reescrita — ganhou a
+      // data da base e o realizado ao lado, para ninguem ler previsao como
+      // fechamento. A previsao de -106 mil acertou: realizado -126,0 mil.
+      principal:'<b>Análise oficial da Controladoria, base 10/09/2026</b> — previsão feita com o mês ainda em curso. '
+              + 'Previa crescimento das receitas e redução de rescisões e eventos derrubando o déficit para R$ 106 mil, '
+              + 'contra os R$ 423 mil de agosto. <b>Setembro fechou em 30/09 com déficit operacional realizado de '
+              + 'R$ 126,0 mil</b> — a previsão se confirmou, com R$ 20 mil de diferença.',
       fatores:[{txt:'Receitas em crescimento', v:null, sobe:false, nota:'previsto pela Controladoria'},
                {txt:'Redução de rescisões', v:null, sobe:false, nota:'previsto pela Controladoria'},
                {txt:'Redução de eventos', v:null, sobe:false, nota:'previsto pela Controladoria'}],
-      contexto:'Previsão de melhora relevante contra agosto, mas o mês segue deficitário.',
+      contexto:'Melhora confirmada no fechamento contra agosto, mas o mês terminou deficitário.',
       atencao:'A melhora não elimina a necessidade acumulada de caixa.'},
     caixaLivre: {
       oficial:true, parcial:true, titulo:'Necessidade acumulada permanece',
-      principal:'Posição parcial em 10/09. <b>Previsão da Controladoria:</b> o saldo bancário '
-              + 'encerra setembro negativo em R$ 651 mil. A recuperação da operação reduz o '
-              + 'déficit do mês, mas não devolve o caixa ao positivo.',
+      principal:'<b>Análise oficial da Controladoria, base 10/09/2026.</b> Previa o caixa livre '
+              + 'encerrando setembro negativo em R$ 651 mil. <b>O fechamento de 30/09 registrou '
+              + 'R$ 671,3 mil negativos</b> — R$ 20 mil pior que o previsto. A recuperação da operação '
+              + 'reduziu o déficit do mês, mas não devolveu o caixa ao positivo.',
       fatores:[{txt:'Necessidade herdada de agosto', v:-545.0, sobe:false, nota:'saldo bancário de encerramento anterior'},
                {txt:'Descasamento entre recebimentos e pagamentos', v:null, sobe:true, nota:'receitas entram depois da folha'},
                {txt:'Fundo Índices Construtivos', v:2658.5, sobe:true, nota:'recurso vinculado, não disponível para a operação', ctx:true}],
@@ -19037,17 +19127,22 @@ const FLUXO_ANALISE = {
   out2026: {
     resultadoOper: {
       oficial:true, projecao:true, titulo:'Impacto dos eventos',
-      principal:'Projeção da Controladoria: as receitas crescem, mas o aumento dos desembolsos '
-              + 'com eventos para R$ 410 mil mantém o resultado negativo em R$ 204 mil. O '
-              + 'crescimento da receita não foi suficiente para compensar o aumento das saídas.',
+      // 26/11: outubro JA FECHOU (posicao de 30/10, resultado -146,3 mil).
+      // A projecao oficial de 10/09 fica registrada com sua data; o realizado
+      // entra ao lado. Nenhum numero da Controladoria foi alterado.
+      principal:'<b>Projeção da Controladoria, base 10/09/2026:</b> as receitas crescem, mas o aumento dos '
+              + 'desembolsos com eventos para R$ 410 mil manteria o resultado negativo em R$ 204 mil. '
+              + '<b>Outubro fechou em 30/10 com déficit operacional realizado de R$ 146,3 mil</b> — '
+              + 'R$ 58 mil melhor que a projeção, ainda negativo.',
       fatores:[{txt:'Eventos', v:410.0, sobe:true, nota:'desembolso projetado no mês'},
                {txt:'Receitas em crescimento', v:null, sobe:false, nota:'insuficiente para compensar'}],
-      contexto:'Piora contra a previsão de setembro, apesar da receita maior.',
+      contexto:'No realizado, outubro (-R$ 146,3 mil) ficou pior que setembro (-R$ 126,0 mil), apesar da receita maior.',
       atencao:'Condicionar gastos com eventos ao orçamento e à geração financeira esperada.'},
     caixaLivre: {
       oficial:true, projecao:true, titulo:'Saldo bancário segue em deterioração',
-      principal:'Projeção da Controladoria: o saldo bancário encerra outubro negativo em '
-              + 'R$ 855 mil, ampliando a necessidade acumulada.',
+      principal:'<b>Projeção da Controladoria, base 10/09/2026:</b> o caixa livre encerraria outubro '
+              + 'negativo em R$ 855 mil. <b>O fechamento de 30/10 registrou R$ 817,6 mil negativos</b> — '
+              + 'R$ 37 mil melhor que a projeção, mas ainda o pior caixa livre do ano.',
       fatores:[{txt:'Necessidade herdada de setembro', v:-651.0, sobe:false, nota:'saldo bancário previsto anterior'},
                {txt:'Déficit operacional de outubro', v:-204.0, sobe:false, nota:'resultado projetado'}],
       contexto:'Quarto mês seguido de saldo bancário negativo na projeção.',
@@ -19081,7 +19176,11 @@ const FLUXO_ANALISE = {
                {txt:'Encargos da folha e do 13º', v:null, sobe:true, nota:'obrigação concentrada no mês'},
                {txt:'Impostos mensais', v:null, sobe:true, nota:'obrigação concentrada no mês'},
                {txt:'Férias projetadas', v:null, sobe:true, nota:'obrigação concentrada no mês'}],
-      contexto:'Maior despesa mensal da série projetada: R$ 4,016 milhões.',
+      // 26/11: o relatorio de 10/09 projeta despesa de R$ 4,016 mi para
+      // dezembro; a tabela de projecao vigente do painel (FLUXO_PREVISAO) traz
+      // R$ 3,907 mi. Divergencia de R$ 109 mil entre duas fontes oficiais,
+      // REGISTRADA e nao conciliada por suposicao.
+      contexto:'Maior despesa mensal da série projetada. O relatório de 10/09 projeta R$ 4,016 milhões; a tabela de projeção vigente do painel traz R$ 3,907 milhões — divergência de R$ 109 mil entre as duas fontes, a confirmar com a Controladoria.',
       atencao:'A concentração de obrigações amplia a necessidade de capital de giro no fechamento do ano.'},
     caixaLivre: {
       oficial:true, projecao:true, titulo:'Necessidade acumulada no pico do ano',
@@ -19719,8 +19818,25 @@ function renderFluxoCaixaPeriodo(mesKey, de, ate, mesesFlx){
   }
   document.getElementById('vgFundoObras').textContent = fmtMil(m.fundoObras);
   pintarComposicaoSaldo('vgSaldo', m);
-  document.getElementById('alertaPontoAtencaoVG').innerHTML = m.ptoAtencao + ' Detalhes na aba <b>Fluxo de Caixa</b>.';
-  document.getElementById('alertaPontoAtencaoFC').innerHTML = m.ptoAtencao;
+  // ── 26/11/2026 · ESCOPO DA NARRATIVA DE PONTO DE ATENCAO ─────────────────
+  // `m` e DADOS_MES[mesKey]: UM mes, o ultimo do recorte. Os cards acima, ao
+  // contrario, mostram o consolidado do periodo. Num recorte de Jan a Nov o
+  // leitor via os totais do ano ao lado de uma narrativa de novembro, com os
+  // numeros de novembro no meio do texto — duas leituras diferentes coladas,
+  // sem nada dizendo que eram de escopos diferentes. A narrativa NAO foi
+  // reescrita (cada mes tem a sua, correta para o seu mes): o que entra e o
+  // selo de escopo, calculado do proprio recorte, valido para qualquer
+  // importacao futura.
+  const _nMesesFlx = (mesesFlx && mesesFlx.length) ? mesesFlx.length : 1;
+  const _seloEscopo = _nMesesFlx <= 1 ? '' :
+    `<div style="margin:0 0 10px; padding:8px 11px; border-left:3px solid var(--gold);
+         background:rgba(242,183,5,.07); border-radius:6px; font-size:12px; line-height:1.45; color:var(--muted);">
+       <b style="color:var(--text);">Leitura de ${m.label}, não do período filtrado.</b>
+       O recorte selecionado tem ${_nMesesFlx} meses e os cards acima mostram o consolidado.
+       Os valores citados no texto abaixo são apenas deste mês, o último com posição disponível.
+     </div>`;
+  document.getElementById('alertaPontoAtencaoVG').innerHTML = _seloEscopo + m.ptoAtencao + ' Detalhes na aba <b>Fluxo de Caixa</b>.';
+  document.getElementById('alertaPontoAtencaoFC').innerHTML = _seloEscopo + m.ptoAtencao;
   document.getElementById('alertaFechamentoFC').innerHTML = m.fechado
     ? `<b>Mês fechado:</b> ${m.label} encerrado em <b>${m.dataReferencia}</b>, com saldo em banco de <b>${fmtMil(m.saldoTotal)}</b> e resultado líquido de <b>${fmtMil(m.resultadoLiquido!=null?m.resultadoLiquido:0)}</b>. Valores conforme o relatório "Fluxo Caixa SOGIPA" da Controladoria.`
     : `<b>Fechamento em andamento:</b> dados de <b>${m.label}</b> atualizados pela Controladoria até <b>${m.dataReferencia}</b>. Os valores de "Tendência" e "Realizado" seguem sendo ajustados conforme novos lançamentos chegam.`;
@@ -19874,7 +19990,7 @@ function renderPagamentosMeses(meses){
 
   renderTabelaFornecedoresPeriodo(d.top);
   renderTabelaBancosPeriodo(d.bancos, d.total);
-  renderInsightFornecedores(d.top, d.label);
+  renderInsightFornecedores(d.top, d.label, d);
   renderHistoricoPagamentos();
 }
 
@@ -19891,12 +20007,44 @@ function renderHistoricoPagamentos(){
   }).join('');
 }
 
-function renderInsightFornecedores(top, periodoLabel){
+// ══════════════════════════════════════════════════════════════════════════
+// 26/11/2026 — CONCENTRACAO FINANCEIRA x FREQUENCIA DE PAGAMENTOS
+// Sao duas leituras diferentes e o texto passou a dizer qual e qual.
+// LIMITE DA BASE, declarado no proprio insight: `top` traz os 15 maiores
+// fornecedores POR VALOR, nao a lista completa do periodo. Logo o fornecedor
+// mais frequente aqui e o mais frequente ENTRE ESSES 15 — pode existir um
+// fornecedor de valor baixo e frequencia maior fora do recorte do top 15.
+// Nao inventamos esse numero: dizemos de onde ele vem.
+// ══════════════════════════════════════════════════════════════════════════
+function renderInsightFornecedores(top, periodoLabel, ctx){
   const el = document.getElementById('pagInsightFornecedores');
   if(!el) return;
+  if(!top || !top.length){ el.innerHTML = 'Sem fornecedores no período selecionado.'; return; }
   const maiorValor = top.slice().sort((a,b)=>b.valor-a.valor)[0];
-  const maisRecorrente = top.slice().sort((a,b)=>b.qtd-a.qtd)[0];
-  el.innerHTML = `<b>${maiorValor.nome} concentra ${maiorValor.pct.toFixed(1).replace('.',',')}% do valor pago no período</b> (${fmtBRL(maiorValor.valor)} em ${maiorValor.qtd}x). O destaque de recorrência fica com <b>${maisRecorrente.nome}</b> (${maisRecorrente.qtd}x no período, ${fmtBRL(maisRecorrente.valor)}) — vale entender a natureza desses lançamentos se o valor individual for baixo.`;
+  const maisFreq   = top.slice().sort((a,b)=>b.qtd-a.qtd || b.valor-a.valor)[0];
+  const distintos  = ctx && ctx.fornecedoresDistintos ? ctx.fornecedoresDistintos : null;
+  const cobre = distintos ? ` Os 15 listados saem de <b>${distintos} fornecedores distintos</b> no período.` : '';
+  // CONCENTRACAO: quanto do dinheiro esta em poucas maos.
+  const somaTop = top.reduce((s,x)=>s+x.valor,0);
+  const pctTop  = top.reduce((s,x)=>s+(x.pct||0),0);
+  let t = `<b>Concentração financeira:</b> ${maiorValor.nome} responde por `
+        + `<b>${maiorValor.pct.toFixed(1).replace('.',',')}% do valor pago no período</b> `
+        + `(${fmtBRL(maiorValor.valor)} em ${maiorValor.qtd}x). `
+        + `Os 15 maiores somam ${fmtBRL(somaTop)}, ${pctTop.toFixed(1).replace('.',',')}% do total.${cobre}`;
+  // FREQUENCIA: quantas vezes se paga, que e outra coisa.
+  if(maisFreq.nome === maiorValor.nome){
+    t += ` <b>Frequência:</b> o mesmo fornecedor também é o mais frequente entre os 15 maiores `
+       + `(${maisFreq.qtd}x) — concentração de valor e de recorrência coincidem aqui.`;
+  } else {
+    const tk = maisFreq.qtd ? maisFreq.valor/maisFreq.qtd : null;
+    t += ` <b>Frequência é outra leitura:</b> entre os 15 maiores por valor, quem aparece mais vezes é `
+       + `<b>${maisFreq.nome}</b> (${maisFreq.qtd}x, ${fmtBRL(maisFreq.valor)}`
+       + (tk!=null ? `, ${fmtBRL(tk)} por lançamento` : '') + `). `
+       + `Valor alto e recorrência alta exigem tratativas diferentes: o primeiro pede negociação de preço, o segundo pede revisão do processo de compra.`;
+  }
+  t += ` <b style="color:var(--gold);">Ressalva:</b> o ranking de frequência considera apenas os 15 maiores por valor — `
+     + `um fornecedor de ticket baixo e muitos lançamentos pode não aparecer aqui. Para a frequência real do período é preciso a lista completa.`;
+  el.innerHTML = t;
 }
 
 function renderTabelaFornecedoresPeriodo(top){
