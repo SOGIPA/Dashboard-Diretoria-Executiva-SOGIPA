@@ -1,6 +1,24 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v417 · 26/11/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v420 · 01/12/2026
+     Ajuste visual da tabela Detalhamento por Modalidade (Esportes): colunas
+     mensais de largura fixa, numeros alinhados a direita com tabular-nums,
+     R$ e valor sem quebra de linha, celulas mais compactas, primeira coluna
+     fixa na rolagem horizontal e celula sem informacao distinta do zero.
+     CSS restrito a .esp-tab / .esp-scroll. Nenhum numero, calculo, grafico,
+     filtro ou base alterado.
+     Esportes REATIVADA e atualizada com a planilha de RESULTADO OPERACIONAL
+     de jan a out/2026: 34 modalidades (entra Esporte Verao), serie mensal
+     completa, acumulado declarado de R$ 1.354.417 e inscritos de ago, set e
+     out (5.242 / 5.654 / 5.898). O comparativo com 2025 ja estava na base de
+     orcamento e confere com a planilha. Celula vazia deixou de virar R$ 0 nos
+     cards, no ranking e na tabela. Demais setores e Painel do Presidente
+     inalterados.
+     Reingresso: fechamento de novembro/2026 (01 a 30/11) substitui a posicao
+     parcial de 23/11. 68 -> 117 reingressos, R$ 65.303,41 -> R$ 99.270,79,
+     meta 111 (105,41%), ticket calculado R$ 848,47. Campanhas 97 + 20 = 117 e
+     7 categorias = 117. Cobertura de reingresso ate 30/11/2026. Demais setores
+     e Painel do Presidente inalterados.
      Carga CRA de 26/11: resumos mensais da gestora passam a EXCLUIR os
      programados do total de solicitacoes (acumulado 678 -> 645). Desligados
      (574), retidos (69), retencoes (45), licencas (29), ocorrencias (140) e
@@ -66,6 +84,35 @@
   ::-webkit-scrollbar-thumb{background:var(--border); border-radius:4px;}
   svg text{font-family:'Segoe UI', Arial, sans-serif;}
   .scrollx{overflow-x:auto;}
+  /* ── Detalhamento por Modalidade (aba Esportes) ────────────────────────
+     Escopo fechado em .esp-tab / .esp-scroll: nenhuma outra tabela do painel
+     e alcancada por estas regras. So apresentacao — nenhum numero muda. */
+  .esp-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%;}
+  .esp-tab{width:100%; border-collapse:separate; border-spacing:0; font-size:12.5px;
+    font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1;}
+  .esp-tab th, .esp-tab td{vertical-align:middle; white-space:nowrap;
+    padding:7px 10px; border-bottom:1px solid var(--border);}
+  .esp-tab th{font-size:10.5px; letter-spacing:.06em; padding-top:8px; padding-bottom:8px;}
+  .esp-tab th.num, .esp-tab td.num{text-align:right; width:86px; min-width:86px;}
+  .esp-tab th.esp-res, .esp-tab td.esp-res{width:104px; min-width:104px;
+    border-left:1px solid var(--border);}
+  .esp-tab td.esp-vazio{color:var(--muted);}          /* sem informacao ≠ R$ 0 */
+  .esp-tab td.esp-neg{color:#ff6b6b; font-weight:700;}
+  /* primeira coluna fixa na rolagem horizontal */
+  .esp-tab th.esp-mod, .esp-tab td.esp-mod{position:sticky; left:0; z-index:2;
+    background:var(--card); text-align:left; max-width:220px;
+    overflow:hidden; text-overflow:ellipsis; box-shadow:1px 0 0 var(--border);}
+  .esp-tab thead th.esp-mod{z-index:3;}
+  .esp-tab tr.esp-total td{border-bottom:none; border-top:2px solid var(--border); font-weight:800;}
+  @media (max-width:900px){
+    .esp-tab{font-size:11.5px;}
+    /* o painel tem uma regra global de mobile com !important em th, td;
+       esta precisa do mesmo peso, e segue restrita a .esp-tab */
+    .esp-tab th, .esp-tab td{padding:6px 8px !important;}
+    .esp-tab th.esp-mod, .esp-tab td.esp-mod{max-width:124px;}
+    .esp-tab th.num, .esp-tab td.num{width:76px; min-width:76px;}
+    .esp-tab th.esp-res, .esp-tab td.esp-res{width:92px; min-width:92px;}
+  }
 
   /* ── SIDEBAR ── */
   .sidebar{
@@ -2566,6 +2613,9 @@ const COBERTURA_ESPORTES = {
   jun2026: {ini:'2026-06-01', fim:'2026-06-30'},
   jul2026: {ini:'2026-07-01', fim:'2026-07-31'},
   ago2026: {ini:'2026-08-01', fim:'2026-08-31'},
+  // 01/12: a carga oficial da Controladoria trouxe setembro e outubro fechados.
+  set2026: {ini:'2026-09-01', fim:'2026-09-30'},
+  out2026: {ini:'2026-10-01', fim:'2026-10-31'},
 };
 
 const ESPORTES_COLUNAS = [
@@ -2591,55 +2641,61 @@ const ESPORTES_COLUNAS = [
 // 'ano' é o total declarado na planilha; 'm' traz cada mês. Diferenças de ±R$ 1 entre
 // a soma dos meses e o total declarado são arredondamento de centavos na origem.
 const ESPORTES_MESES = [
-  {nome:'Aikido', ano:4014.32, m:{jan:542.11, fev:501, mar:70, abr:1245.87, mai:693.13, jun:520.21, jul:442, ago:497}},
-  {nome:'Athletic Trainning', ano:-67339.616596, m:{jan:-9550.587148, fev:-9105.559768, mar:-9423.689768, abr:-6991.693304, mai:-11334.793304, jun:-7643.293304, jul:-13290, ago:-10749}},
-  {nome:'Atletismo', ano:-238858.76945, m:{jan:-18684.13945, fev:-29090.15, mar:-19307.89, abr:-28807.02, mai:-52722.25, jun:-36803.32, jul:-53444, ago:-59398}},
-  {nome:'Ballet Gutierres', ano:4403.06, m:{jan:127.39, fev:0, mar:797.24, abr:944.77, mai:757.66, jun:763, jul:1013, ago:1057}},
-  {nome:'Basquete', ano:-31173.3308, m:{jan:-2992.1008, fev:5294.87, mar:14429.07, abr:2438.89, mai:-26896.4, jun:-35788.66, jul:12341, ago:25810}},
-  {nome:'Beach Tennis', ano:-18633.25, m:{jan:-3652.2, fev:-2418.05, mar:-3671.92, abr:-611.81, mai:-2634.29, jun:-2198.98, jul:-3446, ago:-2907}},
-  {nome:'Boxe', ano:55942.3, m:{jan:7281.79, fev:7955.28, mar:8863.86, abr:8431.56, mai:8318.8, jun:7304.01, jul:7787, ago:7506}},
-  // Modalidade que aparece pela PRIMEIRA VEZ na fonte de agosto. Não existe
-  // em ESPORTES_ORC nem na base de 2025 — o card sai sem selo de orçado, como
-  // já acontece com Esgrima. Só 'ago' é declarado: os meses anteriores vêm em
-  // branco na fonte e o acumulado 2026 (-77) é igual a ago/26, o que prova que
-  // jan–jul não teve movimento. Não inventamos sete zeros para preencher.
-  {nome:'Dança Country', ano:-77, m:{ago:-77}},
-  // RECONCILIADA com a apresentação (fonte oficial desta carga): ela declara
-  // jul 439, ago 960 e acumulado 2026 de 1.400, deixando abr/mai/jun em branco.
-  // Os antigos mai 67 / jun 54 / jul 406 somavam 527 e contrariavam esse
-  // acumulado, então saíram. Soma agora: 1.399 — R$ 1 abaixo da trava, que é o
-  // arredondamento da própria fonte (ela publica em reais inteiros).
-  // 'ano' é a declaração antiga de jan–jul e não é lida por nenhuma tela;
-  // ficou como está para não inventar um total que a fonte não traz.
-  {nome:'Esgrima', ano:527, m:{jan:0, fev:0, mar:0, abr:0, mai:0, jun:0, jul:439, ago:960}},
-  {nome:'Fitness', ano:-11322.760871, m:{jan:200.588068, fev:-2340.295247, mar:-1058.065247, abr:-878.109482, mai:-3809.649482, jun:-1653.229482, jul:-1784, ago:-4028}},
-  {nome:'Futebol', ano:-4781.494487, m:{jan:-3991.854488, fev:271.12, mar:523.54, abr:4119.24, mai:5904.09, jun:-13386.63, jul:1779, ago:-52360}},
-  {nome:'Ginástica Artística', ano:19596.2746, m:{jan:-20559.3054, fev:-4459.16, mar:17795.75, abr:19623.38, mai:-23933.44, jun:-9955.95, jul:41085, ago:27488}},
-  {nome:'Ginástica Rítmica', ano:34747.328541, m:{jan:-7456.80267, fev:9944.359146, mar:16369.539146, abr:961.887639, mai:6365.927639, jun:16819.417639, jul:-8257, ago:11892}},
-  {nome:'Ginástica Veteranas', ano:16195.845497, m:{jan:230.74, fev:-4040.685989, mar:4566.884011, abr:3795.225825, mai:3607.735825, jun:3650.945825, jul:4385, ago:2697}},
-  {nome:'Hidroginástica', ano:47271.630255, m:{jan:-255.06, fev:163.912635, mar:9312.142635, abr:10716.394995, mai:10844.704995, jun:9654.534995, jul:6835, ago:8776}},
-  {nome:'Judô', ano:-276684.13724, m:{jan:-64587.66724, fev:-39619.86, mar:-20425.37, abr:-38686.98, mai:-30381.72, jun:-36206.54, jul:-46776, ago:-10145}},
-  {nome:'Kung Fu', ano:2298.19, m:{jan:389.1, fev:276.49, mar:457.8, abr:371.4, mai:0, jun:518.4, jul:285, ago:0}},
-  {nome:'Levantamento de Peso', ano:29956.95, m:{jan:9473.23, fev:7692.98, mar:8289.37, abr:2971.89, mai:-185.65, jun:-2177.87, jul:3893, ago:2193}},
-  {nome:'Musculação', ano:785051.14295, m:{jan:113286.13885, fev:108936.18015, mar:118082.13015, abr:108549.5146, mai:103557.3446, jun:117638.8346, jul:115001, ago:118582}},
-  {nome:'Natação', ano:86529.381095, m:{jan:-6333.65865, fev:-4908.832635, mar:19096.817365, abr:29394.585005, mai:19424.335005, jun:18458.135005, jul:11398, ago:15785}},
-  {nome:'Patinação', ano:12571.34, m:{jan:79.99, fev:362.85, mar:2087.39, abr:2544.21, mai:2729.15, jun:2037.75, jul:2730, ago:2682}},
-  {nome:'Percorrer', ano:61746.49, m:{jan:8355.04, fev:8204.96, mar:8973.49, abr:9421.77, mai:9208.84, jun:7969.39, jul:9613, ago:7977}},
-  {nome:'Personal Postura', ano:66771.16, m:{jan:12109.98, fev:8813.82, mar:4290.15, abr:15039.63, mai:0, jun:16517.58, jul:10000, ago:10970}},
-  {nome:'Personal Tênis', ano:17825.29, m:{jan:1770, fev:1890, mar:1950, abr:4825.29, mai:2320, jun:2040, jul:3030, ago:2500}},
-  // Jul/26 corrigido de -1.100 para +852: a apresentação mostra julho positivo
-  // e igual aos demais meses (852/mês de abr a ago). Nenhum outro mês foi
-  // tocado — não há evidência na fonte para alterá-los. Soma agora: 6.814,09
-  // contra 6.813 da trava (R$ 1,09 de arredondamento da fonte).
-  {nome:'Personal Vaqueiro', ano:4010.09308, m:{jan:851.68436, fev:851.68436, mar:851.68, abr:851.68436, mai:851.68, jun:851.68, jul:852, ago:852}},
-  {nome:'Punhobol', ano:-35387.31, m:{jan:-2706.57, fev:-2006.81, mar:-9825.38, abr:-6155.01, mai:-16467.07, jun:1927.53, jul:-154, ago:2053}},
-  {nome:'Ritmos', ano:2715.83, m:{jan:0, fev:0, mar:70, abr:582.63, mai:70, jun:1144.2, jul:849, ago:893}},
-  {nome:'Tênis', ano:20411.33278, m:{jan:11911.46278, fev:-6014.91, mar:14388.0, abr:-25269.09, mai:-21840.84, jun:8261.71, jul:38975, ago:38100}},
-  {nome:'Tênis de Mesa', ano:6701.9971, m:{jan:1079.9271, fev:-1615.84, mar:-1456.36, abr:-856.37, mai:4503.85, jun:-59.21, jul:5106, ago:6217}},
-  {nome:'Vôlei', ano:-35677.3296, m:{jan:-15315.9396, fev:8800.83, mar:-15282.58, abr:-16977.42, mai:-14175.64, jun:-2000.58, jul:19274, ago:-65845}},
-  {nome:'Vôlei Kika', ano:13580.66, m:{jan:177.28, fev:222.32, mar:1946.1, abr:2123.22, mai:2942.26, jun:2911.48, jul:3258, ago:2978}},
-  {nome:'Vôlei Veteranas', ano:2136.4, m:{jan:-226.73, fev:-1259.35, mar:1573.35, abr:-719.03, mai:906.16, jun:909, jul:953, ago:1465}},
-  {nome:'Yoga', ano:2032.71, m:{jan:-1062.47, fev:2241.88, mar:386.39, abr:-78.43, mai:157.86, jun:379.48, jul:8, ago:-315}},
+  // ═══ CARGA OFICIAL DE 01/12/2026 — jan a out/2026, 34 modalidades ═══
+  // Fonte: planilha RESULTADO OPERACIONAL da Controladoria, importada linha a
+  // linha. Os valores sao os da planilha, em reais inteiros, como ela publica.
+  // A carga anterior (jan-ago) trazia centavos; foram substituidos pelos
+  // numeros da fonte oficial desta carga, que passa a valer para todo o periodo.
+  //
+  // CELULA VAZIA NAO E ZERO: a chave do mes simplesmente NAO EXISTE em `m`
+  // quando a planilha deixa a celula em branco (Danca Country jan-jul,
+  // Esgrima jan-jun, e o bloco 2025 de ambas). Esporte Verao e diferente: a
+  // planilha declara 0 de abr a out, que e zero medido, e esses zeros ficam.
+  //
+  // `ano` recebe o ACUMULADO 2026 declarado pela planilha, nao a soma dos
+  // meses. Os dois diferem em poucos reais por linha (R$ 10 no total geral:
+  // 1.354.417 declarado contra 1.354.407 somado), porque a fonte arredonda
+  // cada celula para reais e soma os centavos por tras. Nada foi ajustado
+  // para fechar: o acumulado fica como a fonte declara e a serie mensal
+  // tambem. As telas somam os meses do filtro, que e o criterio do painel.
+  //
+  // Esporte Verao entra NESTA carga, pela primeira vez. Nao esta em
+  // ESPORTES_ORC nem na base de 2025, entao o card sai sem selo de orcado e
+  // sem comparativo historico, como ja acontece com Esgrima e Danca Country.
+  {nome:'Aikido', ano:5657, m:{jan:542, fev:501, mar:70, abr:1246, mai:693, jun:520, jul:442, ago:497, set:676, out:470}},
+  {nome:'Athletic Trainning', ano:-95956, m:{jan:-9551, fev:-9106, mar:-9424, abr:-6992, mai:-11335, jun:-7643, jul:-13290, ago:-10749, set:-5546, out:-12321}},
+  {nome:'Atletismo', ano:-369992, m:{jan:-18684, fev:-29090, mar:-19308, abr:-28807, mai:-52722, jun:-36803, jul:-53444, ago:-59398, set:-28657, out:-43079}},
+  {nome:'Ballet Gutierres', ano:8191, m:{jan:127, fev:0, mar:797, abr:945, mai:758, jun:763, jul:1013, ago:1057, set:1393, out:1338}},
+  {nome:'Basquete', ano:11071, m:{jan:-2992, fev:5295, mar:14429, abr:2439, mai:-26896, jun:-35789, jul:12341, ago:25810, set:9386, out:7048}},
+  {nome:'Beach Tennis', ano:-26505, m:{jan:-3652, fev:-2418, mar:-3672, abr:-612, mai:-2634, jun:-2199, jul:-3446, ago:-2907, set:-2313, out:-2651}},
+  {nome:'Boxe', ano:78585, m:{jan:7282, fev:7955, mar:8864, abr:8432, mai:8319, jun:7304, jul:7787, ago:7506, set:7660, out:7476}},
+  {nome:'Dança Country', ano:643, m:{ago:154, set:90, out:399}},
+  {nome:'Esgrima', ano:3560, m:{jul:439, ago:960, set:1080, out:1080}},
+  {nome:'Esporte Verão', ano:138472, m:{jan:142863, fev:-4935, mar:544, abr:0, mai:0, jun:0, jul:0, ago:0, set:0, out:0}},
+  {nome:'Fitness', ano:-20627, m:{jan:201, fev:-2340, mar:-1058, abr:-878, mai:-3810, jun:-1653, jul:-1784, ago:-4028, set:-4824, out:-453}},
+  {nome:'Futebol', ano:-42395, m:{jan:-3992, fev:271, mar:524, abr:4119, mai:5904, jun:-13387, jul:1779, ago:-52360, set:4962, out:9784}},
+  {nome:'Ginástica Artística', ano:87629, m:{jan:-20559, fev:-4459, mar:17796, abr:19623, mai:-23933, jun:-9956, jul:41085, ago:27488, set:7440, out:33104}},
+  {nome:'Ginástica Rítmica', ano:53843, m:{jan:-7457, fev:9944, mar:16370, abr:962, mai:6366, jun:16819, jul:-8257, ago:11892, set:7316, out:-113}},
+  {nome:'Ginástica Veteranas', ano:28825, m:{jan:231, fev:-4041, mar:4567, abr:3795, mai:3608, jun:3651, jul:4385, ago:2697, set:4294, out:5637}},
+  {nome:'Hidroginástica', ano:73490, m:{jan:-255, fev:164, mar:9312, abr:10716, mai:10845, jun:9655, jul:6835, ago:8776, set:7935, out:9507}},
+  {nome:'Judô', ano:-305645, m:{jan:-64588, fev:-39620, mar:-20425, abr:-38687, mai:-30382, jun:-36207, jul:-46776, ago:-10145, set:6602, out:-25418}},
+  {nome:'Kung Fu', ano:3620, m:{jan:389, fev:276, mar:458, abr:371, mai:259, jun:518, jul:285, ago:406, set:354, out:301}},
+  {nome:'Levantamento de Peso', ano:35223, m:{jan:9473, fev:7693, mar:8289, abr:2972, mai:-186, jun:-2178, jul:3893, ago:2193, set:1076, out:1997}},
+  {nome:'Musculação', ano:1122612, m:{jan:113286, fev:108936, mar:118082, abr:108550, mai:103557, jun:117639, jul:115001, ago:118582, set:101509, out:117470}},
+  {nome:'Natação', ano:127880, m:{jan:-6334, fev:-4909, mar:19097, abr:29395, mai:19424, jun:18458, jul:11398, ago:15785, set:9868, out:15697}},
+  {nome:'Patinação', ano:20723, m:{jan:80, fev:363, mar:2087, abr:2544, mai:2729, jun:2038, jul:2730, ago:2682, set:2751, out:2719}},
+  {nome:'Percorrer', ano:86505, m:{jan:8355, fev:8205, mar:8973, abr:9422, mai:9209, jun:7969, jul:9613, ago:7977, set:8786, out:7995}},
+  {nome:'Personal Postura', ano:105611, m:{jan:12110, fev:8814, mar:4290, abr:15040, mai:6780, jun:16518, jul:10000, ago:10970, set:11250, out:9840}},
+  {nome:'Personal Tênis Rodrigo', ano:24600, m:{jan:1770, fev:960, mar:2880, abr:3210, mai:2250, jun:2040, jul:3030, ago:2430, set:2970, out:3060}},
+  {nome:'Personal Vaqueiro', ano:8517, m:{jan:852, fev:852, mar:852, abr:852, mai:852, jun:852, jul:852, ago:852, set:852, out:852}},
+  {nome:'Punhobol', ano:-15967, m:{jan:-2707, fev:-2007, mar:-9825, abr:-6155, mai:-16467, jun:1928, jul:-154, ago:2053, set:17065, out:303}},
+  {nome:'Ritmos', ano:5538, m:{jan:0, fev:0, mar:70, abr:583, mai:70, jun:1144, jul:849, ago:893, set:854, out:1075}},
+  {nome:'Tênis', ano:82997, m:{jan:11911, fev:-6015, mar:14388, abr:-25269, mai:-21841, jun:8262, jul:38975, ago:38100, set:-8798, out:33284}},
+  {nome:'Tênis de Mesa', ano:12158, m:{jan:1080, fev:-1616, mar:-1456, abr:-856, mai:4504, jun:-59, jul:5106, ago:6217, set:3559, out:-4319}},
+  {nome:'Vôlei', ano:73285, m:{jan:-15316, fev:8801, mar:-15283, abr:-16977, mai:-14176, jun:-2001, jul:19274, ago:-65845, set:97091, out:77717}},
+  {nome:'Vôlei Kika', ano:22890, m:{jan:177, fev:222, mar:1946, abr:2123, mai:2942, jun:2911, jul:3258, ago:2978, set:3063, out:3267}},
+  {nome:'Vôlei Veteranas', ano:7202, m:{jan:-227, fev:-1562, mar:742, abr:1345, mai:966, jun:943, jul:953, ago:1465, set:1530, out:1045}},
+  {nome:'Yoga', ano:2177, m:{jan:-1062, fev:2242, mar:386, abr:-78, mai:158, jun:379, jul:8, ago:-315, set:393, out:65}},
 ];
 // Atletismo conferido em 11/08: fevereiro -29.090 e junho -36.803 (leitura anterior
 // estava errada). A soma dos meses passa a fechar com o total do ano declarado.
@@ -2709,49 +2765,146 @@ const ESPORTES_MESES = [
 // ESPORTES_MESES — ela conta nos totalizadores (senão a soma não fecharia com
 // a fonte) e não ganha card financeiro até a gestão validar.
 const ESPORTES_OCUPACAO = {
+ // INSCRITOS por competencia, do bloco TURMAS da planilha de 01/12/2026.
+ // Agosto manteve a LOTACAO levantada na carga anterior; setembro e outubro
+ // vieram so com inscritos, entao `lotacao` fica null — ausencia de dado, nao
+ // capacidade zero. Onde nao ha lotacao a tela mostra os inscritos e omite o
+ // percentual de ocupacao, em vez de dividir por um numero inventado.
+ // Agosto teve dois inscritos corrigidos pela fonte (Basquete 213 -> 216 e
+ // Beach Tennis 33 -> 30) e ganhou Esporte Verao, que a planilha declara com
+ // 0 inscritos nos tres meses.
  ago2026: [
-  {nome:'Aikido', lotacao:45, inscritos:15},
-  {nome:'Athletic Trainning', lotacao:328, inscritos:165},
-  {nome:'Atletismo', lotacao:258, inscritos:155},
-  {nome:'Ballet Gutierres', lotacao:30, inscritos:17},
-  {nome:'Basquete', lotacao:356, inscritos:213},
-  {nome:'Beach Tennis', lotacao:76, inscritos:33},
-  {nome:'Boxe', lotacao:159, inscritos:83},
-  {nome:'Dança Country', lotacao:20, inscritos:4},   // criada nesta carga (ver comentário em ESPORTES_MESES)
-  {nome:'Esgrima', lotacao:50, inscritos:10},
-  {nome:'Fitness', lotacao:78, inscritos:46},
-  {nome:'Futebol', lotacao:161, inscritos:87},
-  {nome:'Ginástica Artística', lotacao:618, inscritos:424},
-  {nome:'Ginástica Rítmica', lotacao:274, inscritos:197},
-  {nome:'Ginástica Veteranas', lotacao:139, inscritos:73},
-  {nome:'Hidroginástica', lotacao:135, inscritos:45},
-  {nome:'Judô', lotacao:424, inscritos:310},
-  {nome:'Kung Fu', lotacao:20, inscritos:6},
-  {nome:'Levantamento de Peso', lotacao:62, inscritos:14},
-  {nome:'Musculação', lotacao:3915, inscritos:1744},
-  {nome:'Natação', lotacao:707, inscritos:333},
-  {nome:'Patinação', lotacao:201, inscritos:100},
-  {nome:'Percorrer', lotacao:500, inscritos:143},
-  {nome:'Personal Postura', lotacao:500, inscritos:6},
-  {nome:'Personal Tênis', lotacao:29, inscritos:14},
-  {nome:'Personal Vaqueiro', lotacao:30, inscritos:3},
-  {nome:'Punhobol', lotacao:210, inscritos:81},
-  {nome:'Ritmos', lotacao:45, inscritos:16},
-  {nome:'Tênis', lotacao:335, inscritos:230},
-  {nome:'Tênis de Mesa', lotacao:361, inscritos:204},
-  {nome:'Vôlei', lotacao:508, inscritos:380},
-  {nome:'Vôlei Kika', lotacao:90, inscritos:44},
-  {nome:'Vôlei Veteranas', lotacao:25, inscritos:21},
-  {nome:'Yoga', lotacao:60, inscritos:26},
- ]
+   {nome:'Aikido', lotacao:45, inscritos:15},
+   {nome:'Athletic Trainning', lotacao:328, inscritos:165},
+   {nome:'Atletismo', lotacao:258, inscritos:155},
+   {nome:'Ballet Gutierres', lotacao:30, inscritos:17},
+   {nome:'Basquete', lotacao:356, inscritos:216},
+   {nome:'Beach Tennis', lotacao:76, inscritos:30},
+   {nome:'Boxe', lotacao:159, inscritos:83},
+   {nome:'Dança Country', lotacao:20, inscritos:4},
+   {nome:'Esgrima', lotacao:50, inscritos:10},
+   {nome:'Esporte Verão', lotacao:null, inscritos:0},
+   {nome:'Fitness', lotacao:78, inscritos:46},
+   {nome:'Futebol', lotacao:161, inscritos:87},
+   {nome:'Ginástica Artística', lotacao:618, inscritos:424},
+   {nome:'Ginástica Rítmica', lotacao:274, inscritos:197},
+   {nome:'Ginástica Veteranas', lotacao:139, inscritos:73},
+   {nome:'Hidroginástica', lotacao:135, inscritos:45},
+   {nome:'Judô', lotacao:424, inscritos:310},
+   {nome:'Kung Fu', lotacao:20, inscritos:6},
+   {nome:'Levantamento de Peso', lotacao:62, inscritos:14},
+   {nome:'Musculação', lotacao:3915, inscritos:1744},
+   {nome:'Natação', lotacao:707, inscritos:333},
+   {nome:'Patinação', lotacao:201, inscritos:100},
+   {nome:'Percorrer', lotacao:500, inscritos:143},
+   {nome:'Personal Postura', lotacao:500, inscritos:6},
+   {nome:'Personal Tênis Rodrigo', lotacao:29, inscritos:14},
+   {nome:'Personal Vaqueiro', lotacao:30, inscritos:3},
+   {nome:'Punhobol', lotacao:210, inscritos:81},
+   {nome:'Ritmos', lotacao:45, inscritos:16},
+   {nome:'Tênis', lotacao:335, inscritos:230},
+   {nome:'Tênis de Mesa', lotacao:361, inscritos:204},
+   {nome:'Vôlei', lotacao:508, inscritos:380},
+   {nome:'Vôlei Kika', lotacao:90, inscritos:44},
+   {nome:'Vôlei Veteranas', lotacao:25, inscritos:21},
+   {nome:'Yoga', lotacao:60, inscritos:26},
+ ],
+ set2026: [
+   {nome:'Aikido', lotacao:null, inscritos:15},
+   {nome:'Athletic Trainning', lotacao:null, inscritos:167},
+   {nome:'Atletismo', lotacao:null, inscritos:154},
+   {nome:'Ballet Gutierres', lotacao:null, inscritos:17},
+   {nome:'Basquete', lotacao:null, inscritos:209},
+   {nome:'Beach Tennis', lotacao:null, inscritos:40},
+   {nome:'Boxe', lotacao:null, inscritos:88},
+   {nome:'Dança Country', lotacao:null, inscritos:6},
+   {nome:'Esgrima', lotacao:null, inscritos:11},
+   {nome:'Esporte Verão', lotacao:null, inscritos:0},
+   {nome:'Fitness', lotacao:null, inscritos:50},
+   {nome:'Futebol', lotacao:null, inscritos:101},
+   {nome:'Ginástica Artística', lotacao:null, inscritos:426},
+   {nome:'Ginástica Rítmica', lotacao:null, inscritos:203},
+   {nome:'Ginástica Veteranas', lotacao:null, inscritos:79},
+   {nome:'Hidroginástica', lotacao:null, inscritos:46},
+   {nome:'Judô', lotacao:null, inscritos:314},
+   {nome:'Kung Fu', lotacao:null, inscritos:6},
+   {nome:'Levantamento de Peso', lotacao:null, inscritos:13},
+   {nome:'Musculação', lotacao:null, inscritos:2092},
+   {nome:'Natação', lotacao:null, inscritos:345},
+   {nome:'Patinação', lotacao:null, inscritos:101},
+   {nome:'Percorrer', lotacao:null, inscritos:145},
+   {nome:'Personal Postura', lotacao:null, inscritos:7},
+   {nome:'Personal Tênis Rodrigo', lotacao:null, inscritos:16},
+   {nome:'Personal Vaqueiro', lotacao:null, inscritos:3},
+   {nome:'Punhobol', lotacao:null, inscritos:84},
+   {nome:'Ritmos', lotacao:null, inscritos:17},
+   {nome:'Tênis', lotacao:null, inscritos:234},
+   {nome:'Tênis de Mesa', lotacao:null, inscritos:202},
+   {nome:'Vôlei', lotacao:null, inscritos:370},
+   {nome:'Vôlei Kika', lotacao:null, inscritos:46},
+   {nome:'Vôlei Veteranas', lotacao:null, inscritos:21},
+   {nome:'Yoga', lotacao:null, inscritos:26},
+ ],
+ out2026: [
+   {nome:'Aikido', lotacao:null, inscritos:18},
+   {nome:'Athletic Trainning', lotacao:null, inscritos:169},
+   {nome:'Atletismo', lotacao:null, inscritos:214},
+   {nome:'Ballet Gutierres', lotacao:null, inscritos:28},
+   {nome:'Basquete', lotacao:null, inscritos:263},
+   {nome:'Beach Tennis', lotacao:null, inscritos:44},
+   {nome:'Boxe', lotacao:null, inscritos:83},
+   {nome:'Dança Country', lotacao:null, inscritos:7},
+   {nome:'Esgrima', lotacao:null, inscritos:12},
+   {nome:'Esporte Verão', lotacao:null, inscritos:0},
+   {nome:'Fitness', lotacao:null, inscritos:49},
+   {nome:'Futebol', lotacao:null, inscritos:98},
+   {nome:'Ginástica Artística', lotacao:null, inscritos:411},
+   {nome:'Ginástica Rítmica', lotacao:null, inscritos:199},
+   {nome:'Ginástica Veteranas', lotacao:null, inscritos:77},
+   {nome:'Hidroginástica', lotacao:null, inscritos:44},
+   {nome:'Judô', lotacao:null, inscritos:307},
+   {nome:'Kung Fu', lotacao:null, inscritos:5},
+   {nome:'Levantamento de Peso', lotacao:null, inscritos:14},
+   {nome:'Musculação', lotacao:null, inscritos:2249},
+   {nome:'Natação', lotacao:null, inscritos:361},
+   {nome:'Patinação', lotacao:null, inscritos:103},
+   {nome:'Percorrer', lotacao:null, inscritos:134},
+   {nome:'Personal Postura', lotacao:null, inscritos:9},
+   {nome:'Personal Tênis Rodrigo', lotacao:null, inscritos:18},
+   {nome:'Personal Vaqueiro', lotacao:null, inscritos:3},
+   {nome:'Punhobol', lotacao:null, inscritos:83},
+   {nome:'Ritmos', lotacao:null, inscritos:17},
+   {nome:'Tênis', lotacao:null, inscritos:225},
+   {nome:'Tênis de Mesa', lotacao:null, inscritos:193},
+   {nome:'Vôlei', lotacao:null, inscritos:368},
+   {nome:'Vôlei Kika', lotacao:null, inscritos:48},
+   {nome:'Vôlei Veteranas', lotacao:null, inscritos:20},
+   {nome:'Yoga', lotacao:null, inscritos:25},
+ ],
 };
 // trava de auditoria da carga (não alimenta tela nenhuma)
 const __AUDIT_OCUPACAO = {lotacao:10749, inscritos:5242, modalidades:33};
 
 // Capacidade é foto de agosto: só aparece quando agosto está no recorte.
+// Inscritos e lotacao sao FOTO DO MES, nunca acumulado: com varios meses no
+// filtro vale a ultima competencia que tem registro — somar inscritos de
+// meses diferentes contaria o mesmo aluno mais de uma vez.
+function espOcupacaoMeses(){
+  if(typeof ESPORTES_OCUPACAO === 'undefined') return [];
+  return ORDEM_MES_ESP.filter(k => (ESPORTES_OCUPACAO[k+'2026'] || []).length);
+}
+function espOcupacaoMesKey(chaves){
+  const disp = espOcupacaoMeses();
+  const uteis = (chaves || []).filter(k => disp.includes(k));
+  return uteis.length ? uteis[uteis.length-1] : null;
+}
+function espOcupacaoRotulo(chaves){
+  const k = espOcupacaoMesKey(chaves);
+  return k ? (ROT_MES_ESP[k] || k) + '/26' : '';
+}
 function espOcupacaoSnapshot(chaves){
-  if(typeof ESPORTES_OCUPACAO === 'undefined') return null;
-  return (chaves || []).includes('ago') ? ESPORTES_OCUPACAO.ago2026 : null;
+  const k = espOcupacaoMesKey(chaves);
+  return k ? ESPORTES_OCUPACAO[k+'2026'] : null;
 }
 // O painel do Diretor não tinha formatador de inteiro com separador de milhar
 // (fmtBRL0 põe "R$" e fmtMil arredonda para milhares). Vaga e pessoa não são
@@ -2769,17 +2922,24 @@ function espOcupacaoDe(nome, chaves){
   if(!snap) return null;
   const k = espOcupNorm(nome);
   const r = snap.find(x=>espOcupNorm(x.nome) === k);
-  if(!r || !r.lotacao) return null;
-  return {lotacao:r.lotacao, inscritos:r.inscritos, pct: r.inscritos / r.lotacao * 100};
+  if(!r || r.inscritos == null) return null;
+  // lotacao ausente -> sem percentual, so a contagem de inscritos.
+  return {lotacao: r.lotacao || null, inscritos:r.inscritos,
+          pct: r.lotacao ? r.inscritos / r.lotacao * 100 : null};
 }
 function espOcupacaoTotais(chaves){
   const snap = espOcupacaoSnapshot(chaves);
   if(!snap || !snap.length) return null;
-  const lot  = snap.reduce((s,x)=>s + (x.lotacao   || 0), 0);
+  // Sem lotacao declarada na competencia, o percentual NAO e calculado: fica
+  // null e a tela mostra so os inscritos. Zero vagas seria dado inventado.
+  const comLot = snap.filter(x=>x.lotacao);
+  const lot  = comLot.reduce((s,x)=>s + x.lotacao, 0);
+  const inscComLot = comLot.reduce((s,x)=>s + (x.inscritos || 0), 0);
   const insc = snap.reduce((s,x)=>s + (x.inscritos || 0), 0);
   const fora = snap.filter(x=>x.semSerie);
-  return {lotacao:lot, inscritos:insc, pct: lot ? insc/lot*100 : 0,
-          modalidades:snap.length, fora};
+  return {lotacao: comLot.length ? lot : null, inscritos:insc,
+          pct: lot ? inscComLot/lot*100 : null,
+          comLot: comLot.length, modalidades:snap.length, fora};
 }
 // Semáforo: sinaliza USO da capacidade. Ocupação baixa não é "ruim" por si —
 // pode ser turma nova, modalidade sazonal ou vaga propositalmente folgada.
@@ -2818,7 +2978,7 @@ const ESPORTES_ORC = [
   {nome:'Patinação', od:[-9295.345833333335,-9295.345833333335,-9295.345833333335,-9295.345833333335,-9295.345833333335,-9295.345833333335,-9295.345833333335,-9295.345833333335,-9295.345833333335,-9295.345833333335,-9295.345833333335,-9295.345833333335], orr:[9114.143333333335,9114.143333333335,9114.143333333335,9114.143333333335,9114.143333333335,9114.143333333335,9114.143333333335,9114.143333333335,9114.143333333335,9114.143333333335,9114.143333333335,9114.143333333335], oi:[80,85,99,102,109,108,105,109,108,115,113,107], r25:[1190.9900000000002,1642.2899999999995,2641.67,3080.51,3537.99,3576.7299999999996,3288.1100000000006,3730.909999999999,3030.800000000001,3879.630000000001,2697.050000000001,0], i25:[80,85,99,102,109,108,105,109,108,115,113,107], n:{serv:{o:[-181.20249999999942,-181.20249999999942,-181.20249999999942,-181.20249999999942,-181.20249999999942,-181.20249999999942,-181.20249999999942,-181.20249999999942,-181.20249999999942,-181.20249999999942,-181.20249999999942,-181.20249999999942], r25:[1190.9900000000002,1642.2899999999995,2641.67,3080.51,3537.99,3576.7299999999996,3288.1100000000006,3730.909999999999,3030.800000000001,3879.630000000001,2697.050000000001,0]}, form:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, rend:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, alto:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, comp:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, ev:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}}},
   {nome:'Percorrer', od:[-25593.670833333334,-25593.670833333334,-25593.670833333334,-25593.670833333334,-25593.670833333334,-25593.670833333334,-25593.670833333334,-25593.670833333334,-25593.670833333334,-25593.670833333334,-25593.670833333334,-25593.670833333334], orr:[25004.560833333333,25004.560833333333,25004.560833333333,25004.560833333333,25004.560833333333,25004.560833333333,25004.560833333333,25004.560833333333,25004.560833333333,25004.560833333333,25004.560833333333,25004.560833333333], oi:[145,147,149,151,151,147,142,144,147,144,144,140], r25:[7396.850000000002,8087.93,7774.359999999997,8430.400000000001,7658.699999999997,7528.200000000001,8020.009999999998,7887.140000000003,6928.02,10728.060000000001,7341.119999999999,0], i25:[145,147,149,151,151,147,142,144,147,144,144,140], n:{serv:{o:[-589.1100000000006,-589.1100000000006,-589.1100000000006,-589.1100000000006,-589.1100000000006,-589.1100000000006,-589.1100000000006,-589.1100000000006,-589.1100000000006,-589.1100000000006,-589.1100000000006,-589.1100000000006], r25:[7396.850000000002,8087.93,7774.359999999997,8430.400000000001,7658.699999999997,7528.200000000001,8020.009999999998,7887.140000000003,6928.02,10728.060000000001,7341.119999999999,0]}, form:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, rend:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, alto:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, comp:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, ev:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}}},
   {nome:'Personal Postura', od:[-15214.909166666666,-15214.909166666666,-15214.909166666666,-15214.909166666666,-15214.909166666666,-15214.909166666666,-15214.909166666666,-15214.909166666666,-15214.909166666666,-15214.909166666666,-15214.909166666666,-15214.909166666666], orr:[14095.319166666666,14095.319166666666,14095.319166666666,14095.319166666666,14095.319166666666,14095.319166666666,14095.319166666666,14095.319166666666,14095.319166666666,14095.319166666666,14095.319166666666,14095.319166666666], oi:[62,63,66,68,58,60,60,63,63,66,66,66], r25:[7930.66,9722.369999999999,4263.9,0,18294.02,15324.98,5470.130000000001,0,22297.170000000002,15497.66,10763.59,0], i25:[62,63,66,68,58,60,60,63,63,66,66,66], n:{serv:{o:[-1119.5900000000001,-1119.5900000000001,-1119.5900000000001,-1119.5900000000001,-1119.5900000000001,-1119.5900000000001,-1119.5900000000001,-1119.5900000000001,-1119.5900000000001,-1119.5900000000001,-1119.5900000000001,-1119.5900000000001], r25:[7930.66,9722.369999999999,4263.9,0,18294.02,15324.98,5470.130000000001,0,22297.170000000002,15497.66,10763.59,0]}, form:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, rend:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, alto:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, comp:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, ev:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}}},
-  {nome:'Personal Tênis', od:[-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667], orr:[24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004], oi:[11,11,14,16,16,16,15,16,15,17,17,17], r25:[1565,1650,4093.25,2805,2250,2490,3450,2250,2340,4395,1305,0], i25:[11,11,14,16,16,16,15,16,15,17,17,17], n:{serv:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, form:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, rend:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, alto:{o:[2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358], r25:[1565,1650,4093.25,2805,2250,2490,3450,2250,2340,4395,1305,0]}, comp:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, ev:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}}},
+  {nome:'Personal Tênis Rodrigo', od:[-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667,-22325.77666666667], orr:[24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004,24708.547500000004], oi:[11,11,14,16,16,16,15,16,15,17,17,17], r25:[1565,1650,4093.25,2805,2250,2490,3450,2250,2340,4395,1305,0], i25:[11,11,14,16,16,16,15,16,15,17,17,17], n:{serv:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, form:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, rend:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, alto:{o:[2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358,2382.7708333333358], r25:[1565,1650,4093.25,2805,2250,2490,3450,2250,2340,4395,1305,0]}, comp:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, ev:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}}},
   {nome:'Personal Vaqueiro', od:[-1537.3075,-1537.3075,-1537.3075,-1537.3075,-1537.3075,-1537.3075,-1537.3075,-1537.3075,-1537.3075,-1537.3075,-1537.3075,-1537.3075], orr:[1460.6408333333331,1460.6408333333331,1460.6408333333331,1460.6408333333331,1460.6408333333331,1460.6408333333331,1460.6408333333331,1460.6408333333331,1460.6408333333331,1460.6408333333331,1460.6408333333331,1460.6408333333331], oi:[5,5,5,5,5,5,5,5,5,4,4,4], r25:[359.4000000000001,359.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001], i25:[5,5,5,5,5,5,5,5,5,4,4,4], n:{serv:{o:[-76.66666666666674,-76.66666666666674,-76.66666666666674,-76.66666666666674,-76.66666666666674,-76.66666666666674,-76.66666666666674,-76.66666666666674,-76.66666666666674,-76.66666666666674,-76.66666666666674,-76.66666666666674], r25:[359.4000000000001,359.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001,819.4000000000001]}, form:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, rend:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, alto:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, comp:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, ev:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}}},
   {nome:'Punhobol', od:[-7495.96089,-7495.96089,-7495.96089,-7827.232431666668,-7827.232431666668,-7827.232431666668,-7827.232431666668,-7827.232431666668,-7827.232431666668,-7827.232431666668,-7827.232431666668,-7827.232431666668], orr:[871.1391666666667,871.1391666666667,871.1391666666667,871.1391666666667,871.1391666666667,871.1391666666667,871.1391666666667,871.1391666666667,871.1391666666667,871.1391666666667,871.1391666666667,871.1391666666667], oi:[21,46,59,45,66,72,77,79,77,75,73,69], r25:[-6609.390679999997,-3305.88,-1742.4600000000003,3.1700000000009823,234.34000000000015,488.7800000000002,11966.99,3920.31,-1360.98,195.30000000000047,-239.06000000000017,-4665.9400000000005], i25:[21,46,59,45,66,72,77,79,77,75,73,69], n:{serv:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, form:{o:[-95.27083333333334,-95.27083333333334,-95.27083333333334,-96.06833333333334,-96.06833333333334,-96.06833333333334,-96.06833333333334,-96.06833333333334,-96.06833333333334,-96.06833333333334,-96.06833333333334,-96.06833333333334], r25:[233.46,718.62,761.93,1084.11,1823.61,1843.56,2072.43,2395.7599999999998,2823.85,2899.94,1367.03,1406.56]}, rend:{o:[-7005.4692233333335,-7005.4692233333335,-7005.4692233333335,-7335.943265000002,-7335.943265000002,-7335.943265000002,-7335.943265000002,-7335.943265000002,-7335.943265000002,-7335.943265000002,-7335.943265000002,-7335.943265000002], r25:[-3995.6106799999966,-4009.83,-2495.69,-5771.0999999999985,1555.4299999999998,-1000.2399999999998,-639.8599999999997,-685.4499999999998,-1911.62,-2695.9399999999996,-1606.0900000000001,-3000.7000000000003]}, alto:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, comp:{o:[-271.0150000000001,-271.0150000000001,-271.0150000000001,-271.0150000000001,-271.0150000000001,-271.0150000000001,-271.0150000000001,-271.0150000000001,-271.0150000000001,-271.0150000000001,-271.0150000000001,-271.0150000000001], r25:[-2847.24,-14.67,-8.7,-36.84,-228.7,-258.54,2714.4199999999996,2210,-2273.21,-8.7,0,-2500]}, ev:{o:[746.9333333333334,746.9333333333334,746.9333333333334,746.9333333333334,746.9333333333334,746.9333333333334,746.9333333333334,746.9333333333334,746.9333333333334,746.9333333333334,746.9333333333334,746.9333333333334], r25:[0,0,0,4727,-2916,-96,7820,0,0,0,0,-571.8]}}},
   {nome:'Ritmos', od:[-1477.915,-1477.915,-1477.915,-1477.915,-1477.915,-1477.915,-1477.915,-1477.915,-1477.915,-1477.915,-1477.915,-1477.915], orr:[1400.3249999999998,1400.3249999999998,1400.3249999999998,1400.3249999999998,1400.3249999999998,1400.3249999999998,1400.3249999999998,1400.3249999999998,1400.3249999999998,1400.3249999999998,1400.3249999999998,1400.3249999999998], oi:[13,13,12,10,11,12,14,14,15,14,15,15], r25:[0,0,543.9000000000001,515.1800000000001,651.46,705.48,741.94,702.05,966.56,719.3699999999999,929.6999999999998,0], i25:[13,13,12,10,11,12,14,14,15,14,15,15], n:{serv:{o:[-77.59000000000015,-77.59000000000015,-77.59000000000015,-77.59000000000015,-77.59000000000015,-77.59000000000015,-77.59000000000015,-77.59000000000015,-77.59000000000015,-77.59000000000015,-77.59000000000015,-77.59000000000015], r25:[0,0,543.9000000000001,515.1800000000001,651.46,705.48,741.94,702.05,966.56,719.3699999999999,929.6999999999998,0]}, form:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, rend:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, alto:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, comp:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}, ev:{o:[0,0,0,0,0,0,0,0,0,0,0,0], r25:[0,0,0,0,0,0,0,0,0,0,0,0]}}},
@@ -2890,7 +3050,7 @@ const ESPORTES_DR = [
   {nome:'Patinação', d:{jan:-719.94, fev:-4745.1, mar:-10109.96, abr:-10956.6, mai:-11545.31, jun:-11467.41}, r:{jan:799.9300000000001, fev:5107.950000000001, mar:12197.349999999999, abr:13500.810000000001, mai:14274.46, jun:13505.16}, n:{serv:{d:{jan:-719.94, fev:-4745.1, mar:-10109.96, abr:-10956.6, mai:-11545.31, jun:-11467.41}, r:{jan:799.9300000000001, fev:5107.950000000001, mar:12197.349999999999, abr:13500.810000000001, mai:14274.46, jun:13505.16}}}},
   {nome:'Percorrer', d:{jan:-22734.83, fev:-24911, mar:-29842.29, abr:-28471.44, mai:-27512.03, jun:-24833.31}, r:{jan:31089.870000000003, fev:33115.96, mar:38815.78, abr:37893.21, mai:36720.869999999995, jun:32802.700000000004}, n:{serv:{d:{jan:-22734.83, fev:-24911, mar:-29842.29, abr:-28471.44, mai:-27512.03, jun:-24833.31}, r:{jan:31089.870000000003, fev:33115.96, mar:38815.78, abr:37893.21, mai:36720.869999999995, jun:32802.700000000004}}}},
   {nome:'Personal Postura', d:{jan:-13891.16, fev:-11691.18, mar:-10497.36, abr:-18072.21, mai:-10187.58, jun:-16815.05}, r:{jan:26001.14, fev:20505, mar:14787.51, abr:33111.84, mai:10187.58, jun:33332.630000000005}, n:{serv:{d:{jan:-13891.16, fev:-11691.18, mar:-10497.36, abr:-18072.21, mai:-10187.58, jun:-16815.05}, r:{jan:26001.14, fev:20505, mar:14787.51, abr:33111.84, mai:10187.58, jun:33332.630000000005}}}},
-  {nome:'Personal Tênis', d:{jan:-25639.42, fev:-22954.94, mar:-27216.62, abr:-23580, mai:-29010.04, jun:-18893.08}, r:{jan:27409.42, fev:24844.94, mar:29166.62, abr:28405.29, mai:31330.04, jun:20933.08}, n:{alto:{d:{jan:-25639.42, fev:-22954.94, mar:-27216.62, abr:-23580, mai:-29010.04, jun:-18893.08}, r:{jan:27409.42, fev:24844.94, mar:29166.62, abr:28405.29, mai:31330.04, jun:20933.08}}}},
+  {nome:'Personal Tênis Rodrigo', d:{jan:-25639.42, fev:-22954.94, mar:-27216.62, abr:-23580, mai:-29010.04, jun:-18893.08}, r:{jan:27409.42, fev:24844.94, mar:29166.62, abr:28405.29, mai:31330.04, jun:20933.08}, n:{alto:{d:{jan:-25639.42, fev:-22954.94, mar:-27216.62, abr:-23580, mai:-29010.04, jun:-18893.08}, r:{jan:27409.42, fev:24844.94, mar:29166.62, abr:28405.29, mai:31330.04, jun:20933.08}}}},
   {nome:'Personal Vaqueiro', d:{jan:-450, fev:-875, mar:-1109.13, abr:-1100, mai:-1951.7, jun:-1100}, r:{jan:1301.6843600000002, fev:1726.6843600000002, mar:1960.81, abr:1951.6843600000002, mai:2803.38, jun:1951.6799999999998}, n:{serv:{d:{jan:-450, fev:-875, mar:-1109.13, abr:-1100, mai:-1951.7, jun:-1100}, r:{jan:1301.6843600000002, fev:1726.6843600000002, mar:1960.81, abr:1951.6843600000002, mai:2803.38, jun:1951.6799999999998}}}},
   {nome:'Punhobol', d:{jan:-5333.18, fev:-6159.51, mar:-20799.75, abr:-14750.390000000001, mai:-25330.54, jun:-8040.37}, r:{jan:2626.61, fev:4152.700000000001, mar:10974.369999999999, abr:8595.380000000001, mai:8863.47, jun:9967.9}, n:{form:{d:{jan:-42.75, fev:0, mar:-1435.65, abr:0, mai:-1400, jun:0}, r:{jan:0, fev:1429.8400000000001, mar:2004.6399999999999, abr:2003.8200000000002, mai:1954.73, jun:2633.85}}, rend:{d:{jan:-5023.1900000000005, fev:-5834.27, mar:-6815.85, abr:-9492.61, mai:-8307.74, jun:-8040.37}, r:{jan:2626.61, fev:2722.86, mar:6502.65, abr:6591.56, mai:6908.74, jun:7334.049999999999}}, comp:{d:{jan:-267.2399999999998, fev:-325.24, mar:-543.3299999999999, abr:0, mai:-15271, jun:0}, r:{jan:0, fev:0, mar:0, abr:0, mai:0, jun:0}}, ev:{d:{jan:0, fev:0, mar:-12004.92, abr:-5257.780000000001, mai:-351.8, jun:0}, r:{jan:0, fev:0, mar:2467.08, abr:0, mai:0, jun:0}}}},
   {nome:'Ritmos', d:{jan:0, fev:0, mar:-297.61, abr:-1061.86, mai:-1395.78, jun:-1940.16}, r:{jan:0, fev:0, mar:367.61, abr:1644.4899999999998, mai:1465.78, jun:3084.36}, n:{serv:{d:{jan:0, fev:0, mar:-297.61, abr:-1061.86, mai:-1395.78, jun:-1940.16}, r:{jan:0, fev:0, mar:367.61, abr:1644.4899999999998, mai:1465.78, jun:3084.36}}}},
@@ -3221,39 +3381,34 @@ const REINGRESSO_HISTORICO = [
   // CAMPANHAS: null, não zero — a fonte não trouxe quebra por campanha.
   // TICKET: 25.607,02 / 26 = R$ 984,89, acima dos R$ 843,52 de outubro e dos
   // R$ 548,96 de agosto. Fica registrado como ponto de atenção, não corrigido.
-  {mesKey:'nov2026', periodoTag:'Novembro/2026 (parcial · 01 a 23/11)', fechado:false,
-    // ── POSICAO DE 23/11/2026 · Secretaria Administrativa ─────────────────
-    // SUBSTITUI os 45 / R$ 42.654,83 da posicao de 18/11. NAO SOMA: 68 e
-    // R$ 65.303,41 sao os acumulados atualizados do mes, nao movimentacao
-    // adicional. Somar daria 113 / R$ 107.958,24, que seria inventar
-    // reingresso que nao houve.
-    //
-    // COMPETENCIA AGORA DECLARADA PELA FONTE. Nas cargas anteriores a
-    // competencia nao vinha escrita e o painel registrava a leitura adotada
-    // como pendente de confirmacao. Desta vez a fonte diz expressamente
-    // "Competencia: novembro/2026" — a pendencia esta RESOLVIDA e a leitura
-    // anterior (novembro parcial) fica confirmada em retrospecto.
-    //
-    // E ACUMULADO DE NOVEMBRO, NAO DO ANO: outubro sozinho fechou em 89 e
-    // janeiro em 75. A serie jan-out soma 536 reingressos e R$ 407.720,89,
-    // toda ela oficial e PRESERVADA intacta. A progressao dentro do mes e
-    // coerente: 26 (05/11) -> 45 (18/11) -> 68 (23/11), com +23 reingressos e
-    // +R$ 22.648,58 nos ultimos cinco dias.
-    //
-    // SEM DATA DE POSICAO NA FONTE: o informe traz quantidade, valor e
-    // competencia, mas nao a data-base. A janela de cobertura usa a data da
-    // informacao (23/11), mesma convencao ja aplicada em setembro. Nao foi
-    // inventada data de corte.
-    //
-    // NADA FOI DISTRIBUIDO ENTRE OS MESES. A fonte informa dois totais, sem
-    // registro individual e sem quebra por campanha ou por data. Por isso o
-    // historico mensal anterior nao foi tocado e `campanhas` segue null —
-    // indisponivel, nao zero. A distribuicao dos 23 novos reingressos dentro de
-    // novembro fica PENDENTE de registro individual da Secretaria.
-    // Nenhum lancamento foi criado no Fluxo de Caixa a partir deste total: nao
-    // ha comprovacao de recebimento, e reingresso nao e associacao nova.
-    total:68, valor:65303.41, campanhas:null,
-    alerta:'<b style="color:var(--gold);">Posição parcial de novembro — 01 a 23/11.</b> São <b>68 reingressos</b> e <b>R$ 65.303,41</b>, com ticket de <b>R$ 960,34</b>, totais informados pela Secretaria Administrativa. <b>Não é fechamento do mês.</b> <b style="color:var(--gold);">É acumulado de novembro, não do ano:</b> 68 não poderia ser o total de 2026, já que outubro sozinho fechou em 89 e janeiro em 75. A série de janeiro a outubro soma <b>536 reingressos e R$ 407.720,89</b> e está preservada intacta. <b>Ticket estável:</b> R$ 960,34, contra R$ 947,89 em 18/11 e R$ 984,89 em 05/11 — a leva nova entrou com débito médio próximo ao do restante do mês. Segue bem acima dos R$ 843,52 de outubro, o que mantém em aberto a hipótese de reingressos com dívida acumulada. <b style="color:var(--gold);">Pendente:</b> a fonte informou apenas quantidade e valor, sem registro individual, sem data de posição e sem quebra por campanha. Por isso a distribuição dentro do mês e o detalhamento por campanha continuam indisponíveis, não zerados. O valor é o <b>total informado</b> da competência e não foi lançado como receita recebida no Fluxo de Caixa nem somado a qualquer indicador financeiro.'},
+  {mesKey:'nov2026', periodoTag:'Novembro/2026', fechado:true, total:117, valor:99270.79, contatos:null,
+    // ── FECHAMENTO DE 01 A 30/11/2026 · Secretaria Administrativa ─────────
+    // 117 reingressos e R$ 99.270,79, com meta de 111 (105,41%). SUBSTITUI a
+    // posicao parcial do mes; NAO SOMA — 117 e o total da competencia.
+    // Progressao registrada dentro de novembro: 26 -> 45 -> 68 -> 117.
+    // TICKET calculado no render: 99.270,79 / 117 = R$ 848,47. Nao digitado.
+    // CAMPANHAS: a fonte informa Normal 97 e Aniversario 20 (soma 117). Os
+    // rotulos seguem os ja usados em outubro, para a serie ficar comparavel.
+    // 'Reingressos normais' e residual no donut (_reiEhResidual), igual out.
+    // CATEGORIAS: 7 categorias somando exatamente 117 — cobertura de 100%.
+    // Nenhum total foi ajustado para fechar e nada foi distribuido entre
+    // meses: a serie jan-out (536 reingressos / R$ 407.720,89) esta intacta.
+    // Nenhum lancamento foi criado no Fluxo de Caixa a partir deste total:
+    // nao ha comprovacao de recebimento, e reingresso nao e associacao nova.
+    campanhas:[
+      {nome:'Reingressos normais',     qtd:97, cor:'#5a5c78'},
+      {nome:'Campanha de Aniversário', qtd:20, cor:'#00e5a0'},
+    ],
+    categorias:[
+      {nome:'Contribuinte', qtd:57, cor:'#3d7bff'},
+      {nome:'Patrimonial', qtd:39, cor:'#00e5a0'},
+      {nome:'Contribuinte Individual', qtd:14, cor:'#a855f7'},
+      {nome:'Patrimonial Individual', qtd:3, cor:'#f2b705'},
+      {nome:'Contribuinte Sênior', qtd:2, cor:'#fb923c'},
+      {nome:'Laureado Contribuinte', qtd:1, cor:'#06b6d4'},
+      {nome:'Contribuinte Universitário', qtd:1, cor:'#b0b0d0'},
+    ],
+    alerta:'<b style="color:var(--green);">Novembro fechado — 117 reingressos e R$ 99.270,79</b>, o melhor mês de 2026 nas duas medidas: supera os 97 de setembro em quantidade e os R$ 89.169,42 de janeiro em valor. <b style="color:var(--green);">Meta de 111 atingida em 105,41%</b>, com 6 reingressos acima do objetivo. Ticket médio de <b>R$ 848,47</b> (99.270,79 ÷ 117), praticamente igual ao de outubro (R$ 843,52) — o salto veio de volume, não de débito médio maior por associado. <b>Concentração:</b> os reingressos normais respondem por <b>97 (82,91%)</b> e a Campanha de Aniversário por <b>20 (17,09%)</b>; por categoria, Contribuinte (57) e Patrimonial (39) somam <b>96 dos 117 (82,05%)</b>. Contra outubro são <b>+28 reingressos (+31,5%)</b> e <b>+R$ 24.197,35 (+32,2%)</b>. O acumulado de 2026 passa a <b>653 reingressos e R$ 506.991,68</b>. O valor é o total informado da competência e não foi lançado como receita recebida no Fluxo de Caixa.'},
 ];
 REINGRESSO_HISTORICO.forEach(h=>{ h.ticketMedio = (h.total && h.total > 0) ? h.valor / h.total : null; });
 const VENDAS_CAMPANHAS = [
@@ -7232,7 +7387,7 @@ function renderCompliance(){
 // marcação, de uma decisão anterior. Foi DEIXADO COMO ESTAVA — mexer nele não
 // faz parte deste ajuste. Se um dia quiserem centralizar, basta trazê-lo para
 // esta lista e tirar o estilo inline.
-const PAINEL_ABAS_OCULTAS = ['esportes'];
+const PAINEL_ABAS_OCULTAS = [];   // 01/12/2026: Esportes reativada com a carga de jan–out/2026.
 
 function abaOculta(page){ return PAINEL_ABAS_OCULTAS.indexOf(page) !== -1; }
 
@@ -8985,14 +9140,19 @@ const VENDAS_EXTRA_MESES = {
     ],
     alerta: '<b style="color:var(--gold);">Posição de novembro — 51 vendas e R$ 28.750,00.</b> Totais informados pela gestão em 25/11, com ticket médio calculado de <b>R$ 563,73</b> (28.750,00 ÷ 51). <b>Não é fechamento do mês.</b> Frente à meta de <b>116</b>, o atingimento está em <b>44,0%</b>, com <b>65 vendas a fazer</b> no restante do mês, e 79 para o desafio de 130. <b style="color:var(--gold);">Detalhamento individual não veio:</b> a fonte informou apenas os dois totais. As 13 vendas nominais da carga de 09/11 seguem detalhadas por canal, consultor e categoria; as outras <b>38 aparecem como "aguardando detalhamento"</b> nas quebras, sem atribuição de canal, categoria ou rateio de valor. <b style="color:var(--gold);">Nomenclatura:</b> o valor entrou como contribuição, que é o critério do painel; adesão de novembro não existe na fonte e segue em branco, não como zero.',
     metas:{
-      // A aba declara meta 116, realizado 13 e desafio 130. Nao ha meta de
-      // reingresso e novembro ainda nao tem reingresso lancado na fonte —
-      // por isso reingressos.real fica null, e NAO zero.
-      vendas:{orcado:116, real:51}, reingressos:{orcado:null, real:null},
-      totalVR:{orcado:116, real:51}, desafioVenda:130, desafioReingresso:null,
-      total:{orcado:130, real:51, gap:-79},
+      // A aba de vendas declara meta 116, realizado 51 e desafio 130.
+      // REINGRESSO — fechamento de 01 a 30/11/2026 informado pela Secretaria
+      // Administrativa: meta 111, realizado 117 (105,41%), R$ 99.270,79.
+      // Estes campos REPETEM o que esta em REINGRESSO_HISTORICO; os dois
+      // lugares foram atualizados na mesma carga.
+      vendas:{orcado:116, real:51}, reingressos:{orcado:111, real:117},
+      totalVR:{orcado:227, real:168}, desafioVenda:130, desafioReingresso:null,
+      // total.orcado = desafioVenda + desafioReingresso, mesma convencao de
+      // setembro e outubro; o desafio de reingresso nao veio na fonte.
+      total:{orcado:130, real:168, gap:38},
       // So contribuicao: a fonte de novembro nao tem coluna de adesao.
-      taxaAdesao:28750.00, taxaReingresso:null, taxaTotal:28750.00,
+      // taxaReingresso recebe o valor do reingresso, como em ago/set/out.
+      taxaAdesao:28750.00, taxaReingresso:99270.79, taxaTotal:128020.79,
     },
   },
 };
@@ -9208,10 +9368,10 @@ const COBERTURA_REINGRESSO = {
   // reingressos e R$ 75.073,44), substituindo a posição de 16/10 (19 e
   // R$ 12.231,54). A janela passa a cobrir o mês inteiro.
   out2026: {ini:'2026-10-01', fim:'2026-10-31'},
-  // 23/11: novembro PARCIAL — fim = 23/11, data em que a Sec. Adm. informou
-  // os 68 reingressos. A fonte NÃO declarou data de posição; vale a data da
-  // informação, como já se fez em setembro. Não usar 30/11: o mês está em curso.
-  nov2026: {ini:'2026-11-01', fim:'2026-11-23'},
+  // 01/12: novembro FECHADO — a Sec. Adm. informou o resultado mensal de 01 a
+  // 30/11 (117 reingressos, R$ 99.270,79, meta 111). A janela passa a cobrir
+  // o mês inteiro.
+  nov2026: {ini:'2026-11-01', fim:'2026-11-30'},
 };
 
 function parseDataISO(str){ return new Date(str+'T00:00:00'); }
@@ -15499,11 +15659,16 @@ function renderDiagnosticoMeses(mesesFlx, mesesRet, mesesVen){
   const ocorMedia = ocorPrazo.length ? ocorPrazo.reduce((a,x)=>a+x.prazo,0)/ocorPrazo.length : null;
   const ocorStatus = ocorMedia==null ? 'yellow' : ocorMedia<=15 ? 'green' : ocorMedia<=30 ? 'yellow' : 'red';
 
-  // Esportes — resultado por modalidade (acumulado do semestre)
-  const espTotal = (typeof ESPORTES_MODALIDADES!=='undefined')
-      ? ESPORTES_MODALIDADES.reduce((a,x)=>a+(x.tot||0),0) : null;
-  const espNeg = (typeof ESPORTES_MODALIDADES!=='undefined')
-      ? ESPORTES_MODALIDADES.filter(x=>(x.tot||0)<0).length : 0;
+  // Esportes — resultado por modalidade, janela declarada pela Controladoria.
+  // 01/12/2026: passou a ler ESPORTES_MESES (serie mensal de jan a out/26, 34
+  // modalidades) em vez de ESPORTES_MODALIDADES, que e a abertura por natureza
+  // de jan-jun e ficou parada no semestre. Com a aba reativada, os dois
+  // numeros apareceriam lado a lado rotulados como o mesmo periodo.
+  const _espJanela = (typeof ESPORTES_TOTAIS_OFICIAIS!=='undefined') ? Object.keys(ESPORTES_TOTAIS_OFICIAIS) : [];
+  const espTotal = (typeof ESPORTES_MESES!=='undefined' && ESPORTES_MESES.length && _espJanela.length)
+      ? espTotalPeriodo(_espJanela) : null;
+  const espNeg = (typeof ESPORTES_MESES!=='undefined' && _espJanela.length)
+      ? ESPORTES_MESES.filter(x=> _espJanela.reduce((s,k)=>s+(x.m[k]||0),0) < 0).length : 0;
   const espStatus = espTotal==null ? 'yellow' : espTotal>0 ? 'green' : 'red';
 
   // ── 26/11/2026 · PATROCINIO DEIXA DE SER TEXTO FIXO ──────────────────────
@@ -15561,7 +15726,7 @@ function renderDiagnosticoMeses(mesesFlx, mesesRet, mesesVen){
     // PAINEL_ABAS_OCULTAS, entao ligar e desligar continua sendo num lugar so.
     // O calculo (espTotal, espStatus, espNeg) NAO foi tocado: segue rodando e
     // volta a aparecer sozinho quando a aba for reativada.
-    ...((espTotal!=null && !abaOculta('esportes')) ? [{status:espStatus, titulo:'Modalidades esportivas '+(espStatus==='green'?'com resultado positivo':'no vermelho'), texto:`${fmtBRL0(espTotal)} de resultado acumulado${(typeof COBERTURA_ESPORTES!=='undefined') ? ' ('+textoCobertura(COBERTURA_ESPORTES)+')' : ''}, com ${espNeg} das ${ESPORTES_MODALIDADES.length} modalidades negativas. <b>Esta base é acumulada e não acompanha o filtro de mês</b> — não comparar com o período selecionado acima.`}] : []),
+    ...((espTotal!=null && !abaOculta('esportes')) ? [{status:espStatus, titulo:'Modalidades esportivas '+(espStatus==='green'?'com resultado positivo':'no vermelho'), texto:`${fmtBRL0(espTotal)} de resultado acumulado${(typeof COBERTURA_ESPORTES!=='undefined') ? ' ('+textoCobertura(COBERTURA_ESPORTES)+')' : ''}, com ${espNeg} das ${(typeof ESPORTES_MESES!=='undefined'?ESPORTES_MESES.length:0)} modalidades negativas. <b>Esta base é acumulada e não acompanha o filtro de mês</b> — não comparar com o período selecionado acima.`}] : []),
     {status:patStatus, titulo:patTitulo, texto:patTexto},
     ...(MOSTRAR_LOCACOES ? [{status:locStatus, titulo:'Locações '+(pctLocacoes==null?'sem meta no período':(locStatus==='green'?'batendo a meta':'abaixo da meta')), texto:`${fmtMilReais(loc.realizado)} realizado no período.${loc.meta?` ${loc.mesesComMeta===1?'No mês':'Nos '+loc.mesesComMeta+' meses'} com meta: ${fmtMilReais(loc.realizadoComMeta)} de ${fmtMilReais(loc.meta)} (${pctLocacoes.toFixed(1).replace('.',',')}%).`:' Ainda não havia meta definida nesse período.'}`}] : []),
   ];
@@ -15672,8 +15837,36 @@ function gerarMensagemChave(resultadoStatus, caixaStatus, inadStatus, retStatus,
 // ═══════════════════════════════════════════════════════════
 // Cada modalidade vira um card com sparkline mês a mês. Clicando, abre o
 // detalhamento embaixo: série completa, melhor e pior mês, e leitura executiva.
+// ── TOTAIS DECLARADOS PELA CONTROLADORIA (planilha de 01/12/2026) ─────────
+// A planilha publica cada celula ja arredondada em reais, mas totaliza sobre
+// os centavos. Por isso a soma das 34 linhas fica alguns reais abaixo do
+// Total Geral que ela mesma declara (out/26: 264.176 somado contra 264.178
+// declarado; jan-out: 1.354.407 contra 1.354.417). Nenhum dos dois lados foi
+// ajustado para fechar: as linhas ficam como a fonte publica e o total do
+// periodo usa o numero oficial, que e o que a Controladoria assina.
+const ESPORTES_TOTAIS_OFICIAIS = {jan:153355, fev:59377, mar:175362, abr:103371, mai:-14189,
+                                  jun:72437, jul:174182, ago:94675, set:271668, out:264178};
+// Acumulado jan-out/2026 declarado: R$ 1.354.417 · jan-out/2025: R$ 2.354.662
+// Comparativo oficial 2026-2025 da fonte: -R$ 1.142.920 (nao e a subtracao
+// simples dos dois totais, que daria -R$ 1.000.245; a fonte soma a diferenca
+// linha a linha). Mantido como a planilha declara.
+const ESPORTES_ACUM_OFICIAL = {a2026:1354417, a2025:2354662, dif:-1142920};
+function espTotalMes(k){
+  if(ESPORTES_TOTAIS_OFICIAIS[k] != null) return ESPORTES_TOTAIS_OFICIAIS[k];
+  return ESPORTES_MESES.reduce((s,m)=> s + (m.m[k]||0), 0);
+}
+// Quando o recorte e exatamente a janela declarada (jan-out/26), vale o
+// ACUMULADO oficial da planilha, e nao a soma dos dez totais mensais — os dois
+// diferem em R$ 1, de novo por arredondamento da fonte. Em qualquer outro
+// recorte, soma-se os totais mensais oficiais dos meses filtrados.
+function espTotalPeriodo(chaves){
+  const decl = Object.keys(ESPORTES_TOTAIS_OFICIAIS);
+  const cobreTudo = decl.every(k=>(chaves||[]).includes(k)) && (chaves||[]).every(k=>decl.includes(k));
+  return cobreTudo ? ESPORTES_ACUM_OFICIAL.a2026
+                   : (chaves||[]).reduce((s,k)=> s + espTotalMes(k), 0);
+}
 const ORDEM_MES_ESP = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-const ROT_MES_ESP = {jan:'Jan',fev:'Fev',mar:'Mar',abr:'Abr',mai:'Mai',jun:'Jun',jul:'Jul',ago:'Ago'};
+const ROT_MES_ESP = {jan:'Jan',fev:'Fev',mar:'Mar',abr:'Abr',mai:'Mai',jun:'Jun',jul:'Jul',ago:'Ago',set:'Set',out:'Out',nov:'Nov',dez:'Dez'};
 
 function esportesChavesPeriodo(mesesEsp){
   return (mesesEsp||[]).map(m=>m.key.slice(0,3)).filter(k=>ORDEM_MES_ESP.includes(k));
@@ -15732,8 +15925,8 @@ function graficoEvolucaoEsportes(chaves){
   if(!ms.length) return '';
   const umMes = ms.length === 1;
   const dados = ms.map(k=>{
-    let real=0, orc=0, ant=0;
-    ESPORTES_MESES.forEach(m=> real += (m.m[k]||0));
+    let orc=0, ant=0;
+    const real = espTotalMes(k);
     ESPORTES_ORC.forEach(o=>{ orc += (o.od[IDX[k]]||0)+(o.orr[IDX[k]]||0); ant += (o.r25[IDX[k]]||0); });
     return {k, rot:ROT_MES_ESP[k]||k, real, orc, ant, dif: real-orc};
   });
@@ -15742,7 +15935,7 @@ function graficoEvolucaoEsportes(chaves){
   // R$ do card nem com o Total Geral do ranking — cada barra é UM mês, o card
   // é a SOMA do período. Quem olhava os dois não fechava a conta e, com razão,
   // desconfiava do painel. Mesmo padrão já usado no gráfico de Negociação.
-  const totReal = dados.reduce((s,d)=>s+d.real,0);
+  const totReal = espTotalPeriodo(ms);   // mesmo numero do card do topo
   const totOrc  = dados.reduce((s,d)=>s+d.orc,0);
   const totAnt  = dados.reduce((s,d)=>s+d.ant,0);
 
@@ -15862,44 +16055,53 @@ function renderEsportesOcupacao(mesesEsp){
 
   if(!tot){
     el.innerHTML = `<div class="alert-box"><span>📐</span><div>
-      <b>Dados de ocupação disponíveis a partir de Ago/26.</b>
+      <b>Dados de inscritos disponíveis em ${espOcupacaoMeses().map(k=>(ROT_MES_ESP[k]||k)+'/26').join(', ')}.</b>
       Lotação e inscritos são uma foto do mês, não um acumulado — por isso o painel
-      não os projeta para períodos anteriores. Inclua Agosto no filtro para ver a
-      comparação entre as modalidades.
+      não os projeta para períodos anteriores nem soma competências. Inclua um desses
+      meses no filtro para ver a comparação entre as modalidades.
     </div></div>`;
     return;
   }
 
+  const rotOcup = espOcupacaoRotulo(chaves);
+  // pct só existe onde a competência trouxe lotação; sem ela fica null e a
+  // linha mostra apenas os inscritos, sem barra e sem faixa de ocupação.
   const snap = espOcupacaoSnapshot(chaves).map(x=>({
-    nome:x.nome, lotacao:x.lotacao, inscritos:x.inscritos, pct:x.inscritos/x.lotacao*100}));
+    nome:x.nome, lotacao:x.lotacao || null, inscritos:x.inscritos,
+    pct: x.lotacao ? x.inscritos/x.lotacao*100 : null}));
+  const temPct = snap.some(x=>x.pct !== null);
+  const _p = x => x.pct === null ? -1 : x.pct;
   const ord = {
-    maior:  (a,b)=> b.pct - a.pct,
-    menor:  (a,b)=> a.pct - b.pct,
+    maior:  (a,b)=> _p(b) - _p(a),
+    menor:  (a,b)=> _p(a) - _p(b),
     inscr:  (a,b)=> b.inscritos - a.inscritos,
     nome:   (a,b)=> a.nome.localeCompare(b.nome, 'pt-BR'),
-  }[_espOcupOrdem] || ((a,b)=>b.pct-a.pct);
+  }[temPct ? _espOcupOrdem : 'inscr'] || ((a,b)=>_p(b)-_p(a));
   const lista = snap.slice().sort(ord);
 
   const botao = (id, rot) => `<button class="esp-ord-btn${_espOcupOrdem===id?' ativo':''}"
       onclick="setEspOcupOrdem('${id}')">${rot}</button>`;
 
   const linhas = lista.map(m=>{
-    const c = espOcupacaoCor(m.pct);
+    const semLot = m.pct === null;
+    const c = semLot ? 'var(--muted)' : espOcupacaoCor(m.pct);
     return `
     <div class="esp-ocup-linha">
       <div class="esp-ocup-cab">
         <span class="esp-ocup-nome">${m.nome}</span>
-        <span class="esp-ocup-pct" style="color:${c};">${m.pct.toFixed(0)}%</span>
+        <span class="esp-ocup-pct" style="color:${c};">${semLot ? espNum(m.inscritos) : m.pct.toFixed(0)+'%'}</span>
       </div>
-      <div class="esp-ocup-sub"><b>${espNum(m.inscritos)}</b> inscritos de <b>${espNum(m.lotacao)}</b> vagas</div>
-      <div style="margin-top:7px;">${espOcupacaoBarra(m.pct, 7)}</div>
+      <div class="esp-ocup-sub">${semLot
+        ? `<b>${espNum(m.inscritos)}</b> inscritos · lotação não informada nesta competência`
+        : `<b>${espNum(m.inscritos)}</b> inscritos de <b>${espNum(m.lotacao)}</b> vagas`}</div>
+      ${semLot ? '' : `<div style="margin-top:7px;">${espOcupacaoBarra(m.pct, 7)}</div>`}
     </div>`;
   }).join('');
 
   // Faixas: só descrevem o uso da capacidade. Ocupação baixa pode ser turma
   // nova, modalidade sazonal ou vaga folgada de propósito — não é julgamento.
   const faixa = (lim, rot, cor) => {
-    const n = snap.filter(lim).length;
+    const n = snap.filter(x=>x.pct!==null).filter(lim).length;
     return `<span class="esp-ocup-faixa"><i style="background:${cor};"></i>${rot}: <b>${n}</b></span>`;
   };
 
@@ -15907,31 +16109,37 @@ function renderEsportesOcupacao(mesesEsp){
     <div class="kpi-grid esp-ocup-grid">
       <div class="card">
         <div class="card-label">🏟 Lotação Total</div>
-        <div class="card-value">${espNum(tot.lotacao)}</div>
-        <div class="card-meta">capacidade disponível · Ago/26</div>
+        <div class="card-value">${tot.lotacao == null ? '—' : espNum(tot.lotacao)}</div>
+        <div class="card-meta">${tot.lotacao == null ? 'não informada em '+rotOcup : 'capacidade disponível · '+rotOcup}</div>
       </div>
       <div class="card">
         <div class="card-label">👥 Inscritos</div>
         <div class="card-value">${espNum(tot.inscritos)}</div>
-        <div class="card-meta">alunos inscritos · Ago/26</div>
+        <div class="card-meta">alunos inscritos · ${rotOcup}</div>
       </div>
       <div class="card">
         <div class="card-label">📊 Ocupação Geral</div>
-        <div class="card-value" style="color:${espOcupacaoCor(tot.pct)};">${tot.pct.toFixed(0)}%</div>
-        <div style="margin:8px 0 7px;">${espOcupacaoBarra(tot.pct, 6)}</div>
-        <div class="card-meta">${espNum(tot.inscritos)} de ${espNum(tot.lotacao)} vagas ocupadas</div>
+        <div class="card-value" style="color:${tot.pct==null?'var(--muted)':espOcupacaoCor(tot.pct)};">${tot.pct==null?'—':tot.pct.toFixed(0)+'%'}</div>
+        ${tot.pct==null?'':`<div style="margin:8px 0 7px;">${espOcupacaoBarra(tot.pct, 6)}</div>`}
+        <div class="card-meta">${tot.pct==null
+          ? 'sem lotação informada em '+rotOcup+' — ocupação não calculada'
+          : espNum(tot.inscritos)+' de '+espNum(tot.lotacao)+' vagas ocupadas'}</div>
       </div>
     </div>
 
     <div class="card-meta" style="margin:-8px 0 16px; font-size:12px;">
-      Ocupação geral = <b>${espNum(tot.inscritos)} ÷ ${espNum(tot.lotacao)}</b> =
-      <b>${tot.pct.toFixed(2).replace('.', ',')}%</b> — é a razão entre os totais, não a média
-      das ocupações individuais. Posição de <b>Agosto/2026</b> nas ${tot.modalidades} modalidades.
+      ${tot.pct==null
+        ? `<b>${espNum(tot.inscritos)} inscritos</b> nas ${tot.modalidades} modalidades, posição de <b>${rotOcup}</b>.
+           A competência veio sem lotação, então a ocupação não é calculada — inscritos sem vagas
+           declaradas não viram percentual.`
+        : `Ocupação geral = <b>${espNum(tot.inscritos)} ÷ ${espNum(tot.lotacao)}</b> =
+           <b>${tot.pct.toFixed(2).replace('.', ',')}%</b> — é a razão entre os totais, não a média
+           das ocupações individuais. Posição de <b>${rotOcup}</b> nas ${tot.modalidades} modalidades.`}
     </div>
 
     <div class="esp-ocup-barra-topo">
       <div class="esp-ord">
-        ${botao('maior','Maior ocupação')}${botao('menor','Menor ocupação')}${botao('inscr','Mais inscritos')}${botao('nome','Nome')}
+        ${temPct ? botao('maior','Maior ocupação')+botao('menor','Menor ocupação') : ''}${botao('inscr','Mais inscritos')}${botao('nome','Nome')}
       </div>
       <div class="esp-ocup-faixas">
         ${faixa(x=>x.pct>=70, '70% ou mais', '#00e5a0')}
@@ -15961,14 +16169,18 @@ function renderEsportesCards(mesesEsp){
   // alcança agosto — a ocupação de cada card simplesmente não aparece.
   const temOcup = !!espOcupacaoSnapshot(chaves);
   const blocoOcup = temOcup ? '' : `
-    <div class="card-meta esp-ocup-aviso">📐 Dados de ocupação disponíveis a partir de
-    <b>Ago/26</b> — lotação e inscritos são foto do mês e não são projetados para trás.</div>`;
+    <div class="card-meta esp-ocup-aviso">📐 Inscritos disponíveis em
+    <b>${espOcupacaoMeses().map(k=>(ROT_MES_ESP[k]||k)+'/26').join(', ')}</b> — é foto do mês,
+    não projetada para trás nem somada entre competências.</div>`;
 
   const cards = ESPORTES_MESES.map(mod=>{
     const serie = ORDEM_MES_ESP.filter(k=>k in mod.m).map(k=>({k, rot:ROT_MES_ESP[k]||k, v:mod.m[k]}));
     const idxDest = serie.map((s,i)=>chaves.includes(s.k)?i:-1).filter(i=>i>=0);
+    // Mes sem lancamento na fonte nao e resultado zero: se NENHUM mes do
+    // recorte existe na serie, o card mostra tracinho, nao R$ 0.
+    const temDado = chaves.some(k=> k in mod.m);
     const total = chaves.reduce((s,k)=>s+(mod.m[k]||0), 0);
-    const cor = total>=0 ? '#00e5a0' : '#ff6b6b';
+    const cor = !temDado ? 'var(--muted)' : (total>=0 ? '#00e5a0' : '#ff6b6b');
     const positivos = serie.filter(s=>chaves.includes(s.k) && s.v>=0).length;
     const sub = chaves.length>1
       ? `${positivos} de ${chaves.length} meses positivos`
@@ -15989,21 +16201,24 @@ function renderEsportesCards(mesesEsp){
         <span style="margin-left:auto; opacity:.4; font-size:12px;">🔍</span>
       </div>
       <div class="esp-card-rot">Resultado · ${rotuloPer}</div>
-      <div class="esp-card-valor" style="color:${cor};">${fmtSinEsp(total)}</div>
-      <div class="esp-card-sinal">${chaves.length>1 ? sub : leituraSinal}</div>
+      <div class="esp-card-valor" style="color:${cor};">${temDado ? fmtSinEsp(total) : '—'}</div>
+      <div class="esp-card-sinal">${!temDado ? 'sem lançamento informado no período' : (chaves.length>1 ? sub : leituraSinal)}</div>
       ${(()=>{
         // Capacidade é grandeza diferente do resultado: entra abaixo de um
         // filete, discreta, como leitura rápida da utilização das vagas.
         const oc = espOcupacaoDe(mod.nome, chaves);
         if(!oc) return '';
-        const c = espOcupacaoCor(oc.pct);
+        const semLot = oc.pct === null;
+        const c = semLot ? 'var(--muted)' : espOcupacaoCor(oc.pct);
         return `
         <div class="esp-card-ocup">
           <div style="display:flex; align-items:baseline; gap:6px; font-size:11px; color:var(--muted);">
-            <span><b style="color:var(--text);">${espNum(oc.inscritos)}</b> / ${espNum(oc.lotacao)} inscritos</span>
-            <span style="margin-left:auto; font-weight:800; color:${c};">${oc.pct.toFixed(0)}%</span>
+            <span>${semLot
+              ? `<b style="color:var(--text);">${espNum(oc.inscritos)}</b> inscritos · ${espOcupacaoRotulo(chaves)}`
+              : `<b style="color:var(--text);">${espNum(oc.inscritos)}</b> / ${espNum(oc.lotacao)} inscritos`}</span>
+            ${semLot ? '' : `<span style="margin-left:auto; font-weight:800; color:${c};">${oc.pct.toFixed(0)}%</span>`}
           </div>
-          <div style="margin-top:4px;">${espOcupacaoBarra(oc.pct, 4)}</div>
+          ${semLot ? '' : `<div style="margin-top:4px;">${espOcupacaoBarra(oc.pct, 4)}</div>`}
         </div>`;
       })()}
       ${(()=>{
@@ -16535,14 +16750,17 @@ function renderEsportes(mesesEsp){
   const chaves = mesesEsp.map(x=>x.key.slice(0,3));
   const M = ESPORTES_MESES.map(x=>{
     const tot = chaves.reduce((s,k)=> s + (x.m[k]||0), 0);
-    return {nome:x.nome.toUpperCase(), tot, ano:x.ano, comp:null, ev:null, serv:null, form:null, rend:null, alto:null};
+    // `temDado` separa resultado zero de ausencia de lancamento na fonte.
+    return {nome:x.nome.toUpperCase(), tot, ano:x.ano, temDado: chaves.some(k=> k in x.m),
+            comp:null, ev:null, serv:null, form:null, rend:null, alto:null};
   }).sort((a,b)=>b.tot-a.tot);
   const rotuloPeriodo = mesesEsp.length===1
     ? mesesEsp[0].key.slice(0,3).charAt(0).toUpperCase()+mesesEsp[0].key.slice(1,3)+'/2026'
     : `${mesesEsp[0].key.slice(0,3)} a ${mesesEsp[mesesEsp.length-1].key.slice(0,3)}/2026`;
 
   const soma = k => M.reduce((s,m)=>s+(m[k]||0), 0);
-  const totGeral = soma('tot');
+  // Total do periodo = soma dos totais mensais declarados pela fonte.
+  const totGeral = espTotalPeriodo(chaves);
   const pos = M.filter(m=>(m.tot||0) > 0);
   const neg = M.filter(m=>(m.tot||0) < 0);
   const somaPos = pos.reduce((s,m)=>s+m.tot, 0);
@@ -16619,7 +16837,7 @@ function renderEsportes(mesesEsp){
   // ── barras divergentes: positivo à direita, negativo à esquerda ──
   const maxAbs = Math.max(...M.map(m=>Math.abs(m.tot||0))) || 1;
   const barras = M.map(m=>{
-    const v = m.tot || 0, p = Math.abs(v)/maxAbs*50;
+    const v = m.tot || 0, p = m.temDado ? Math.abs(v)/maxAbs*50 : 0;
     const positivo = v >= 0;
     return `<div style="display:flex; align-items:center; gap:10px; padding:5px 0;">
       <div style="width:168px; flex-shrink:0; font-size:12px; color:var(--text); text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${m.nome}</div>
@@ -16627,7 +16845,7 @@ function renderEsportes(mesesEsp){
         <div style="position:absolute; left:50%; top:0; bottom:0; width:1px; background:var(--border);"></div>
         <div style="position:absolute; top:2px; bottom:2px; ${positivo?`left:50%; width:${p}%; background:linear-gradient(90deg,#00b87a,#00e5a0); border-radius:0 4px 4px 0;`:`right:50%; width:${p}%; background:linear-gradient(90deg,#ff6b6b,#c4102a); border-radius:4px 0 0 4px;`}"></div>
       </div>
-      <div style="width:104px; flex-shrink:0; font-size:12px; font-weight:700; text-align:right; color:${positivo?'#00e5a0':'#ff6b6b'};">${fmtSinEsp(v)}</div>
+      <div style="width:104px; flex-shrink:0; font-size:12px; font-weight:700; text-align:right; color:${!m.temDado?'var(--muted)':(positivo?'#00e5a0':'#ff6b6b')};">${m.temDado ? fmtSinEsp(v) : '—'}</div>
     </div>`;
   }).join('');
 
@@ -16644,10 +16862,11 @@ function renderEsportes(mesesEsp){
 
   const linhas = M.map(m=>`
     <tr>
-      <td style="white-space:nowrap;"><span class="dot" style="background:${(m.tot||0)>=0?'#00e5a0':'#ff6b6b'}; margin-right:8px;"></span>${m.nome}</td>
-      ${mesesEsp.map(x=>{const k=x.key.slice(0,3); const orig=ESPORTES_MESES.find(z=>z.nome.toUpperCase()===m.nome); const v=orig?(orig.m[k]||0):0;
-        return `<td class="num" style="${v<0?'color:#ff6b6b; font-weight:700;':''}">${fmtSinEsp(v)}</td>`;}).join('')}
-      <td class="num" style="font-weight:800; color:${(m.tot||0)>=0?'#00e5a0':'#ff6b6b'};">${fmtSinEsp(m.tot||0)}</td>
+      <td class="esp-mod"><span class="dot" style="background:${(m.tot||0)>=0?'#00e5a0':'#ff6b6b'}; margin-right:8px;"></span>${m.nome}</td>
+      ${mesesEsp.map(x=>{const k=x.key.slice(0,3); const orig=ESPORTES_MESES.find(z=>z.nome.toUpperCase()===m.nome);
+        const tem = !!orig && (k in orig.m); const v = tem ? orig.m[k] : null;
+        return `<td class="num${tem ? (v<0?' esp-neg':'') : ' esp-vazio'}">${tem ? fmtSinEsp(v) : '—'}</td>`;}).join('')}
+      <td class="num esp-res" style="font-weight:800; color:${!m.temDado?'var(--muted)':((m.tot||0)>=0?'#00e5a0':'#ff6b6b')};">${m.temDado ? fmtSinEsp(m.tot||0) : '—'}</td>
     </tr>`).join('');
 
   // KPIs e aviso vão para o topo da aba, ACIMA das sub-abas — servem aos dois recortes.
@@ -16665,18 +16884,24 @@ function renderEsportes(mesesEsp){
 
     <div class="section-title" style="margin-top:26px;">Detalhamento por Modalidade<div class="line"></div></div>
     <div class="card full">
-      <div class="scrollx"><table>
-        <thead><tr><th>Modalidade</th>${mesesEsp.map(x=>`<th class="num">${x.key.slice(0,1).toUpperCase()+x.key.slice(1,3)}</th>`).join('')}<th class="num">Resultado</th></tr></thead>
+      <div class="scrollx esp-scroll"><table class="esp-tab">
+        <thead><tr><th class="esp-mod">Modalidade</th>${mesesEsp.map(x=>`<th class="num">${x.key.slice(0,1).toUpperCase()+x.key.slice(1,3)}</th>`).join('')}<th class="num esp-res">Resultado</th></tr></thead>
         <tbody>${linhas}
-          <tr style="border-top:2px solid var(--border); font-weight:800;">
-            <td>Total Geral</td>
-            ${mesesEsp.map(x=>{const k=x.key.slice(0,3); const v=ESPORTES_MESES.reduce((t,z)=>t+(z.m[k]||0),0);
-              return `<td class="num" style="${v<0?'color:#ff6b6b;':''}">${fmtSinEsp(v)}</td>`;}).join('')}
-            <td class="num" style="color:${totGeral>=0?'#00e5a0':'#ff6b6b'};">${fmtSinEsp(totGeral)}</td>
+          <tr class="esp-total">
+            <td class="esp-mod">Total Geral</td>
+            ${mesesEsp.map(x=>{const k=x.key.slice(0,3); const v=espTotalMes(k);
+              return `<td class="num${v<0?' esp-neg':''}">${fmtSinEsp(v)}</td>`;}).join('')}
+            <td class="num esp-res" style="color:${totGeral>=0?'#00e5a0':'#ff6b6b'};">${fmtSinEsp(totGeral)}</td>
           </tr>
         </tbody>
       </table></div>
-      <div class="card-meta" style="margin-top:10px;">Fonte: Controladoria — resultado por modalidade, mês a mês. Valores em reais.</div>
+      <div class="card-meta" style="margin-top:10px;">Fonte: Controladoria — resultado por modalidade, mês a mês. Valores em reais.
+      ${(()=>{const dif = totGeral - M.reduce((s,m)=>s+(m.tot||0),0);
+         return Math.abs(dif) >= 1
+           ? `A linha de total traz o número declarado pela Controladoria; a soma das modalidades fica
+              ${fmtSinEsp(Math.abs(dif))} ${dif>0?'abaixo':'acima'} dele porque a fonte publica cada linha
+              arredondada em reais e totaliza sobre os centavos.`
+           : '';})()}</div>
     </div>`;
 }
 // negativo sai como "-R$ 43.040" em vez de "R$ -43.040"
