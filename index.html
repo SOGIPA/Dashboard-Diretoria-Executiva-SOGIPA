@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v422 · 02/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v423 · 07/12/2026
+     Negociacao de novembro/2026 na posicao oficial: recuperado R$ 420.393 de
+     uma base de R$ 583.011 (72%), em aberto R$ 162.619, com as quatro faixas
+     em 82 / 65 / 80 / 43%. Substitui a medicao de 23/11 sobre a mesma
+     abertura de 05/11 — mesma competencia, cobranca mais adiantada.
      Fluxo de Caixa na posicao 26/11/2026: receitas, despesas e as tres
      naturezas de novembro atualizadas (oper. -44,3 mil de tendencia, liquido
      -607,9 mil), serie diaria substituida por 87 posicoes de 19/11/2026 a
@@ -3533,9 +3537,11 @@ const NEGOCIACOES = [
   // Nenhum valor foi inventado: 569.086 é o totRec que já estava publicado na
   // tabela por faixa desde 03/11.
   {mes:'Out/26', valor:569086, contatos:null},
-  // Nov/26 sai da MESMA coluna RECUPERADO do quadro por faixa, posição de
-  // 05/11/2026. Contatos não vieram no relatório: fica null, nunca zero.
-  {mes:'Nov/26', valor:263461, contatos:null},
+  // Nov/26 sai da MESMA coluna RECUPERADO do quadro por faixa. Atualizado em
+  // 07/12 junto com a tabela por faixa (263.461 -> 365.686 -> 420.393), para
+  // que o mês não apareça com dois números diferentes na mesma tela.
+  // Contatos não vieram no relatório: fica null, nunca zero.
+  {mes:'Nov/26', valor:420393, contatos:null},
 ];
 // Mar–jun vêm da apresentação da gestora (R$ 460.277 · 1.498 contatos).
 // Jul e ago vêm das tabelas por faixa da Cobrança, coluna RECUPERADO do período:
@@ -4754,18 +4760,51 @@ const NEG_FAIXAS = [
   //   d) total: 583.011 - 217.326 = 365.685, informado 365.686        (+1)
   // Nada foi redistribuído entre faixas e nada foi somado a nenhum total.
   // Valem os valores oficiais como a Cobrança enviou.
+  // ── ATUALIZACAO DE 07/12 · NOVEMBRO/26 (quadro "NEGOCIACAO RESULTADOS") ───
+  // SUBSTITUI a medicao de 23/11 sobre a mesma abertura de 05/11. Nao e mes
+  // novo nem soma: e a mesma competencia relida com a cobranca mais adiantada.
+  // A regua continua FX1 out/26 · FX2 set/26 · FX3 ago/26 · FORA <= jul/26 —
+  // as quatro ABERTURAS ficaram IDENTICAS (334.833 · 81.788 · 60.157 ·
+  // 106.233) e a base segue 583.011, o que confirma avanco de cobranca e nao
+  // revisao de base.
+  //            recuperado 23/11 -> 07/12        em aberto 23/11 -> 07/12
+  //   FX1       230.388 -> 273.984 (+43.596)     104.445 ->  60.849 (-43.596)
+  //   FX2        46.380 ->  53.117  (+6.737)      35.409 ->  28.671  (-6.738)
+  //   FX3        47.873 ->  47.873       (0)      12.284 ->  12.284       (0)
+  //   FORA       41.045 ->  45.419  (+4.374)      65.189 ->  60.815  (-4.374)
+  //   TOTAL     365.686 -> 420.393 (+54.707)     217.326 -> 162.619 (-54.707)
+  //   taxa          63% -> 72% (oficial declarada)
+  // Os meses dos rotulos sao a ORIGEM da inadimplencia, nao a competencia da
+  // recuperacao: tudo aqui e novembro/2026.
+  //
+  // CONFERENCIA, com um unico residuo de R$ 1 — o mesmo que a fonte publica:
+  //   FX1  273.984 + 60.849 = 334.833  fecha exato
+  //   FX2   53.117 + 28.671 =  81.788  fecha exato
+  //   FX3   47.873 + 12.284 =  60.157  fecha exato
+  //   FORA  45.419 + 60.815 = 106.234 contra 106.233 declarado        (+1)
+  //   aberturas somam 583.011 = base declarada
+  //   recuperado das faixas soma 420.393 = total declarado
+  //   em aberto das faixas soma 162.619 = total declarado
+  //   base - em aberto = 420.392 contra 420.393 informado             (+1)
+  // O residuo e da fonte e foi preservado: nenhuma faixa foi compensada para
+  // fazer a conta fechar. Fica abaixo da tolerancia de R$ 5 da trava, entao
+  // nao precisa de `divergenciaFonte` — a conferencia passa com os numeros
+  // exatamente como a Cobranca publicou.
+  //
+  // Percentuais oficiais declarados: 82 / 65 / 80 / 43 e 72 no total. Guardados
+  // em `pctOficial`/`taxaOficial` para o resumo executivo; os percentuais com
+  // duas casas do detalhamento seguem derivados dos valores.
   { mes:'Nov/26', label:'Novembro/2026', fechado:false,
-    fonte:'Relatório de cobrança — abertura 05/11/2026, medição de 23/11/2026',
-    importadoEm:'23/11/2026', dataBase:'05/11/2026', competencia:'Novembro/2026',
-    inicio:583011, base:583011, totRec:365686, totAb:217326,
-    taxaOficial:63,
-    divergenciaFonte:{teto:50, motivo:'quatro resíduos de R$ 1 da própria fonte na medição de 23/11/2026 sobre a abertura de 05/11 — soma do aberto das faixas R$ 217.327 contra R$ 217.326 declarado; FX2 e FORA com recuperado informado R$ 1 acima de inicial menos aberto; e total R$ 365.686 informado contra R$ 365.685 da subtração'},
+    fonte:'Relatório de cobrança — abertura 05/11/2026, medição de 07/12/2026',
+    importadoEm:'07/12/2026', dataBase:'05/11/2026', competencia:'Novembro/2026',
+    inicio:583011, base:583011, totRec:420393, totAb:162619,
+    taxaOficial:72,
     faixas:[
-      {fx:'FX1',   idade:'1 mês',     ref:'out/26',     abertura:334833, rec:230388, ab:104445, pctOficial:69},
-      {fx:'FX2',   idade:'2 meses',   ref:'set/26',     abertura:81788,  rec:46380,  ab:35409,  pctOficial:57},
+      {fx:'FX1',   idade:'1 mês',     ref:'out/26',     abertura:334833, rec:273984, ab:60849,  pctOficial:82},
+      {fx:'FX2',   idade:'2 meses',   ref:'set/26',     abertura:81788,  rec:53117,  ab:28671,  pctOficial:65},
       {fx:'FX3',   idade:'3 meses',   ref:'ago/26',     abertura:60157,  rec:47873,  ab:12284,  pctOficial:80},
-      {fx:'FORA',  idade:'4+ meses',  ref:'<= jul/26',  abertura:106233, rec:41045,  ab:65189,  pctOficial:39},
-    ], selo:174903600 },
+      {fx:'FORA',  idade:'4+ meses',  ref:'<= jul/26',  abertura:106233, rec:45419,  ab:60815,  pctOficial:43},
+    ], selo:174903500 },
   // ── ATUALIZAÇÃO DE 07/10 · SETEMBRO/26 (nova posição oficial de cobrança) ──
   // SUBSTITUI a posição de 05/10 (base 576.700 · recuperado 329.577 · aberto
   // 247.124 · 57,15%). Não é mês novo nem soma: é a mesma competência relida.
@@ -5001,7 +5040,7 @@ function acenderFaixa(id){
 //   quebra por faixa ... jul-ago    retrato ............ jul
 // Data do último fechamento recebido da Cobrança. Aparece no card de taxa e no
 // rodapé do gráfico por faixa. Atualizar junto com a importação de um mês novo.
-const NEG_ATUALIZACAO = '07/10/2026';
+const NEG_ATUALIZACAO = '07/12/2026';
 const NEG_RETRATO = {
   'Jul/26': {gerado:2208407, atraso:440189, inad:574, tit:3524, ticket:767,
              inadTotal:931, atrasoTotal:602186}
@@ -5643,6 +5682,10 @@ function renderNegociacaoResumo(mesKey, de, ate){
   const negSel = idxNeg.map(i=>NEGOCIACOES[i]);
   const totalValor = negSel.reduce((s,n)=>s+(n.valor||0),0);
   const totalContatos = negSel.reduce((s,n)=>s+(n.contatos||0),0);
+  // Mês sem contagem de contatos enviada pela Sec. Adm. NAO e zero contato:
+  // nenhum mes do recorte com `contatos` preenchido -> o card mostra travessao,
+  // e a leitura de valor recuperado deixa de citar "via N pessoas contatadas".
+  const semContagemCont = !negSel.some(n=>n.contatos != null);
   const primeiroValor = negSel.find(n=>n.valor!=null) || NEGOCIACOES[0];
   const apuradosU = negSel.filter(n=>n.valor!=null);
   const ultimoValor = apuradosU.length ? apuradosU[apuradosU.length-1] : primeiroValor;
@@ -5695,8 +5738,8 @@ function renderNegociacaoResumo(mesKey, de, ate){
          ("O tamanho do problema"), junto com dívida em aberto e ticket médio. Esta
          seção é sobre o que a EQUIPE fez — misturar a taxa aqui repetia o número e
          embaralhava as duas leituras. A meta segue na tabela por competência. -->
-    <div class="card"><div class="card-label">💵 Recuperado no Período</div><div class="card-value" style="color:${semApuracao?'var(--muted)':'var(--green)'}">${semApuracao ? '—' : fmtBRL(totalValor)}</div><div class="card-meta">${semApuracao ? `sem valor apurado no recorte${notaPendente}` : `via ${totalContatos} pessoas contatadas, ${faixaTxt}${notaPendente}`}</div></div>
-    <div class="card"><div class="card-label">📞 Contatos Enviados</div><div class="card-value">${totalContatos}</div><div class="card-meta">pessoas contatadas, ${faixaTxt}</div></div>
+    <div class="card"><div class="card-label">💵 Recuperado no Período</div><div class="card-value" style="color:${semApuracao?'var(--muted)':'var(--green)'}">${semApuracao ? '—' : fmtBRL(totalValor)}</div><div class="card-meta">${semApuracao ? `sem valor apurado no recorte${notaPendente}` : (semContagemCont ? `recuperado em ${faixaTxt}${notaPendente}` : `via ${totalContatos} pessoas contatadas, ${faixaTxt}${notaPendente}`)}</div></div>
+    <div class="card"><div class="card-label">📞 Contatos Enviados</div><div class="card-value"${semContagemCont ? ' style="color:var(--muted);"' : ''}>${semContagemCont ? '—' : totalContatos}</div><div class="card-meta">${semContagemCont ? `contagem não informada em ${faixaTxt}` : `pessoas contatadas, ${faixaTxt}`}</div></div>
   `;
 
   const apurados = apuradosU;
@@ -5710,7 +5753,7 @@ function renderNegociacaoResumo(mesKey, de, ate){
     document.getElementById('negAlertaRodape').innerHTML = `<b>Este recorte ainda não tem valor de recuperação apurado.</b> Foram registrados <b>${totalContatos} contatos</b> de cobrança em ${mesesSemValor.join(', ')}, mas o fechamento financeiro do período ainda não foi enviado pela gestora — por isso o card aparece como "—" e não como R$ 0,00. O último mês apurado é <b>${NEGOCIACOES.filter(n=>n.valor!=null).slice(-1)[0].mes}</b>.`;
     return;
   }
-  document.getElementById('negAlertaRodape').innerHTML = `<b>Estamos atuando nas negociações.</b> ${umMesSo ? `Em ${mesInicio}/26, ${fmtBRL(totalValor)} foram recuperados via cobrança em ${totalContatos} contatos.` : `No período, ${fmtBRL(totalValor)} foram recuperados via cobrança — passando de ${fmtBRL(primeiroValor.valor)} (${primeiroValor.mes.split('/')[0].toLowerCase()}) para ${fmtBRL(ultimoValor.valor)} (${ultimoValor.mes.split('/')[0].toLowerCase()}), ${tendenciaTexto}.`} Ainda assim, isso é parte de uma inadimplência maior: a recuperação está aumentando, mas é preciso acompanhar a taxa de inadimplência do mês mais recente para comparar a velocidade.`;
+  document.getElementById('negAlertaRodape').innerHTML = `<b>Estamos atuando nas negociações.</b> ${umMesSo ? `Em ${mesInicio}/26, ${fmtBRL(totalValor)} foram recuperados via cobrança${semContagemCont ? '.' : ` em ${totalContatos} contatos.`}` : `No período, ${fmtBRL(totalValor)} foram recuperados via cobrança — passando de ${fmtBRL(primeiroValor.valor)} (${primeiroValor.mes.split('/')[0].toLowerCase()}) para ${fmtBRL(ultimoValor.valor)} (${ultimoValor.mes.split('/')[0].toLowerCase()}), ${tendenciaTexto}.`} Ainda assim, isso é parte de uma inadimplência maior: a recuperação está aumentando, mas é preciso acompanhar a taxa de inadimplência do mês mais recente para comparar a velocidade.`;
 }
 
 function renderLegendaGraficoNeg(elId, chartElId, detailElId){
@@ -5742,7 +5785,7 @@ function renderLegendaGraficoNeg(elId, chartElId, detailElId){
   el.innerHTML = avisoSerie + `
     <div class="legend-btn" data-serie="valor" onclick="highlightSerie('valor','${chartElId}','${elId}','${detailElId}')"><span class="dot" style="background:#3d7bff"></span>Valor Recuperado por mês</div>
     <div class="legend-btn" data-serie="acumulado" onclick="highlightSerie('acumulado','${chartElId}','${elId}','${detailElId}')"><span class="dot" style="background:#1f4fbf"></span>Recuperado no Período — <b style="color:#6f9dff">${fmtBRL0(totalValor)}</b> <span class="muted">${comValor.length===1 ? 'mês único — igual à barra azul' : `soma das ${comValor.length} barras azuis`}${mesesSemV.length?` · ${mesesSemV.join(', ')} ainda sem fechamento`:''}</span></div>
-    <div class="legend-btn" data-serie="contatos" onclick="highlightSerie('contatos','${chartElId}','${elId}','${detailElId}')"><span class="dot" style="background:#00e5a0"></span>Contatos Enviados — <b style="color:#00e5a0">${totalContatos}</b> <span class="muted">pessoas contatadas em ${faixa(comCont)}${(()=>{const sem=idxV.map(i=>NEGOCIACOES[i]).filter(x=>x.contatos==null).map(x=>x.mes.split('/')[0].toLowerCase()); return sem.length?` · ${sem.join(', ')} ainda sem contagem`:'';})()}</span></div>
+    <div class="legend-btn" data-serie="contatos" onclick="highlightSerie('contatos','${chartElId}','${elId}','${detailElId}')"><span class="dot" style="background:#00e5a0"></span>Contatos Enviados — <b style="color:${comCont.length?'#00e5a0':'var(--muted)'}">${comCont.length ? totalContatos : '—'}</b> <span class="muted">${comCont.length ? `pessoas contatadas em ${faixa(comCont)}` : 'contagem não informada neste recorte'}${(()=>{const sem=idxV.map(i=>NEGOCIACOES[i]).filter(x=>x.contatos==null).map(x=>x.mes.split('/')[0].toLowerCase()); return sem.length?` · ${sem.join(', ')} ainda sem contagem`:'';})()}</span></div>
     ${estoqueL ? `<div class="card-meta" style="width:100%; margin-top:6px; line-height:1.55;">A dívida em aberto (<b>${fmtBRL0(estoqueL.valor)}</b> em ${estoqueL.mes}) está no gráfico por faixa, logo abaixo. Ela não entra aqui porque é <b>estoque</b> — quanto se deve num instante — e estas barras são <b>fluxo</b>, o que entrou em cada mês.</div>` : ''}
   `;
 }
