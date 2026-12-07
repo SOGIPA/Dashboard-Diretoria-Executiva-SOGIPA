@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v423 · 07/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v425 · 07/12/2026
+     Horas extras de novembro/2026 detalhadas das 111 linhas da planilha:
+     889,50 h e R$ 33.789,47 em 33 centros de custo, com ranking e donut.
+     Historico de RH conferido contra a aba "Painel RH" — jan a out sem
+     alteracao. Sem matricula, nome, cargo ou salario individual no codigo.
+     RH de novembro/2026 importado (quadro 236, turnover 3,60%, absenteismo
+     3,96%, HHT 196,75, folha bruta R$ 1.270.229,83, terceiros R$ 87.281,37) e
+     nova sub-aba RESCISOES, com os 11 meses oficiais de 2026, acumulado de
+     R$ 1.076.725,71, quatro graficos e tabela de movimentacao. Horas extras de
+     novembro entram so com os totais: a planilha detalhada ainda nao chegou.
      Negociacao de novembro/2026 na posicao oficial: recuperado R$ 420.393 de
      uma base de R$ 583.011 (72%), em aberto R$ 162.619, com as quatro faixas
      em 82 / 65 / 80 / 43%. Substitui a medicao de 23/11 sobre a mesma
@@ -1768,9 +1777,13 @@
       <div class="rh-subtabs">
         <button class="rh-subtab-btn active" id="subtabBtnRH" onclick="mudarSubAbaRH('rh')">👥 RH</button>
         <button class="rh-subtab-btn" id="subtabBtnDP" onclick="mudarSubAbaRH('dp')">📋 DP</button>
+        <button class="rh-subtab-btn" id="subtabBtnResc" onclick="mudarSubAbaRH('resc')">💼 Rescisões</button>
       </div>
       <div id="rhSubRH">
         <div id="rhIndicadoresConteudo"></div>
+      </div>
+      <div id="rhSubResc" style="display:none;">
+        <div id="rescisoesConteudo"></div>
       </div>
       <div id="rhSubDP" style="display:none;">
         <div id="dpIndicadoresConteudo"></div>
@@ -3656,6 +3669,11 @@ const HE_HISTORICO_MENSAL = [
   // de LINHAS da planilha daquele mês e não o quadro — divergência registrada,
   // não corrigida aqui porque jan–ago não pode ser alterado nesta carga.
   {mes:'Set/26', horas:796.52, valor:28061.94, colaboradores:124, totalColab:241, qtdCC:44},
+  // Nov/26 calculado das 111 linhas individuais da aba "Horas Extras": a soma
+  // devolve exatamente 889,50 h e R$ 33.789,47, os totais declarados no pedido.
+  // Cada linha e uma matricula distinta, entao 111 colaboradores com HE, em 33
+  // centros de custo. 'totalColab' e o quadro de lotacao do mes (QL nov = 236).
+  {mes:'Nov/26', horas:889.50, valor:33789.47, registros:111, colaboradores:111, totalColab:236, qtdCC:33},
 ];
 
 // ═══════════════════════════════════════════════════════════
@@ -3682,10 +3700,10 @@ const HE_HISTORICO_MENSAL = [
 // ganharam a 10a posicao. setRHPeriodo() deriva o mapa de meses DESTA lista,
 // entao nada mais precisou ser editado para o filtro reconhecer outubro.
 // Novembro e dezembro NAO entraram: a planilha os traz em branco.
-const MESES_RH = ['Jan/26','Fev/26','Mar/26','Abr/26','Mai/26','Jun/26','Jul/26','Ago/26','Set/26','Out/26'];
+const MESES_RH = ['Jan/26','Fev/26','Mar/26','Abr/26','Mai/26','Jun/26','Jul/26','Ago/26','Set/26','Out/26','Nov/26'];
 
 const RH_INDICADORES = {
-  ql:          {label:'Quadro de Lotação (QL)', unidade:'colab.', cor:'#3d7bff', valores:[217,214,222,233,239,241,248, 247, 241, 241], meta:null, formato:'int'},
+  ql:          {label:'Quadro de Lotação (QL)', unidade:'colab.', cor:'#3d7bff', valores:[217,214,222,233,239,241,248, 247, 241, 241, 236], meta:null, formato:'int'},
   turnover:    {label:'Turnover', unidade:'%', cor:'#e8192c', // A planilha guarda turnover e absenteismo com precisao cheia (jun = 3,5269709...).
 // O painel segue armazenando com 2 casas, como desde a primeira carga —
 // arredondar 3,526971 da exatamente os 3,53 ja publicados. Nao ha divergencia
@@ -3694,12 +3712,12 @@ const RH_INDICADORES = {
 // Nao e copia deste import: setembro ja estava 4,15 no painel desde a carga
 // anterior e a planilha confirma o mesmo numero. Fica registrado como
 // coincidencia da fonte, nao conferida junto a Gerencia de RH.
-                valores:[2.53,4.67,5.18,4.72,5.02,3.53,3.43, 5.47, 4.15, 4.15], meta:null, formato:'pct', invertido:true,
+                valores:[2.53,4.67,5.18,4.72,5.02,3.53,3.43, 5.47, 4.15, 4.15, 3.60], meta:null, formato:'pct', invertido:true,
                 nota:'A elevação do turnover no período reflete a <b>adequação da força de trabalho</b> em curso, não uma perda espontânea de pessoal.'},
-  admitidos:   {label:'Admitidos', unidade:'pessoas', cor:'#00e5a0', valores:[5,9,16,16,15,9,12, 13, 7, 11], meta:null, formato:'int'},
-  desligamentos:{label:'Desligamentos', unidade:'pessoas', cor:'#fb923c', valores:[6,11,7,6,9,8,5, 14, 13, 9], meta:null, formato:'int', invertido:true},
-  absenteismo: {label:'Absenteísmo', unidade:'%', cor:'#f2b705', valores:[1.88,2.71,1.52,2.10,2.24,2.35,1.86, 2.24, 2.66, 2.79], meta:null, formato:'pct', invertido:true},
-  hht:         {label:'HHT (Horas de Treinamento)', unidade:'h', cor:'#a855f7', valores:[30,41,107,240,104,189,40, 180.25, 345.25, 125.25], meta:null, formato:'int',
+  admitidos:   {label:'Admitidos', unidade:'pessoas', cor:'#00e5a0', valores:[5,9,16,16,15,9,12, 13, 7, 11, 6], meta:null, formato:'int'},
+  desligamentos:{label:'Desligamentos', unidade:'pessoas', cor:'#fb923c', valores:[6,11,7,6,9,8,5, 14, 13, 9, 11], meta:null, formato:'int', invertido:true},
+  absenteismo: {label:'Absenteísmo', unidade:'%', cor:'#f2b705', valores:[1.88,2.71,1.52,2.10,2.24,2.35,1.86, 2.24, 2.66, 2.79, 3.96], meta:null, formato:'pct', invertido:true},
+  hht:         {label:'HHT (Horas de Treinamento)', unidade:'h', cor:'#a855f7', valores:[30,41,107,240,104,189,40, 180.25, 345.25, 125.25, 196.75], meta:null, formato:'int',
                 nota:'Pela base estratégica do clube, é um indicador de <b>tendência sempre a melhorar</b>. Ainda não há meta definida.'},
 };
 // Avisos de pendências removidos a pedido da diretoria (não haverá esses dados até a apresentação)
@@ -3715,10 +3733,10 @@ RH_INDICADORES.saldoLiquido = {
 
 // Séries do custo de folha — exibidas juntas num único card interativo
 const FOLHA_DADOS = {
-  bruto:      {nome:'Bruto',             cor:'#5c6370', vals:[1098330.57,1053585.41,1050373.01,1100209.29,1173367.33,1136222.27,1197872.57, 1269145.91, 1242400.33, 1195307.56]},
-  liquido:    {nome:'Líquido',           cor:'#00e5a0', vals:[393679.89,422287.91,468012.16,533063.30,568958.27,534681.54,533138.04, 525985.92, 534023.17, 552818.22]},
-  olimpico:   {nome:'Projeto Olímpico',  cor:'#a855f7', vals:[43808.77,48291.52,52841.18,60000.63,59108.83,58660.81,null, null, null, null]},   // jul em diante: nao vem nesta planilha; outubro tambem nao traz Projeto Olimpico
-  desencaixe: {nome:'Desencaixe SOGIPA', cor:'#f2b705', vals:[356125.74,379400.68,421914.29,473062.67,509849.44,476020.73,480551.65, 470619.83, 477787.95, 494035.00]},
+  bruto:      {nome:'Bruto',             cor:'#5c6370', vals:[1098330.57,1053585.41,1050373.01,1100209.29,1173367.33,1136222.27,1197872.57, 1269145.91, 1242400.33, 1195307.56, 1270229.83]},
+  liquido:    {nome:'Líquido',           cor:'#00e5a0', vals:[393679.89,422287.91,468012.16,533063.30,568958.27,534681.54,533138.04, 525985.92, 534023.17, 552818.22, 527506.49]},
+  olimpico:   {nome:'Projeto Olímpico',  cor:'#a855f7', vals:[43808.77,48291.52,52841.18,60000.63,59108.83,58660.81,null, null, null, null, null]},   // jul em diante: nao vem nesta planilha; novembro tambem nao traz Projeto Olimpico
+  desencaixe: {nome:'Desencaixe SOGIPA', cor:'#f2b705', vals:[356125.74,379400.68,421914.29,473062.67,509849.44,476020.73,480551.65, 470619.83, 477787.95, 494035.00, 474787.14]},
 };
 
 // ── Custo com Terceiros · série comparativa de 2025 ────────────────────────
@@ -3727,6 +3745,23 @@ const FOLHA_DADOS = {
 // DP_INDICADORES.custoTerceiros.valores, alinhada a MESES_RH. 2025 entra apenas
 // como base de comparação mês a mês (12 meses fechados).
 // Total 2025 declarado na planilha: 1.954.183,34 — conferido em conferirTotaisAssinados().
+// ── CUSTO DE RESCISOES · 2026 ─────────────────────────────────────────────
+// Historico financeiro oficial informado pela Gerencia de RH, alinhado a
+// MESES_RH (jan a nov/26). Dezembro NAO entra: mes sem dado e null, nunca zero.
+// A quantidade de desligamentos NAO e duplicada aqui — sai de
+// RH_INDICADORES.desligamentos, que ja e a serie oficial do mesmo periodo.
+// A planilha nao abre as rescisoes por pessoa, motivo ou gerencia, entao o
+// painel nao atribui causa nem distribui o custo por area.
+const RESCISOES = {
+  label: 'Custo de Rescisões',
+  fonte: 'Gerência de RH — histórico financeiro de rescisões',
+  valores: [89687.26, 44583.12, 88738.96, 23123.59, 40606.27, 20574.45,
+            33312.89, 258929.57, 175227.51, 62077.75, 239864.34, null],
+  // Conferencia da propria fonte: acumulado jan-nov R$ 1.076.725,71,
+  // media mensal R$ 97.884,16, 99 desligamentos no acumulado e novembro
+  // +286,39% sobre outubro. Os quatro batem com a serie acima.
+  conferencia: {acumulado:1076725.71, media:97884.16, desligamentos:99, varNovOut:286.39},
+};
 const TERCEIROS_2025 = [170884.69,153388.04,182543.73,152587.10,145377.29,128723.02,
                         106730.57,132291.62,147785.66,220028.98,186502.26,227340.38];
 const TERCEIROS_2025_MESES = ['Jan/25','Fev/25','Mar/25','Abr/25','Mai/25','Jun/25',
@@ -3744,12 +3779,14 @@ const DP_INDICADORES = {
                      // possivel. Como a regra do projeto manda atualizar SO o que estiver
                      // comprovado, os tres meses ficam como estao ate a Gerencia de RH
                      // confirmar qual serie vale. Diferenca total: 13 ocorrencias.
-                     valores:[91,105,116,78,77,73,84, 84, null, null], meta:null, formato:'int', invertido:true,   // jan-jul completos (planilha "Gráficos até julho", 24/08). Março 111->116 e maio 73->77 foram REVISADOS pela área; jun/jul deixaram de estar AGUARDANDO RH. Soma 624, igual ao total declarado na planilha.
+                     // Novembro tambem vem SEM infracoes de ponto: a planilha so traz o indicador
+                     // ate agosto. Entra null, nunca zero.
+                     valores:[91,105,116,78,77,73,84, 84, null, null, null], meta:null, formato:'int', invertido:true,   // jan-jul completos (planilha "Gráficos até julho", 24/08). Março 111->116 e maio 73->77 foram REVISADOS pela área; jun/jul deixaram de estar AGUARDANDO RH. Soma 624, igual ao total declarado na planilha.
                      nota:'O indicador é impactado principalmente por <b>demandas não planejadas</b> — reuniões, serviços e atividades que surgem em cima da hora e acabam afetando a carga horária. <b>Jan–jul somam 624 infrações</b>, com pico em março (116) e o menor volume em junho (73). Por duração, as ocorrências longas dominam: <b>mais de 10h (248) e mais de 2h (248) respondem por 82%</b> das que têm faixa informada, contra 61 de menos de 1h e 46 de interjornada. Essas quatro faixas somam 603, <b>21 a menos que as 624 do fechamento mensal</b> — a planilha não traz a faixa das 21 restantes. Os setores com mais ocorrências são Central de Eventos (97), Manutenção (71), Diretoria (42), Projeto Criança (37) e Sede Social (28), que somam 275; a planilha lista apenas esses cinco, então os outros 349 casos estão distribuídos em setores não detalhados.'},
-  horasTrabalhadas: {label:'Horas Trabalhadas', unidade:'h', cor:'#3d7bff', valores:[32935.79,34517.48,38265.98,40388.40,41355.21,42222.26,42814.16, 43700.38, 43184.96, 43660.28], meta:null, formato:'num', jornada:true},
-  horasFalta:       {label:'Horas Falta', unidade:'h', cor:'#fb923c', valores:[391.70,337.06,141.87,359.00,572.00,396.77,139.77, 319.15, 284.87, 467.35], meta:null, formato:'num', invertido:true, jornada:true,
+  horasTrabalhadas: {label:'Horas Trabalhadas', unidade:'h', cor:'#3d7bff', valores:[32935.79,34517.48,38265.98,40388.40,41355.21,42222.26,42814.16, 43700.38, 43184.96, 43660.28, 42096.42], meta:null, formato:'num', jornada:true},
+  horasFalta:       {label:'Horas Falta', unidade:'h', cor:'#fb923c', valores:[391.70,337.06,141.87,359.00,572.00,396.77,139.77, 319.15, 284.87, 467.35, 827.37], meta:null, formato:'num', invertido:true, jornada:true,
                      nota:'Quanto menor, melhor.'},
-  atestados:        {label:'Atestados', unidade:'h', cor:'#06b6d4', valores:[227.04,597.01,438.23,487.68,356.21,594.05,658.62, 658.33, 865.09, 749.04], meta:null, formato:'num', invertido:true},
+  atestados:        {label:'Atestados', unidade:'h', cor:'#06b6d4', valores:[227.04,597.01,438.23,487.68,356.21,594.05,658.62, 658.33, 865.09, 749.04, 838.63], meta:null, formato:'num', invertido:true},
   horasExtras:      {label:'Horas Extras', unidade:'R$', cor:'#e8192c', // CORRECAO HISTORICA DE ABRIL, com prova: o painel trazia 40.724,35 e a
 // planilha traz 40.714,35 (R$ 10,00 a menos, digitos 24/14 trocados na
 // carga anterior). Nao foi aceito "porque a planilha e mais nova": a aba
@@ -3758,12 +3795,12 @@ const DP_INDICADORES = {
 // 40.724,35 antigos daria 1.244.634,78, que contradiz o total declarado.
 // A propria fonte prova o numero; por isso este foi corrigido e as
 // Infracoes de Ponto, que nao tem cruzamento, nao foram.
-                     valores:[28354.98,23094.10,15546.18,40714.35,56288.44,42038.99,44513.20, 22843.14, 28061.94, 38203.16], meta:null, formato:'moeda', invertido:true, he:true},
+                     valores:[28354.98,23094.10,15546.18,40714.35,56288.44,42038.99,44513.20, 22843.14, 28061.94, 38203.16, 33789.47], meta:null, formato:'moeda', invertido:true, he:true},
   custoTerceiros:   {label:'Custo Terceiros', unidade:'R$', cor:'#fb923c', // A aba GERAL grava MAIO como TEXTO malformado ("R$ 98.160.89", com ponto
 // no lugar da virgula decimal). As outras tres abas trazem 98160.89 como
 // numero e o painel ja publicava esse valor — nao ha divergencia de valor,
 // so defeito de digitacao na aba GERAL. Fonte nao alterada.
-                     valores:[191232.95,157011.13,180470.29,103701.14,98160.89,87734.63,67782.19, 81136.06, 53230.60, 78927.45], meta:null, formato:'moeda', invertido:true,
+                     valores:[191232.95,157011.13,180470.29,103701.14,98160.89,87734.63,67782.19, 81136.06, 53230.60, 78927.45, 87281.37], meta:null, formato:'moeda', invertido:true,
                      valores2025:TERCEIROS_2025, gerencial:'terceiros'},
   custoFolha:       {label:'Custo de Folha', unidade:'R$', cor:'#3d7bff', valores:FOLHA_DADOS.bruto.vals, meta:null, formato:'moeda', folha:true,
                      subvalores:['liquido','olimpico','desencaixe']},
@@ -3776,7 +3813,9 @@ const DP_INDICADORES = {
                      // Outubro = 11.200,63, lido da propria base VALE_TRANSPORTE (2026, mes 10,
 // campo r/retido), que ja cobria o mes. Nao e numero novo: e o alinhamento
 // da regua de MESES_RH com a base que o card ja consultava pela flag `vt`.
-                     valores:[7327.85,9389.75,9686.85,6349.37,14284.14,10217.20,10110.91,11115.31,11165.92,11200.63],
+                     // Novembro ainda nao esta na base VALE_TRANSPORTE (2026 mes 11 vem vazio):
+                     // entra null, e o card mostra "sem informacao no mes".
+                     valores:[7327.85,9389.75,9686.85,6349.37,14284.14,10217.20,10110.91,11115.31,11165.92,11200.63,null],
                      nota:'Indicador principal: <b>valor retido</b>, lido da coluna RETIDO da planilha “Retenções VALE TRANSPORTE”. O aproveitamento de um período é sempre <b>Σ retido ÷ Σ solicitado</b>, nunca a média dos percentuais mensais. Em 25 dos 91 meses da série a conta <i>solicitado − creditado</i> não fecha exatamente com o retido — a maior diferença é FEV/2022 (R$ 10.000,00); os valores foram preservados como a fonte os traz.'},
 };
 const DP_PENDENTES = [];
@@ -4007,6 +4046,57 @@ const HE_POR_MES = {
       {"nome": "Informática", "valor": 4.45, "qtd": 1, "horas": 0.25}
     ],
     donutSegments: [{"nome": "Manutenção", "valor": 5359.57, "cor": "#e8192c"}, {"nome": "Gin Artística Rendimento", "valor": 1926.14, "cor": "#3d7bff"}, {"nome": "Limpeza e Conservação", "valor": 1758.37, "cor": "#a855f7"}, {"nome": "Central de Eventos", "valor": 1743.47, "cor": "#f2b705"}, {"nome": "Recepção", "valor": 1616.99, "cor": "#06b6d4"}, {"nome": "Outros (39 setores)", "valor": 15657.4, "cor": "#b0b0d0"}],
+  },
+  // OUTUBRO/2026 CONTINUA SEM DETALHAMENTO: a planilha de HE daquele mes nunca
+  // foi enviada. O mes segue ausente desta base de proposito — o card avisa
+  // "ainda nao recebemos a planilha" em vez de mostrar um mes vazio.
+  nov2026: {
+    // Calculado das 111 linhas individuais da aba "Horas Extras" da planilha
+    // de novembro. A aba nao traz linha de total: os 111 registros somam
+    // exatamente 889,50 h e R$ 33.789,47, que sao os totais declarados no
+    // pedido — resumo, ranking e donut saem todos dessa base e fecham entre si.
+    // Sem matricula, nome, cargo ou salario individual: a estrutura de HE do
+    // painel guarda so o agregado por centro de custo, como nos demais meses.
+    // Cada uma das 111 linhas e uma matricula distinta, entao colaboradores
+    // com HE = 111. Dois centros aparecem pela primeira vez: C. R. A e
+    // Central de Vendas.
+    resumo: {"totalValor": 33789.47, "totalHoras": 889.5, "colaboradoresComHE": 111, "totalColaboradores": 236, "ccComHE": 33, "dataReferencia": "Novembro/2026"},
+    ccRanking: [
+      {"nome": "Manutenção", "valor": 5910.75, "qtd": 11, "horas": 151.3},
+      {"nome": "Volei Rendimento", "valor": 5884.53, "qtd": 4, "horas": 126.9},
+      {"nome": "Judo Formação", "valor": 3685.15, "qtd": 3, "horas": 100.79},
+      {"nome": "Projeto Criança Escol.", "valor": 3192.16, "qtd": 18, "horas": 54.51},
+      {"nome": "Recepção", "valor": 2420.58, "qtd": 13, "horas": 87.64},
+      {"nome": "Limpeza e Conservação", "valor": 1594.05, "qtd": 10, "horas": 61.12},
+      {"nome": "G.R.D. Rendimento", "valor": 1427.92, "qtd": 1, "horas": 29.93},
+      {"nome": "Musculação Serviços", "valor": 1140.14, "qtd": 3, "horas": 20.98},
+      {"nome": "Basquete Rendimento", "valor": 961.7, "qtd": 2, "horas": 34.05},
+      {"nome": "Atletismo Rendimento", "valor": 836.76, "qtd": 1, "horas": 20.81},
+      {"nome": "Central de Eventos", "valor": 750.32, "qtd": 5, "horas": 30.53},
+      {"nome": "Piscinas Manutenção", "valor": 737.2, "qtd": 3, "horas": 27.59},
+      {"nome": "Marketing", "valor": 713.23, "qtd": 3, "horas": 14.18},
+      {"nome": "Projetos Esportivos", "valor": 645.38, "qtd": 2, "horas": 17.34},
+      {"nome": "Tênis Manutenção", "valor": 539.77, "qtd": 2, "horas": 17.28},
+      {"nome": "G.R.D. Formação", "valor": 494.17, "qtd": 2, "horas": 14.78},
+      {"nome": "Gerência Esportiva", "valor": 454.62, "qtd": 1, "horas": 4.38},
+      {"nome": "Judo Rendimento", "valor": 436.02, "qtd": 1, "horas": 8.4},
+      {"nome": "Controladoria", "valor": 334.92, "qtd": 1, "horas": 10.24},
+      {"nome": "Sec. Esportiva", "valor": 333.97, "qtd": 4, "horas": 11.16},
+      {"nome": "C. R. A", "valor": 258.78, "qtd": 1, "horas": 5.55},
+      {"nome": "Gin Artística Rendimento", "valor": 183.01, "qtd": 2, "horas": 5.68},
+      {"nome": "Atletismo Formação", "valor": 175.52, "qtd": 1, "horas": 4.54},
+      {"nome": "Tênis Serviços", "valor": 151.01, "qtd": 1, "horas": 7.26},
+      {"nome": "Sede Social Conserv", "valor": 147.65, "qtd": 5, "horas": 7.64},
+      {"nome": "Coleta Seletiva", "valor": 145.88, "qtd": 1, "horas": 6.52},
+      {"nome": "G.R.D Alto Rendimento", "valor": 80.86, "qtd": 1, "horas": 1.32},
+      {"nome": "Biblioteca", "valor": 44.12, "qtd": 3, "horas": 2.08},
+      {"nome": "Central de Vendas", "valor": 37.06, "qtd": 1, "horas": 2.08},
+      {"nome": "Athletic Trainning Serviços", "valor": 27.16, "qtd": 2, "horas": 0.73},
+      {"nome": "Secretaria Adm.", "valor": 24.8, "qtd": 1, "horas": 1.49},
+      {"nome": "Recursos Humanos", "valor": 17.19, "qtd": 1, "horas": 0.53},
+      {"nome": "Recreação Serviços", "valor": 3.09, "qtd": 1, "horas": 0.17}
+    ],
+    donutSegments: [{"nome": "Manutenção", "valor": 5910.75, "cor": "#e8192c"}, {"nome": "Volei Rendimento", "valor": 5884.53, "cor": "#3d7bff"}, {"nome": "Judo Formação", "valor": 3685.15, "cor": "#a855f7"}, {"nome": "Projeto Criança Escol.", "valor": 3192.16, "cor": "#f2b705"}, {"nome": "Recepção", "valor": 2420.58, "cor": "#06b6d4"}, {"nome": "Outros (28 setores)", "valor": 12696.3, "cor": "#b0b0d0"}],
   },
 };
 let HE_RESUMO = HE_POR_MES.jun2026.resumo;
@@ -9345,6 +9435,8 @@ const COBERTURA_FLUXO = {
 
 // RH/DP tem cobertura própria (planilha da Gerência de RH).
 const COBERTURA_RH = {
+  // 07/12: novembro/2026 entra com os indicadores consolidados do mes.
+  nov2026: {ini:'2026-11-01', fim:'2026-11-30'},
   jan2026: {ini:'2026-01-01', fim:'2026-01-31'},
   fev2026: {ini:'2026-02-01', fim:'2026-02-28'},
   mar2026: {ini:'2026-03-01', fim:'2026-03-31'},
@@ -17616,8 +17708,14 @@ if(typeof window!=='undefined') window.addEventListener('load', ()=>{ try{ confe
 function mudarSubAbaRH(tab){
   document.getElementById('rhSubRH').style.display = tab==='rh' ? 'block' : 'none';
   document.getElementById('rhSubDP').style.display = tab==='dp' ? 'block' : 'none';
+  const _resc = document.getElementById('rhSubResc');
+  if(_resc) _resc.style.display = tab==='resc' ? 'block' : 'none';
   document.getElementById('subtabBtnRH').classList.toggle('active', tab==='rh');
   document.getElementById('subtabBtnDP').classList.toggle('active', tab==='dp');
+  const _bResc = document.getElementById('subtabBtnResc');
+  if(_bResc) _bResc.classList.toggle('active', tab==='resc');
+  // os SVGs medem o container: só dá para dimensionar quando a aba aparece
+  if(tab==='resc') setTimeout(renderRescisoes, 20);
   window._subAbaRH = tab;
   // os SVGs medem o container: só dá para dimensionar quando a aba aparece
   if(tab==='dp') setTimeout(terceirosRedesenhar, 20);
@@ -18815,13 +18913,14 @@ function renderRH(mesKey){
   renderIndicadoresGrid('rhIndicadoresConteudo', RH_INDICADORES, RH_PENDENTES, 'rh');
   renderIndicadoresGrid('dpIndicadoresConteudo', DP_INDICADORES, DP_PENDENTES, 'dp');
   renderTerceirosGerencial();
+  renderRescisoes();   // sub-aba Rescisões: mesma régua de período dos demais cards de RH
   document.getElementById('tabelaHistoricoRH').innerHTML = HE_HISTORICO_MENSAL.map((h,i)=>`
     <tr>
       <td>${h.mes}</td>
       <td class="num">${h.horas.toFixed(2).replace('.',',')}h</td>
       <td class="num" style="font-weight:700;">${fmtBRL(h.valor)}</td>
-      <td class="num">${h.colaboradores} <span class="muted">de ${h.totalColab}</span></td>
-      <td class="num">${h.qtdCC}</td>
+      <td class="num">${h.colaboradores != null ? `${h.colaboradores} <span class="muted">de ${h.totalColab}</span>` : '<span class="muted">—</span>'}</td>
+      <td class="num">${h.qtdCC != null ? h.qtdCC : '<span class="muted">—</span>'}</td>
     </tr>`).join('');
 }
 
@@ -18851,6 +18950,285 @@ function drawHEHistorico(elId){
     <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#40415a"/>
     ${gridLines}${bars}${labels}
   </svg>`;
+}
+
+// ══════════════════ RESCISÕES — visão executiva (sub-aba de RH) ══════════
+// Lê a mesma régua de meses e o mesmo filtro de período dos demais cards de
+// RH (RH_PERIODO_IDX). Valores mensais e acumulados ficam separados: o
+// acumulado é sempre do exercício, de janeiro até o último mês do filtro.
+function rescIdx(){
+  const idx = (RH_PERIODO_IDX && RH_PERIODO_IDX.length) ? RH_PERIODO_IDX : MESES_RH.map((_,i)=>i);
+  return idx.filter(i => RESCISOES.valores[i] != null);
+}
+function rescSoma(arr, idx){ return idx.reduce((s,i)=> s + (arr[i] || 0), 0); }
+
+function renderRescisoes(){
+  const el = document.getElementById('rescisoesConteudo');
+  if(!el) return;
+  const V = RESCISOES.valores,
+        D = RH_INDICADORES.desligamentos.valores,
+        A = RH_INDICADORES.admitidos.valores,
+        B = FOLHA_DADOS.bruto.vals;
+  const idx = rescIdx();
+  if(!idx.length){
+    el.innerHTML = `<div class="alert-box"><span>🗓️</span><div><b>Sem custo de rescisões no período selecionado.</b>
+      A série oficial cobre ${MESES_RH[0]} a ${MESES_RH[RESCISOES.valores.findLastIndex(v=>v!=null)]}.
+      Dezembro/2026 ainda não foi informado e não é exibido como R$ 0,00.</div></div>`;
+    return;
+  }
+  const ult = idx[idx.length-1], prim = idx[0];
+  const custo   = rescSoma(V, idx);
+  const deslig  = rescSoma(D, idx);
+  const admit   = rescSoma(A, idx);
+  const media   = custo / idx.length;
+  // acumulado do EXERCÍCIO: janeiro até o último mês do filtro, não só o recorte
+  const idxAcum = MESES_RH.map((_,i)=>i).filter(i => i <= ult && V[i] != null);
+  const acum    = rescSoma(V, idxAcum);
+  // período anterior EQUIVALENTE: mesma quantidade de meses, imediatamente antes
+  const nAnt = idx.length;
+  const idxAnt = MESES_RH.map((_,i)=>i).filter(i => i < prim && V[i] != null).slice(-nAnt);
+  const custoAnt = idxAnt.length === nAnt ? rescSoma(V, idxAnt) : null;
+  const varPct = (custoAnt != null && custoAnt > 0) ? (custo - custoAnt) / custoAnt * 100 : null;
+  // participação na folha bruta do MESMO período
+  const folha = idx.filter(i => B[i] != null);
+  const somaFolha = rescSoma(B, folha);
+  const partPct = somaFolha > 0 && folha.length === idx.length ? custo / somaFolha * 100 : null;
+  const rotAnt = idxAnt.length === nAnt
+    ? (nAnt === 1 ? MESES_RH[idxAnt[0]] : `${MESES_RH[idxAnt[0]]} a ${MESES_RH[idxAnt[nAnt-1]]}`) : null;
+
+  // O valor grande do card usa a forma curta do painel; o numero exato, em
+  // reais com duas casas, fica sempre visivel na linha de apoio.
+  const exato = v => fmtBRL(v);
+  const cards =
+    cardKpi('💼 Custo de Rescisões', fmtBRL(custo),
+            `${exato(custo)} · ${rhPeriodoLabel()} · ${idx.length} ${idx.length===1?'mês':'meses'}`, '#e8192c') +
+    cardKpi('📈 Acumulado no Exercício', fmtBRL(acum),
+            `${exato(acum)} · ${MESES_RH[idxAcum[0]]} a ${MESES_RH[ult]}`, '#f2b705') +
+    cardKpi('📊 Média Mensal', fmtBRL(media),
+            `${exato(media)} · custo ÷ ${idx.length} ${idx.length===1?'mês':'meses'}`, '#3d7bff') +
+    cardKpi('👤 Desligamentos', deslig,
+            `no período · ${admit} admitidos · saldo ${admit-deslig>=0?'+':''}${admit-deslig}`, '#fb923c') +
+    cardKpi('🔁 Variação vs. período anterior',
+            varPct == null ? '—' : `${varPct>=0?'+':''}${varPct.toFixed(2).replace('.',',')}%`,
+            varPct == null ? 'não há período anterior equivalente na série'
+                           : `contra ${fmtBRL0(custoAnt)} em ${rotAnt}`,
+            varPct == null ? null : (varPct >= 0 ? '#e8192c' : '#00e5a0')) +
+    cardKpi('🧾 Participação na Folha Bruta',
+            partPct == null ? '—' : partPct.toFixed(2).replace('.',',')+'%',
+            partPct == null ? 'folha bruta não disponível em todo o período'
+                            : `sobre ${fmtBRL0(somaFolha)} de folha bruta no mesmo período`, '#a855f7');
+
+  el.innerHTML = `
+    <div class="alert-box" style="border-color:var(--border);"><span>💼</span><div>
+      <b>Custo de rescisões — ${rhPeriodoLabel()}.</b> Fonte: ${RESCISOES.fonte}.
+      Os cards do topo respeitam o filtro de período; o <b>acumulado</b> é sempre do exercício,
+      de janeiro até o último mês selecionado. A quantidade de desligamentos é a mesma série
+      oficial já publicada em RH, não uma contagem paralela.
+      <span class="muted">A planilha não abre as rescisões por pessoa, motivo ou gerência —
+      por isso o painel não atribui causa nem distribui o custo por área. O valor também não é
+      somado à folha: a fonte não declara se já está dentro dela, e somar os dois criaria
+      duplicidade financeira.</span></div></div>
+    <div class="kpi-grid">${cards}</div>
+    ${rescInsights(idx, V, D, A, custo, media, acum, varPct, rotAnt, partPct)}
+    <div class="section-title" style="margin-top:26px;">Evolução mensal do custo<div class="line"></div></div>
+    <div class="card" style="padding:16px;"><div class="scrollx" id="rescChartMensal"></div></div>
+    <div class="section-title" style="margin-top:22px;">Custo acumulado no exercício<div class="line"></div></div>
+    <div class="card" style="padding:16px;"><div class="scrollx" id="rescChartAcum"></div></div>
+    <div class="section-title" style="margin-top:22px;">Desligamentos × custo de rescisões<div class="line"></div></div>
+    <div class="card" style="padding:16px;">
+      <div class="card-meta" style="margin-bottom:10px;">Duas faixas alinhadas pelo mesmo eixo de meses, cada uma com a
+      <b>sua própria escala</b> — pessoas acima, reais abaixo. São grandezas diferentes e não dividem um eixo comum.</div>
+      <div class="scrollx" id="rescChartDeslig"></div></div>
+    <div class="section-title" style="margin-top:22px;">Custo mensal × média do período<div class="line"></div></div>
+    <div class="card" style="padding:16px;"><div class="scrollx" id="rescChartMedia"></div></div>
+    <div class="section-title" style="margin-top:26px;">Movimentação e custo, mês a mês<div class="line"></div></div>
+    <div class="card" style="padding:16px;">
+      <div class="scrollx esp-scroll"><table class="esp-tab">
+        <thead><tr><th class="esp-mod">Mês</th><th class="num">Admitidos</th><th class="num">Deslig.</th>
+          <th class="num">Saldo</th><th class="num">Custo</th><th class="num">Variação</th><th class="num esp-res">Acumulado</th></tr></thead>
+        <tbody>${rescLinhasTabela(idx, V, D, A)}</tbody>
+      </table></div>
+      <div class="card-meta" style="margin-top:10px;">Variação é sempre contra o <b>mês anterior da série oficial</b>,
+      mesmo quando ele está fora do filtro. O acumulado é do exercício, de janeiro até o mês da linha.</div>
+    </div>`;
+
+  drawRescMensal('rescChartMensal', idx, V);
+  drawRescAcum('rescChartAcum', idx, V);
+  drawRescDeslig('rescChartDeslig', idx, V, D);
+  drawRescMedia('rescChartMedia', idx, V, media);
+}
+
+function rescLinhasTabela(idx, V, D, A){
+  return idx.map(i=>{
+    const ant = MESES_RH.map((_,k)=>k).filter(k => k < i && V[k] != null).slice(-1)[0];
+    const varI = (ant != null && V[ant] > 0) ? (V[i]-V[ant])/V[ant]*100 : null;
+    const acumI = MESES_RH.map((_,k)=>k).filter(k => k <= i && V[k] != null).reduce((s,k)=>s+V[k],0);
+    const saldo = (A[i]||0) - (D[i]||0);
+    return `<tr>
+      <td class="esp-mod">${MESES_RH[i]}</td>
+      <td class="num">${A[i] != null ? A[i] : '—'}</td>
+      <td class="num">${D[i] != null ? D[i] : '—'}</td>
+      <td class="num" style="color:${saldo>=0?'#00e5a0':'#ff6b6b'};">${saldo>=0?'+':''}${saldo}</td>
+      <td class="num">${fmtBRL(V[i])}</td>
+      <td class="num"${varI==null?' class="num esp-vazio"':''} style="${varI==null?'color:var(--muted);':(varI>=0?'color:#ff6b6b;':'color:#00e5a0;')}">${
+        varI==null ? '—' : (varI>=0?'+':'')+varI.toFixed(1).replace('.',',')+'%'}</td>
+      <td class="num esp-res">${fmtBRL(acumI)}</td>
+    </tr>`;
+  }).join('');
+}
+
+function rescInsights(idx, V, D, A, custo, media, acum, varPct, rotAnt, partPct){
+  const pares = idx.map(i=>({i, v:V[i], d:D[i]||0}));
+  const maior = pares.slice().sort((a,b)=>b.v-a.v)[0];
+  const menor = pares.slice().sort((a,b)=>a.v-b.v)[0];
+  const acima = pares.filter(p=>p.v > media);
+  const concentra = maior.v / custo * 100;
+  const custoPorDeslig = pares.reduce((s,p)=>s+p.d,0) > 0 ? custo / pares.reduce((s,p)=>s+p.d,0) : null;
+  const ultimo = pares[pares.length-1];
+  const linhas = [];
+  linhas.push(`<b>${MESES_RH[maior.i]} é o mês de maior impacto do recorte</b>, com ${fmtBRL(maior.v)} —
+    ${concentra.toFixed(1).replace('.',',')}% de todo o custo do período${pares.length>1
+      ? `, contra ${fmtBRL(menor.v)} em ${MESES_RH[menor.i]}, o menor` : ''}.`);
+  if(pares.length > 1){
+    linhas.push(`${acima.length} ${acima.length===1?'mês fica':'meses ficam'} acima da média de ${fmtBRL(media)}
+      (${acima.map(p=>MESES_RH[p.i]).join(', ') || '—'}), o que mostra um custo
+      <b>concentrado em poucos meses</b> e não distribuído ao longo do exercício.`);
+  }
+  if(varPct != null){
+    linhas.push(`Contra ${rotAnt}, o custo ${varPct>=0?'subiu':'caiu'}
+      <b style="color:${varPct>=0?'var(--red)':'var(--green)'};">${Math.abs(varPct).toFixed(2).replace('.',',')}%</b>.`);
+  }
+  if(custoPorDeslig != null){
+    linhas.push(`No período, ${pares.reduce((s,p)=>s+p.d,0)} desligamentos custaram ${fmtBRL(custo)},
+      uma média de <b>${fmtBRL(custoPorDeslig)} por desligamento</b> — número de referência, não de causa:
+      a planilha não detalha composição, tempo de casa nem motivo de cada rescisão.`);
+  }
+  if(partPct != null){
+    linhas.push(`O custo equivale a <b>${partPct.toFixed(2).replace('.',',')}% da folha bruta</b> do mesmo período.`);
+  }
+  linhas.push(`<b>Acompanhamento:</b> o acumulado do exercício chega a ${fmtBRL(acum)}${
+    ultimo.v > media*1.5 ? `, e ${MESES_RH[ultimo.i]} fechou ${(ultimo.v/media).toFixed(1).replace('.',',')}x a média mensal — vale acompanhar se é pontual ou o começo de um novo patamar` : ''}.`);
+  return `<div class="alert-box" style="border-color:var(--gold);"><span>💡</span><div>${linhas.join(' ')}</div></div>`;
+}
+
+function _rescSvgBase(W,H){ return `style="display:block; width:100%; min-width:${W}px; height:auto;"`; }
+
+function drawRescMensal(elId, idx, V){
+  const el = document.getElementById(elId); if(!el) return;
+  const d = idx.map(i=>({rot:MESES_RH[i], v:V[i]}));
+  const W = Math.max(640, d.length*72), H = 280, padL=78, padR=18, padT=28, padB=42;
+  const max = Math.max.apply(null, d.map(x=>x.v))*1.20 || 1;
+  const bw = (W-padL-padR)/d.length;
+  const y = v => padT + (1-v/max)*(H-padT-padB);
+  let grid='';
+  for(let s=0;s<=3;s++){ const v=max*s/3, yy=y(v);
+    grid += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="#40415a" stroke-width="1"/>`
+         +  `<text x="${padL-8}" y="${yy+4}" text-anchor="end" fill="#b0b0d0" font-size="11">${fmtBRL0(v)}</text>`; }
+  let bars='', labs='';
+  d.forEach((x,k)=>{
+    const cx = padL + k*bw + bw/2, barW = Math.min(44, bw*0.5), barH = (H-padB)-y(x.v);
+    const cor = k===d.length-1 ? '#e8192c' : '#3d7bff';
+    bars += `<rect x="${(cx-barW/2).toFixed(1)}" y="${y(x.v).toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0,barH).toFixed(1)}" fill="${cor}" rx="3"><title>${x.rot}: ${fmtBRL(x.v)}</title></rect>`
+         +  `<text x="${cx.toFixed(1)}" y="${(y(x.v)-8).toFixed(1)}" text-anchor="middle" fill="${cor}" font-size="11.5" font-weight="800">${fmtBRL0(x.v)}</text>`;
+    labs += `<text x="${cx.toFixed(1)}" y="${H-padB+20}" text-anchor="middle" fill="#b0b0d0" font-size="12">${x.rot}</text>`;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" ${_rescSvgBase(W,H)}>
+    <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#40415a"/>${grid}${bars}${labs}</svg>`;
+}
+
+function drawRescAcum(elId, idx, V){
+  const el = document.getElementById(elId); if(!el) return;
+  let acc = 0;
+  const d = idx.map(i=>{ acc += V[i]; return {rot:MESES_RH[i], v:acc}; });
+  const W = Math.max(640, d.length*72), H = 260, padL=86, padR=18, padT=28, padB=42;
+  const max = Math.max.apply(null, d.map(x=>x.v))*1.15 || 1;
+  const px = k => padL + (d.length===1 ? (W-padL-padR)/2 : k*(W-padL-padR)/(d.length-1));
+  const y = v => padT + (1-v/max)*(H-padT-padB);
+  let grid='';
+  for(let s=0;s<=3;s++){ const v=max*s/3, yy=y(v);
+    grid += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="#40415a" stroke-width="1"/>`
+         +  `<text x="${padL-8}" y="${yy+4}" text-anchor="end" fill="#b0b0d0" font-size="11">${fmtBRL0(v)}</text>`; }
+  const pts = d.map((x,k)=>`${px(k).toFixed(1)},${y(x.v).toFixed(1)}`).join(' ');
+  const area = `${padL},${H-padB} ${pts} ${px(d.length-1).toFixed(1)},${H-padB}`;
+  let dots='', labs='';
+  d.forEach((x,k)=>{
+    dots += `<circle cx="${px(k).toFixed(1)}" cy="${y(x.v).toFixed(1)}" r="4.5" fill="#f2b705" stroke="#13151d" stroke-width="1.5"><title>${x.rot}: ${fmtBRL(x.v)}</title></circle>`;
+    if(k===d.length-1 || k===0 || d.length<=6){
+      // o rotulo do ultimo ponto encosta na borda: ancora no fim para nao cortar
+      const anc = k===d.length-1 && d.length>1 ? 'end' : (k===0 && d.length>1 ? 'start' : 'middle');
+      dots += `<text x="${px(k).toFixed(1)}" y="${(y(x.v)-11).toFixed(1)}" text-anchor="${anc}" fill="#f2b705" font-size="11.5" font-weight="800">${fmtBRL0(x.v)}</text>`;
+    }
+    labs += `<text x="${px(k).toFixed(1)}" y="${H-padB+20}" text-anchor="middle" fill="#b0b0d0" font-size="12">${x.rot}</text>`;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" ${_rescSvgBase(W,H)}>
+    <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#40415a"/>${grid}
+    <polygon points="${area}" fill="rgba(242,183,5,.14)"/>
+    <polyline points="${pts}" fill="none" stroke="#f2b705" stroke-width="2.4"/>${dots}${labs}</svg>`;
+}
+
+function drawRescDeslig(elId, idx, V, D){
+  const el = document.getElementById(elId); if(!el) return;
+  const d = idx.map(i=>({rot:MESES_RH[i], v:V[i], q:D[i]}));
+  const W = Math.max(640, d.length*72), H = 330, padL=78, padR=18;
+  const topT=22, topB=150, botT=178, botB=H-40;
+  const maxQ = Math.max.apply(null, d.map(x=>x.q||0))*1.25 || 1;
+  const maxV = Math.max.apply(null, d.map(x=>x.v))*1.20 || 1;
+  const bw = (W-padL-padR)/d.length;
+  const yQ = q => topT + (1-q/maxQ)*(topB-topT);
+  const yV = v => botT + (1-v/maxV)*(botB-botT);
+  let g='', s='';
+  for(let k=0;k<=2;k++){
+    const q=maxQ*k/2, vv=maxV*k/2;
+    g += `<line x1="${padL}" y1="${yQ(q)}" x2="${W-padR}" y2="${yQ(q)}" stroke="#40415a"/>`
+      +  `<text x="${padL-8}" y="${yQ(q)+4}" text-anchor="end" fill="#b0b0d0" font-size="11">${Math.round(q)}</text>`
+      +  `<line x1="${padL}" y1="${yV(vv)}" x2="${W-padR}" y2="${yV(vv)}" stroke="#40415a"/>`
+      +  `<text x="${padL-8}" y="${yV(vv)+4}" text-anchor="end" fill="#b0b0d0" font-size="11">${fmtBRL0(vv)}</text>`;
+  }
+  d.forEach((x,k)=>{
+    const cx = padL + k*bw + bw/2, barW = Math.min(40, bw*0.46);
+    const hq = x.q!=null ? (topB - yQ(x.q)) : 0;
+    s += x.q!=null
+      ? `<rect x="${(cx-barW/2).toFixed(1)}" y="${yQ(x.q).toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0,hq).toFixed(1)}" fill="#fb923c" rx="3"><title>${x.rot}: ${x.q} desligamentos</title></rect>`
+        + `<text x="${cx.toFixed(1)}" y="${(yQ(x.q)-7).toFixed(1)}" text-anchor="middle" fill="#fb923c" font-size="11.5" font-weight="800">${x.q}</text>`
+      : `<text x="${cx.toFixed(1)}" y="${topB-6}" text-anchor="middle" fill="#b0b0d0" font-size="12">—</text>`;
+    const hv = botB - yV(x.v);
+    s += `<rect x="${(cx-barW/2).toFixed(1)}" y="${yV(x.v).toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0,hv).toFixed(1)}" fill="#3d7bff" rx="3"><title>${x.rot}: ${fmtBRL(x.v)}</title></rect>`
+      +  `<text x="${cx.toFixed(1)}" y="${(yV(x.v)-7).toFixed(1)}" text-anchor="middle" fill="#3d7bff" font-size="11" font-weight="800">${fmtBRL0(x.v)}</text>`
+      +  `<text x="${cx.toFixed(1)}" y="${H-18}" text-anchor="middle" fill="#b0b0d0" font-size="12">${x.rot}</text>`;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" ${_rescSvgBase(W,H)}>
+    <text x="${padL}" y="14" fill="#fb923c" font-size="11.5" font-weight="800">DESLIGAMENTOS (pessoas)</text>
+    <line x1="${padL}" y1="${topB}" x2="${W-padR}" y2="${topB}" stroke="#40415a"/>
+    <text x="${padL}" y="${botT-8}" fill="#3d7bff" font-size="11.5" font-weight="800">CUSTO DE RESCISÕES (R$)</text>
+    <line x1="${padL}" y1="${botB}" x2="${W-padR}" y2="${botB}" stroke="#40415a"/>
+    ${g}${s}</svg>`;
+}
+
+function drawRescMedia(elId, idx, V, media){
+  const el = document.getElementById(elId); if(!el) return;
+  const d = idx.map(i=>({rot:MESES_RH[i], v:V[i]}));
+  const W = Math.max(640, d.length*72), H = 280, padL=78, padR=18, padT=30, padB=42;
+  const max = Math.max(Math.max.apply(null, d.map(x=>x.v)), media)*1.22 || 1;
+  const bw = (W-padL-padR)/d.length;
+  const y = v => padT + (1-v/max)*(H-padT-padB);
+  let grid='';
+  for(let s=0;s<=3;s++){ const v=max*s/3, yy=y(v);
+    grid += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="#40415a" stroke-width="1"/>`
+         +  `<text x="${padL-8}" y="${yy+4}" text-anchor="end" fill="#b0b0d0" font-size="11">${fmtBRL0(v)}</text>`; }
+  let bars='', labs='';
+  d.forEach((x,k)=>{
+    const cx = padL + k*bw + bw/2, barW = Math.min(44, bw*0.5), barH = (H-padB)-y(x.v);
+    const cor = x.v > media ? '#e8192c' : '#00e5a0';
+    bars += `<rect x="${(cx-barW/2).toFixed(1)}" y="${y(x.v).toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0,barH).toFixed(1)}" fill="${cor}" rx="3"><title>${x.rot}: ${fmtBRL(x.v)} · ${(x.v/media).toFixed(2).replace('.',',')}x a média</title></rect>`
+         +  `<text x="${cx.toFixed(1)}" y="${(y(x.v)-8).toFixed(1)}" text-anchor="middle" fill="${cor}" font-size="11.5" font-weight="800">${fmtBRL0(x.v)}</text>`;
+    labs += `<text x="${cx.toFixed(1)}" y="${H-padB+20}" text-anchor="middle" fill="#b0b0d0" font-size="12">${x.rot}</text>`;
+  });
+  const ym = y(media);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" ${_rescSvgBase(W,H)}>
+    <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#40415a"/>${grid}${bars}
+    <line x1="${padL}" y1="${ym.toFixed(1)}" x2="${W-padR}" y2="${ym.toFixed(1)}" stroke="#f2b705" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="${W-padR}" y="${(ym-7).toFixed(1)}" text-anchor="end" fill="#f2b705" font-size="11.5" font-weight="800">média do período ${fmtBRL0(media)}</text>
+    ${labs}</svg>`;
 }
 
 function renderRHRankingCC(selectedIdx){
