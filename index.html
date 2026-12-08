@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v425 · 07/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v427 · 08/12/2026
+     Fluxo de Caixa: novembro FECHADO em 30/11 (oper. +196,8 mil, liquido
+     -379,6 mil, saldo 1.071,3 mil) e dezembro ABERTO na posicao 04/12
+     (oper. tendencia -297,3 mil, liquido -388,1 mil, saldo 721,2 mil).
+     Serie diaria substituida por 82 posicoes de 27/11/2026 a 31/03/2027 e
+     cronograma dos Indices com 28 pagamentos / R$ 953.294,41. Insights de
+     novembro e dezembro reescritos sobre os relatorios do proprio mes.
      Horas extras de novembro/2026 detalhadas das 111 linhas da planilha:
      889,50 h e R$ 33.789,47 em 33 centros de custo, com ranking e donut.
      Historico de RH conferido contra a aba "Painel RH" — jan a out sem
@@ -2220,88 +2226,88 @@ const PROJECAO = [
   {d:'24/nov', mov:-21304, banco:-152160, indices:1705710, total:7953549.56},
   {d:'25/nov', mov:-116961, banco:-269121, indices:1704776, total:7835654.82},
   {d:'26/nov', mov:-72184, banco:-341304, indices:1704776, total:7763471.21},
-  {d:'27/nov', mov:-109507, banco:-450812, indices:1704776, total:7653963.97},
-  {d:'30/nov', mov:-411010, banco:-861822, indices:1704776, total:7242953.97},
-  {d:'01/dez', mov:31254, banco:-830568, indices:1704776, total:7274207.76},
-  {d:'02/dez', mov:2500, banco:-828068, indices:1704776, total:7276707.76},
-  {d:'03/dez', mov:-95700, banco:-923768, indices:1704776, total:7181007.76},
-  {d:'04/dez', mov:-398079, banco:-1321847, indices:1498205, total:6576358.29},
-  {d:'07/dez', mov:165754, banco:-1156093, indices:1467688, total:6711595.33},
-  {d:'08/dez', mov:85663, banco:-1070429, indices:1467688, total:6797258.63},
-  {d:'09/dez', mov:70885, banco:-999544, indices:1467688, total:6868143.79},
-  {d:'10/dez', mov:-34374, banco:-1033918, indices:1459696, total:6825777.67},
-  {d:'11/dez', mov:921466, banco:-112453, indices:1459696, total:7747243.17},
-  {d:'14/dez', mov:234472, banco:122019, indices:1459696, total:7981715.17},
-  {d:'15/dez', mov:35923, banco:157942, indices:1459696, total:8017638.17},
-  {d:'16/dez', mov:-5086, banco:152856, indices:1459696, total:8012551.89},
-  {d:'17/dez', mov:12929, banco:165785, indices:1459696, total:8025480.99},
-  {d:'18/dez', mov:-1526578, banco:-1360793, indices:1459696, total:6498902.81},
-  {d:'21/dez', mov:68481, banco:-1292312, indices:1414363, total:6522050.33},
-  {d:'22/dez', mov:-51, banco:-1292363, indices:1414363, total:6521999.44},
-  {d:'23/dez', mov:-11587, banco:-1303950, indices:1414363, total:6510412.72},
-  {d:'24/dez', mov:-3000, banco:-1306950, indices:1414363, total:6507412.72},
-  {d:'28/dez', mov:-34200, banco:-1341150, indices:1414363, total:6473212.72},
-  {d:'29/dez', mov:16841, banco:-1324309, indices:1414363, total:6490054.18},
-  {d:'30/dez', mov:-161000, banco:-1485309, indices:1414363, total:6329054.18},
-  {d:'04/jan', y:2027, mov:-9500, banco:-1494809, indices:1392991, total:6298182.18},
-  {d:'05/jan', y:2027, mov:49300, banco:-1445509, indices:1392991, total:6347482.18},
-  {d:'06/jan', y:2027, mov:99450, banco:-1346059, indices:1362474, total:6416415.22},
-  {d:'07/jan', y:2027, mov:-551050, banco:-1897109, indices:1362474, total:5865365.22},
-  {d:'08/jan', y:2027, mov:-50050, banco:-1947159, indices:1362474, total:5815315.22},
-  {d:'11/jan', y:2027, mov:110700, banco:-1836459, indices:1362474, total:5926015.22},
-  {d:'12/jan', y:2027, mov:1349500, banco:-486959, indices:1362474, total:7275515.22},
-  {d:'13/jan', y:2027, mov:-90450, banco:-577409, indices:1362474, total:7185065.22},
-  {d:'14/jan', y:2027, mov:89950, banco:-487459, indices:1362474, total:7275015.22},
-  {d:'15/jan', y:2027, mov:15950, banco:-471509, indices:1362474, total:7290965.22},
-  {d:'18/jan', y:2027, mov:-15050, banco:-486559, indices:1362474, total:7275915.22},
-  {d:'19/jan', y:2027, mov:-15050, banco:-501609, indices:1362474, total:7260865.22},
-  {d:'20/jan', y:2027, mov:-1015600, banco:-1517209, indices:1317140, total:6199931.84},
-  {d:'21/jan', y:2027, mov:14950, banco:-1502259, indices:1317140, total:6214881.84},
-  {d:'22/jan', y:2027, mov:4950, banco:-1497309, indices:1317140, total:6219831.84},
-  {d:'25/jan', y:2027, mov:-25100, banco:-1522409, indices:1312062, total:6189653.61},
-  {d:'26/jan', y:2027, mov:-23050, banco:-1545459, indices:1312062, total:6166603.61},
-  {d:'27/jan', y:2027, mov:-39250, banco:-1584709, indices:1312062, total:6127353.61},
-  {d:'28/jan', y:2027, mov:14950, banco:-1569759, indices:1312062, total:6142303.61},
-  {d:'29/jan', y:2027, mov:-26000, banco:-1595759, indices:1312062, total:6116303.61},
-  {d:'01/fev', y:2027, mov:24000, banco:-1571759, indices:1312062, total:6140303.61},
-  {d:'03/fev', y:2027, mov:19300, banco:-1552459, indices:1290690, total:6138231.61},
-  {d:'04/fev', y:2027, mov:128900, banco:-1423559, indices:1290690, total:6267131.61},
-  {d:'05/fev', y:2027, mov:-235600, banco:-1659159, indices:1290690, total:6031531.61},
-  {d:'10/fev', y:2027, mov:-114700, banco:-1773859, indices:1290690, total:5916831.61},
-  {d:'11/fev', y:2027, mov:1456500, banco:-317359, indices:1290690, total:7373331.61},
-  {d:'12/fev', y:2027, mov:-178750, banco:-496109, indices:1290690, total:7194581.61},
-  {d:'15/fev', y:2027, mov:50950, banco:-445159, indices:1290690, total:7245531.61},
-  {d:'16/fev', y:2027, mov:-20050, banco:-465209, indices:1290690, total:7225481.61},
-  {d:'17/fev', y:2027, mov:-5050, banco:-470259, indices:1290690, total:7220431.61},
-  {d:'18/fev', y:2027, mov:-60050, banco:-530309, indices:1290690, total:7160381.61},
-  {d:'19/fev', y:2027, mov:-1032600, banco:-1562909, indices:1245357, total:6082448.23},
-  {d:'22/fev', y:2027, mov:4950, banco:-1557959, indices:1245357, total:6087398.23},
-  {d:'23/fev', y:2027, mov:-41100, banco:-1599059, indices:1245357, total:6046298.23},
-  {d:'24/fev', y:2027, mov:-33050, banco:-1632109, indices:1245357, total:6013248.23},
-  {d:'25/fev', y:2027, mov:24950, banco:-1607159, indices:1240279, total:6033120.00},
-  {d:'26/fev', y:2027, mov:-85200, banco:-1692359, indices:1240279, total:5947920.00},
-  {d:'01/mar', y:2027, mov:26900, banco:-1665459, indices:1240279, total:5974820.00},
-  {d:'02/mar', y:2027, mov:42500, banco:-1622959, indices:1240279, total:6017320.00},
-  {d:'03/mar', y:2027, mov:99300, banco:-1523659, indices:1240279, total:6116620.00},
-  {d:'04/mar', y:2027, mov:109900, banco:-1413759, indices:1240279, total:6226520.00},
-  {d:'05/mar', y:2027, mov:-331600, banco:-1745359, indices:1240279, total:5894920.00},
-  {d:'08/mar', y:2027, mov:139900, banco:-1605459, indices:1240279, total:6034820.00},
-  {d:'09/mar', y:2027, mov:-17300, banco:-1622759, indices:1240279, total:6017520.00},
-  {d:'10/mar', y:2027, mov:-163500, banco:-1786259, indices:1240279, total:5854020.00},
-  {d:'11/mar', y:2027, mov:1481500, banco:-304759, indices:1240279, total:7335520.00},
-  {d:'12/mar', y:2027, mov:-102250, banco:-407009, indices:1240279, total:7233270.00},
-  {d:'15/mar', y:2027, mov:25900, banco:-381109, indices:1240279, total:7259170.00},
-  {d:'16/mar', y:2027, mov:-35100, banco:-416209, indices:1240279, total:7224070.00},
-  {d:'17/mar', y:2027, mov:-21100, banco:-437309, indices:1240279, total:7202970.00},
-  {d:'18/mar', y:2027, mov:14900, banco:-422409, indices:1240279, total:7217870.00},
-  {d:'19/mar', y:2027, mov:-1036600, banco:-1459009, indices:1240279, total:6181270.00},
-  {d:'22/mar', y:2027, mov:-10100, banco:-1469109, indices:1240279, total:6171170.00},
-  {d:'23/mar', y:2027, mov:-50100, banco:-1519209, indices:1240279, total:6121070.00},
-  {d:'24/mar', y:2027, mov:-33100, banco:-1552309, indices:1240279, total:6087970.00},
-  {d:'25/mar', y:2027, mov:-173300, banco:-1725609, indices:1240279, total:5914670.00},
-  {d:'29/mar', y:2027, mov:-5100, banco:-1730709, indices:1240279, total:5909570.00},
-  {d:'30/mar', y:2027, mov:4000, banco:-1726709, indices:1240279, total:5913570.00},
-  {d:'31/mar', y:2027, mov:-5100, banco:-1731809, indices:1240279, total:5908470.00},
+  {d:'27/nov', mov:-78541, banco:-419845, indices:1704776, total:7684930.71},
+  {d:'30/nov', mov:-200875, banco:-620719, indices:1692030, total:7471310.40},
+  {d:'01/dez', mov:86204, banco:-534515, indices:1692030, total:7557514.35},
+  {d:'02/dez', mov:153706, banco:-380810, indices:1665527, total:7684716.75},
+  {d:'03/dez', mov:-76722, banco:-457532, indices:1665527, total:7607994.44},
+  {d:'04/dez', mov:-448313, banco:-905846, indices:1627048, total:7121202.85},
+  {d:'07/dez', mov:208654, banco:-697192, indices:1627048, total:7329856.85},
+  {d:'08/dez', mov:110613, banco:-586578, indices:1627048, total:7440470.15},
+  {d:'09/dez', mov:95885, banco:-490693, indices:1627048, total:7536355.31},
+  {d:'10/dez', mov:95626, banco:-395067, indices:1619056, total:7623989.19},
+  {d:'11/dez', mov:884366, banco:489298, indices:1619056, total:8508354.69},
+  {d:'14/dez', mov:268422, banco:757720, indices:1619056, total:8776776.69},
+  {d:'15/dez', mov:40873, banco:798593, indices:1619056, total:8817649.69},
+  {d:'16/dez', mov:-136, banco:798457, indices:1454547, total:8653003.49},
+  {d:'17/dez', mov:-3121, banco:795336, indices:1646547, total:8841882.59},
+  {d:'18/dez', mov:-1526578, banco:-731242, indices:1646547, total:7315304.41},
+  {d:'21/dez', mov:71431, banco:-659811, indices:1601213, total:7341401.93},
+  {d:'22/dez', mov:4899, banco:-654912, indices:1601213, total:7346301.04},
+  {d:'23/dez', mov:-91587, banco:-746499, indices:1601213, total:7254714.32},
+  {d:'24/dez', mov:1950, banco:-744549, indices:1601213, total:7256664.32},
+  {d:'28/dez', mov:-39250, banco:-783799, indices:1601213, total:7217414.32},
+  {d:'29/dez', mov:21791, banco:-762007, indices:1601213, total:7239205.78},
+  {d:'30/dez', mov:-156000, banco:-918007, indices:1601213, total:7083205.78},
+  {d:'04/jan', y:2027, mov:-9500, banco:-927507, indices:1579841, total:7052333.78},
+  {d:'05/jan', y:2027, mov:49300, banco:-878207, indices:1579841, total:7101633.78},
+  {d:'06/jan', y:2027, mov:99450, banco:-778757, indices:1549324, total:7170566.82},
+  {d:'07/jan', y:2027, mov:-551050, banco:-1329807, indices:1549324, total:6619516.82},
+  {d:'08/jan', y:2027, mov:-50050, banco:-1379857, indices:1549324, total:6569466.82},
+  {d:'11/jan', y:2027, mov:110700, banco:-1269157, indices:1549324, total:6680166.82},
+  {d:'12/jan', y:2027, mov:1311500, banco:42343, indices:1549324, total:7991666.82},
+  {d:'13/jan', y:2027, mov:-90450, banco:-48107, indices:1549324, total:7901216.82},
+  {d:'14/jan', y:2027, mov:89950, banco:41843, indices:1549324, total:7991166.82},
+  {d:'15/jan', y:2027, mov:15950, banco:57793, indices:1549324, total:8007116.82},
+  {d:'18/jan', y:2027, mov:-15050, banco:42743, indices:1741324, total:8184066.82},
+  {d:'19/jan', y:2027, mov:-15050, banco:27693, indices:1741324, total:8169016.82},
+  {d:'20/jan', y:2027, mov:-1015600, banco:-987907, indices:1695991, total:7108083.44},
+  {d:'21/jan', y:2027, mov:14950, banco:-972957, indices:1695991, total:7123033.44},
+  {d:'22/jan', y:2027, mov:4950, banco:-968007, indices:1695991, total:7127983.44},
+  {d:'25/jan', y:2027, mov:-25100, banco:-993107, indices:1690913, total:7097805.21},
+  {d:'26/jan', y:2027, mov:-23050, banco:-1016157, indices:1690913, total:7074755.21},
+  {d:'27/jan', y:2027, mov:-39250, banco:-1055407, indices:1690913, total:7035505.21},
+  {d:'28/jan', y:2027, mov:14950, banco:-1040457, indices:1690913, total:7050455.21},
+  {d:'29/jan', y:2027, mov:-26000, banco:-1066457, indices:1690913, total:7024455.21},
+  {d:'01/fev', y:2027, mov:24000, banco:-1042457, indices:1690913, total:7048455.21},
+  {d:'03/fev', y:2027, mov:19300, banco:-1023157, indices:1669541, total:7046383.21},
+  {d:'04/fev', y:2027, mov:128900, banco:-894257, indices:1669541, total:7175283.21},
+  {d:'05/fev', y:2027, mov:-235600, banco:-1129857, indices:1669541, total:6939683.21},
+  {d:'10/fev', y:2027, mov:-114700, banco:-1244557, indices:1669541, total:6824983.21},
+  {d:'11/fev', y:2027, mov:1456500, banco:211943, indices:1669541, total:8281483.21},
+  {d:'12/fev', y:2027, mov:-178750, banco:33193, indices:1669541, total:8102733.21},
+  {d:'15/fev', y:2027, mov:50950, banco:84143, indices:1669541, total:8153683.21},
+  {d:'16/fev', y:2027, mov:-20050, banco:64093, indices:1669541, total:8133633.21},
+  {d:'17/fev', y:2027, mov:-5050, banco:59043, indices:1861541, total:8320583.21},
+  {d:'18/fev', y:2027, mov:-60050, banco:-1007, indices:1861541, total:8260533.21},
+  {d:'19/fev', y:2027, mov:-1032600, banco:-1033607, indices:1816207, total:7182599.83},
+  {d:'22/fev', y:2027, mov:4950, banco:-1028657, indices:1816207, total:7187549.83},
+  {d:'23/fev', y:2027, mov:-41100, banco:-1069757, indices:1816207, total:7146449.83},
+  {d:'24/fev', y:2027, mov:-33050, banco:-1102807, indices:1816207, total:7113399.83},
+  {d:'25/fev', y:2027, mov:24950, banco:-1077857, indices:1811129, total:7133271.60},
+  {d:'26/fev', y:2027, mov:-85200, banco:-1163057, indices:1811129, total:7048071.60},
+  {d:'01/mar', y:2027, mov:26900, banco:-1136157, indices:1811129, total:7074971.60},
+  {d:'02/mar', y:2027, mov:42500, banco:-1093657, indices:1811129, total:7117471.60},
+  {d:'03/mar', y:2027, mov:99300, banco:-994357, indices:1811129, total:7216771.60},
+  {d:'04/mar', y:2027, mov:109900, banco:-884457, indices:1811129, total:7326671.60},
+  {d:'05/mar', y:2027, mov:-331600, banco:-1216057, indices:1811129, total:6995071.60},
+  {d:'08/mar', y:2027, mov:139900, banco:-1076157, indices:1811129, total:7134971.60},
+  {d:'09/mar', y:2027, mov:-17300, banco:-1093457, indices:1811129, total:7117671.60},
+  {d:'10/mar', y:2027, mov:-163500, banco:-1256957, indices:1811129, total:6954171.60},
+  {d:'11/mar', y:2027, mov:1481500, banco:224543, indices:1811129, total:8435671.60},
+  {d:'12/mar', y:2027, mov:-102250, banco:122293, indices:1811129, total:8333421.60},
+  {d:'15/mar', y:2027, mov:25900, banco:148193, indices:1811129, total:8359321.60},
+  {d:'16/mar', y:2027, mov:-35100, banco:113093, indices:1811129, total:8324221.60},
+  {d:'17/mar', y:2027, mov:-21100, banco:91993, indices:2003129, total:8495121.60},
+  {d:'18/mar', y:2027, mov:14900, banco:106893, indices:2003129, total:8510021.60},
+  {d:'19/mar', y:2027, mov:-1036600, banco:-929707, indices:2003129, total:7473421.60},
+  {d:'22/mar', y:2027, mov:-10100, banco:-939807, indices:2003129, total:7463321.60},
+  {d:'23/mar', y:2027, mov:-50100, banco:-989907, indices:2003129, total:7413221.60},
+  {d:'24/mar', y:2027, mov:-33100, banco:-1023007, indices:2003129, total:7380121.60},
+  {d:'25/mar', y:2027, mov:-173300, banco:-1196307, indices:2003129, total:7206821.60},
+  {d:'29/mar', y:2027, mov:-5100, banco:-1201407, indices:2003129, total:7201721.60},
+  {d:'30/mar', y:2027, mov:4000, banco:-1197407, indices:2003129, total:7205721.60},
+  {d:'31/mar', y:2027, mov:-5100, banco:-1202507, indices:2003129, total:7200621.60},
 ];
 const LIMITE_CREDITO_TOTAL = 6400000;
 
@@ -8430,7 +8436,10 @@ const COBERTURA_RETENCAO = {
   // propria (COBERTURA_RETENCAO_CRA), que segue terminando em outubro porque a
   // planilha Retencao 2026(8) nao tem nenhum registro de novembro — o ultimo e
   // de 28/10. Sem dado nao e zero, e por isso as duas nao andam juntas.
-  nov2026: {ini:'2026-11-01', fim:'2026-11-25'},
+  // 08/12/2026: novembro ENCERRADO (resumo mensal da aba fechado em 30/11).
+  nov2026: {ini:'2026-11-01', fim:'2026-11-30'},
+  // Dezembro PARCIAL — aba de Dezembro com posicao em 08/12/2026.
+  dez2026: {ini:'2026-12-01', fim:'2026-12-08'},
 };
 function mesKeyParaRetencao(de, ate){
   for(const mesKey in COBERTURA_RETENCAO){
@@ -9427,10 +9436,12 @@ const COBERTURA_FLUXO = {
   set2026: {ini:'2026-09-01', fim:'2026-09-30'},
   // 30/10: outubro segue EM ANDAMENTO — posição atualizada para 28/10.
   out2026: {ini:'2026-10-01', fim:'2026-10-31'},
-  // 02/12: novembro EM CURSO — posição de 26/11. A janela cobre o mês inteiro
-  // porque é assim que o filtro casa o recorte; o dado é parcial e quem diz
-  // isso é `fechado:false` e a `dataReferencia` do mês, não a cobertura.
+  // 08/12: novembro FECHADO em 30/11 e dezembro EM ANDAMENTO, posição de
+  // 04/12. A janela cobre o mês inteiro porque é assim que o filtro casa o
+  // recorte; o quanto cada mês está apurado quem diz é `fechado` e a
+  // `dataReferencia` do mês, não a cobertura.
   nov2026: {ini:'2026-11-01', fim:'2026-11-30'},
+  dez2026: {ini:'2026-12-01', fim:'2026-12-31'},
 };
 
 // RH/DP tem cobertura própria (planilha da Gerência de RH).
@@ -9685,7 +9696,7 @@ function atualizarBadgeFiltro(mIni, aIni, mFim, aFim, mesesFin){
     : `${FMES_ABR[mIni]}/${String(aIni).slice(2)} → ${FMES_ABR[mFim]}/${String(aFim).slice(2)} · ${nMeses} meses`;
   if(!mesesFin.length){
     const u = ultimoMesCobertura(COBERTURA_VENDAS);
-    txt += u ? ` — sem dado, exibindo ${FMES_ABR[u.mes]}/${u.ano}` : ' — sem dado no período';
+    txt += u ? ` — Vendas sem dado, exibindo ${FMES_ABR[u.mes]}/${u.ano}` : ' — Vendas sem dado no período';
   }
   b.textContent = txt;
 }
@@ -10624,84 +10635,58 @@ const DADOS_MES = {
     // e NAO o da DRE contabil (+R$ 202 mil): as duas fontes seguem separadas.
     fechado: true,
     ptoAtencao: '<b>Posição de 30/10 — último dia útil de outubro.</b> O resultado operacional fechou a posição em <b style="color:var(--red);">-R$ 146,3 mil</b> (receita R$ 3.658,8 mil contra despesa R$ 3.805,1 mil). <b>Contra o que comparar:</b> o fechamento de -R$ 146,3 mil ficou <b style="color:var(--green);">R$ 121,9 mil acima do orçado</b> (-R$ 268,2 mil) e <b style="color:var(--green);">R$ 92,8 mil acima da tendência projetada</b> em 28/10 (-R$ 239,1 mil), mas <b style="color:var(--red);">R$ 67,9 mil abaixo do realizado parcial</b> que aquela mesma posição registrava (-R$ 78,4 mil, com 2 dias ainda por lançar). <b>São três réguas diferentes e só a última é comparável ao fechamento</b> — orçado e tendência são previsão, realizado parcial é mês incompleto. <b style="color:var(--gold);">Superar o orçamento não significa resultado saudável:</b> o orçamento de outubro já previa déficit, e o mês fechou negativo nas três medidas de resultado. A receita superou o previsto em R$ 86,8 mil (impulsionada por Receitas Diversas, R$ 713,9 mil contra R$ 650,0 mil, e Cartões Crédito, R$ 548,3 mil contra R$ 490,0 mil) e a despesa ficou R$ 35,1 mil abaixo do previsto. <b style="color:var(--gold);">Nesta posição, tendência e realizado coincidem em todas as rubricas</b>, porque outubro já se encerrou. <b style="color:var(--red);">O resultado líquido é -R$ 494,2 mil</b>, por conta das entradas e saídas não operacionais de -R$ 348,0 mil, que são a conta dos Índices Construtivos: essa conta caiu de R$ 2.616.414 em 30/09 para R$ 2.268.464 em 30/10. O saldo em banco na posição é de <b>R$ 1.450,9 mil</b>, com <b>-R$ 817,6 mil de caixa livre</b> — R$ 68,0 mil pior que os -R$ 749,6 mil de 28/10. <b style="color:var(--gold);">Atenção à programação de obras:</b> nenhum dos quatro pagamentos previstos para 29 e 30/10 (R$ 199,4 mil) foi executado — todos foram reprogramados para novembro, e a programação dos Índices subiu de R$ 1.306,2 mil para <b>R$ 1.602,7 mil</b> com dez compromissos novos.',
-  },  nov2026: {
+  },
+  nov2026: {
     label: 'Novembro/2026',
-    // ── POSICAO 26/11/2026 · "Resumo Fluxo de Caixa NOV2026" ───────────────
-    // CARGA DE 02/12/2026. Substitui integralmente a posicao de 18/11; os
-    // demais meses nao foram tocados. O mes segue EM CURSO (`fechado:false`):
-    // o relatorio ainda traz colunas de tendencia e de realizado, e faltam
-    // 27 e 30/11 na serie diaria. Nao e fechamento definitivo.
+    // ── FECHAMENTO DE 30/11/2026 · "Resumo Fluxo de Caixa NOV2026" ─────────
+    // CARGA DE 08/12/2026. Substitui a posicao parcial de 26/11. O mes esta
+    // ENCERRADO (`fechado:true`): no relatorio as colunas de tendencia e de
+    // realizado trazem os mesmos numeros, que e como a fonte marca o fechamento.
     //
-    // ESCALA CONFIRMADA PELOS DOIS DOCUMENTOS DA MESMA DATA, nao por suposicao:
-    // o mensal declara "SALDO FINAL BANCOS 26/11/2026 = 1.363,5" e a Relacao
-    // de Necessidades traz, em 26/nov, banco -341.304 + indices 1.704.776 =
-    // 1.363.472. Valores em MILHARES de reais, e o "saldo final bancos" INCLUI
-    // a conta dos Indices Construtivos.
+    // ESCALA CONFERIDA NOS DOIS DOCUMENTOS DA MESMA CARGA: o mensal declara
+    // "SALDO FINAL BANCOS 30/11/2026 = 1.071,3" e a Relacao de Necessidades
+    // traz, em 30/nov, banco -620.719 + indices 1.692.030 = 1.071.311. Valores
+    // em MILHARES de reais, e o saldo final INCLUI a conta dos Indices.
     //
-    // HIERARQUIA DE TRES NIVEIS DA FONTE, conferida e NAO somada em duplicidade.
-    // A coluna Previsto fecha exato nos quatro testes de aninhamento:
-    //   Pessoal de Apoio 1.811,2 = Salarios 981,1 + Encargos 550,0 +
-    //     Rescisoes 0 + Outros gastos c/pessoal 280,1;
-    //   Outros gastos c/pessoal 280,1 = Alimentacao 110,0 + Assist. Medica
-    //     103,5 + VT 44,0 + Estagiarios 22,6 (sao NETOS, nao irmaos);
-    //   Despesas de Funcionamento 1.060,8 = limpeza/seguranca 300,0 +
-    //     Contratos 262,8 + Fornecedores Diversos 498,0;
-    //   Despesas Fixas 296,2 = agua 85,0 + Energia 111,0 + Gas 85,5 +
-    //     Comunicacoes 14,7 + Combustivel do Gerador 0.
-    // O painel guarda so as 9 sinteticas de topo, como nos meses anteriores.
+    // RESIDUOS DE ARREDONDAMENTO DA FONTE, conferidos e NAO compensados:
+    //   receita tendencia  as 8 contas somam 3.960,5 / declarado 3.960,5 exato
+    //   despesa tendencia  as 9 linhas somam 3.763,8 / declarado 3.763,7 (+0,1)
+    //   resultado operacional 3.960,5-3.763,7 = 196,8 / declarado 196,8 exato
+    //   resultado liquido     196,8-576,4 = -379,6 / declarado (379,6) exato
+    // Valem os valores OFICIAIS declarados.
     //
-    // RESIDUOS DE ARREDONDAMENTO DA PROPRIA FONTE (+-0,1 a 0,2 mil), conferidos
-    // linha a linha e NAO compensados:
-    //   receita previsto   as 8 contas somam 3.735,0 / declarado 3.735,0 exato
-    //   receita tendencia  somam 3.740,8 / declarado 3.740,8 exato
-    //   receita realizado  somam 3.607,7 / declarado 3.607,8 (-0,1)
-    //   despesa previsto   as 9 linhas somam 3.628,7 / declarado 3.628,6 (+0,1)
-    //   despesa tendencia  somam 3.785,3 / declarado 3.785,1 (+0,2)
-    //   despesa realizado  somam 3.131,7 / declarado 3.131,6 (+0,1)
-    //   result. oper. tend.  3.740,8-3.785,1 = -44,3 / declarado (44,3) exato
-    //   result. liquido      -44,3-563,7 = -608,0 / declarado (607,9) (+0,1)
-    // Valem os valores OFICIAIS declarados. Nenhum foi ajustado para fechar.
+    // NAO OPERACIONAIS DERIVADOS DA CONTA DOS INDICES, nao digitados: a conta
+    // caiu de 2.268.464 (03/nov) para 1.692.030 (30/nov) = 576.434, que e o
+    // (576,4) declarado. O previsto (791,7) supunha desembolso maior.
     despesas: [
-      {nome:'Pessoal de Apoio', prev:1811.2, tend:2060.2, real:1540.2},
-      {nome:'Despesas de Funcionamento', prev:1060.8, tend:1077.2, real:997.2},
+      {nome:'Pessoal de Apoio', prev:1811.2, tend:2062.7, real:2062.7},
+      {nome:'Despesas de Funcionamento', prev:1060.8, tend:1073.1, real:1073.1},
       {nome:'Despesas Fixas', prev:296.2, tend:290.6, real:290.6},
-      {nome:'Esporte', prev:241.3, tend:188.4, real:143.4},
-      {nome:'Eventos', prev:25.9, tend:23.3, real:20.6},
+      {nome:'Esporte', prev:241.3, tend:168.8, real:168.8},
+      {nome:'Eventos', prev:25.9, tend:21.2, real:21.2},
       {nome:'Taxas e Impostos', prev:109.5, tend:97.7, real:97.7},
-      {nome:'Imobilizado', prev:48.8, tend:31.3, real:26.3},
-      {nome:'Tarifas e Desp. Bancárias', prev:10.9, tend:10.9, real:10.0},
-      {nome:'Contingências (Indenizações)', prev:24.1, tend:5.7, real:5.7},
+      {nome:'Imobilizado', prev:48.8, tend:26.3, real:26.3},
+      {nome:'Tarifas e Desp. Bancárias', prev:10.9, tend:10.9, real:10.9},
+      {nome:'Contingências (Indenizações)', prev:24.1, tend:12.5, real:12.5},
     ],
     receitas: [
-      {nome:'Boletos', prev:1587.0, tend:1559.6, real:1521.6},
+      {nome:'Boletos', prev:1587.0, tend:1555.0, real:1555.0},
       {nome:'Débito em Conta', prev:715.0, tend:714.7, real:714.7},
-      {nome:'Receitas Diversas', prev:609.0, tend:637.4, real:612.4},
-      {nome:'Cartões Crédito', prev:671.0, tend:671.3, real:603.3},
-      {nome:'Cartões Débito', prev:153.0, tend:151.2, real:149.1},
+      {nome:'Receitas Diversas', prev:609.0, tend:851.7, real:851.7},
+      {nome:'Cartões Crédito', prev:671.0, tend:666.1, real:666.1},
+      {nome:'Cartões Débito', prev:153.0, tend:166.3, real:166.3},
       {nome:'Cheque pré-datados', prev:0, tend:0, real:0},
-      {nome:'Rendimento Aplicação', prev:0, tend:0.2, real:0.2},
+      {nome:'Rendimento Aplicação', prev:0, tend:0.3, real:0.3},
       {nome:'Patrocínios', prev:0, tend:6.4, real:6.4},
     ],
-    // Totais como o documento DECLARA, nas tres naturezas.
     totaisReceitaDespesa: {
       previsto:  {receita:3735.0, despesa:3628.6},
-      tendencia: {receita:3740.8, despesa:3785.1},
-      realizado: {receita:3607.8, despesa:3131.6},
+      tendencia: {receita:3960.5, despesa:3763.7},
+      realizado: {receita:3960.5, despesa:3763.7},
     },
-    // ── Relacao de Necessidades, pagina 2 · posicao 02/12/2026 ────────────
-    // 29 pagamentos somando R$ 1.006.851,69, que e EXATAMENTE o TOTAL impresso
-    // na fonte — desta vez os dois numeros coincidem no centavo, sem lista de
-    // pendentes separada do total. Nenhuma linha duplicada (data + descricao +
-    // valor todos distintos). A carga de 18/11 tinha 29 linhas e
-    // R$ 1.012.696,60.
-    //
-    // AS DUAS PAGINAS DO RELATORIO FECHAM ENTRE SI. A conta dos Indices cai na
-    // serie diaria exatamente o que o cronograma programa:
-    //     novembro (19 a 30/11): serie cai 45.934 | cronograma 46.276,90
-    //     dezembro             : serie cai 290.413 | cronograma 290.412,81
-    // A diferenca de novembro (R$ 342,90) e o arredondamento da parcela MTX de
-    // 23/11, que a serie imprime como 45.000 e o cronograma como 45.342,83.
-    // Nada foi ajustado para igualar os dois numeros.
+    // Cronograma dos Indices como estava na carga de novembro (posicao 26/11).
+    // A programacao vigente passou a ser a de dezembro; esta fica como o
+    // retrato do mes, e nao e somada com a de dezembro em lugar nenhum.
     obras: [
       {data:'23/11/2026', fornecedor:'MTX Parc 2/15', projeto:'Aparelh. Musculação', valor:45342.83},
       {data:'25/11/2026', fornecedor:'Pro Eletro Comercial ltda', projeto:'Piscina Baby', valor:934.07},
@@ -10734,38 +10719,125 @@ const DADOS_MES = {
       {data:'20/12/2027', fornecedor:'MTX Parc 15/15', projeto:'Aparelh. Musculação', valor:45333.38},
     ],
     obrasTotal: 1006851.69,
-    // Posicao 26/11: banco -341.304 + indices 1.704.776 = 1.363.472, que e o
-    // "SALDO FINAL BANCOS 26/11/2026 = 1.363,5" declarado no relatorio mensal.
-    // Percentuais derivados do proprio saldo, como nos meses de caixa negativo
-    // (setembro usou a mesma formula): -341,3/1.363,5 = -25,0% e
-    // 1.704,8/1.363,5 = 125,0% (somam 100%).
+    // 30/11: banco -620.719 + indices 1.692.030 = 1.071.311, o saldo final
+    // declarado. Percentuais derivados do proprio saldo: -620,7/1.071,3 =
+    // -57,9% e 1.692,0/1.071,3 = 157,9% (somam 100%).
+    caixaLivre: -620.7, fundoObras: 1692.0, resultadoOper: 196.8, saldoTotal: 1071.3,
+    caixaLivrePct: -57.9, fundoObrasPct: 157.9, negativo: true,
+    receitaReal: 3960.5, despesaReal: 3763.7,
+    resultadoLiquido: -379.6,
+    resultadoOperTendencia: 196.8, resultadoOperPrevisto: 106.4,
+    naoOperacionais: {previsto:-791.7, tendencia:-576.4, realizado:-576.4},
+    resultadoLiquidoTendencia: -379.6,
+    saldoBancoObservacaoFonte: 'O relatório de NOV2026 traz, na última linha, o rótulo congelado "SALDO BANCO 31/07/2026" com R$ 1.071,3 mil. Desta vez o valor coincide com o saldo final dos bancos de 30/11/2026 declarado no cabeçalho do mesmo relatório, e tambem com a posicao de 30/11 da Relacao de Necessidades (banco -620.719 + indices 1.692.030 = 1.071.311). O rótulo de data continua como veio da fonte e nenhuma data nova foi atribuída a ele.',
+    dataReferencia: '30/11/2026',
+    // Mes ENCERRADO: tendencia = realizado no relatorio da fonte.
+    fechado: true,
+    ptoAtencao: '<b>Novembro fechado em 30/11/2026.</b> As colunas de tendência e de realizado coincidem — o mês não tem mais nada a correr.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">1 · COMO O MÊS FECHOU</b><br>Receita de <b>R$ 3.960,5 mil</b> contra R$ 3.735,0 mil previstos (<b>+R$ 225,5 mil</b>) e despesa de <b>R$ 3.763,7 mil</b> contra R$ 3.628,6 mil (<b>+R$ 135,1 mil</b>). O resultado operacional fechou <b style="color:var(--green);">positivo em R$ 196,8 mil</b>, R$ 90,4 mil acima do previsto — a receita subiu mais do que a despesa.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">2 · O QUE EXPLICA O RESULTADO</b><br>Do lado da receita, <b>Receitas Diversas</b> entregou R$ 851,7 mil contra R$ 609,0 mil previstos (<b>+R$ 242,7 mil</b>) e responde sozinha por mais do que todo o ganho do mês; Cartões Débito somou +R$ 13,3 mil e Patrocínios +R$ 6,4 mil, enquanto Boletos (-R$ 32,0 mil) e Cartões Crédito (-R$ 4,9 mil) ficaram abaixo. Do lado da despesa, <b>Pessoal de Apoio</b> fechou R$ 2.062,7 mil contra R$ 1.811,2 mil (<b>+R$ 251,5 mil</b>), puxado por rescisões sem previsão no orçamento do mês (R$ 188,3 mil) e por salários (+R$ 75,2 mil); Esporte (-R$ 72,5 mil), Imobilizado (-R$ 22,5 mil), Taxas e Impostos (-R$ 11,8 mil) e Contingências (-R$ 11,6 mil) devolveram parte.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">3 · RESULTADO LÍQUIDO E CAIXA</b><br>Com a movimentação da conta dos Índices Construtivos de <b>R$ 576,4 mil</b>, o resultado líquido do mês ficou <b style="color:var(--red);">negativo em R$ 379,6 mil</b>. O saldo final dos bancos em 30/11 é de <b>R$ 1.071,3 mil</b>, mas o <b>caixa próprio está negativo em R$ 620,7 mil</b>: o saldo só é positivo porque inclui R$ 1.692,0 mil da conta dos Índices, recurso vinculado às obras que não financia a operação.'},
+  dez2026: {
+    label: 'Dezembro/2026',
+    // ── POSICAO 04/12/2026 · "Resumo Fluxo de Caixa DEZ2026" ───────────────
+    // Mes EM ANDAMENTO (`fechado:false`): a coluna de realizado cobre so os
+    // quatro primeiros dias. Nao confundir esse parcial com a tendencia, que e
+    // a projecao de fechamento.
     //
-    // CAIXA PROPRIO VOLTOU AO NEGATIVO. Em 18/11 estava em +683,0 mil por
-    // efeito de calendario; a entrada daquele ciclo foi consumida e em 26/11 o
-    // caixa proprio e -341,3 mil. A projecao o mantem negativo em 24 dos 28
-    // dias ate 30/12, com minimo de -1.485.309 em 30/12.
+    // ESCALA CONFERIDA NOS DOIS DOCUMENTOS: o mensal declara "SALDO FINAL
+    // BANCOS 04/12/2026 = 721,2" e a Relacao de Necessidades traz, em 04/dez,
+    // banco -905.846 + indices 1.627.048 = 721.202. Valores em MILHARES.
     //
-    // NAO OPERACIONAIS DERIVADOS DA CONTA DOS INDICES, nao digitados: a conta
-    // caiu de 2.268.464 (03/nov) para 1.704.776 (26/11) = 563.688, que e o
-    // (563,7) declarado como realizado e como tendencia — fecha no milhar.
-    // O previsto (791,7) e maior porque supunha tambem as parcelas de 27 e
-    // 30/11, que o cronograma novo nao traz mais nessas datas.
-    caixaLivre: -341.3, fundoObras: 1704.8, resultadoOper: 476.3, saldoTotal: 1363.5,
-    caixaLivrePct: -25.0, fundoObrasPct: 125.0, negativo: true,
-    receitaReal: 3607.8, despesaReal: 3131.6,
-    // A fonte declara UM UNICO resultado liquido: (607,9), da coluna TENDENCIA
-    // — provado pela formula: -44,3 operacional + (563,7) nao operacional =
-    // (608,0), a 0,1 de arredondamento do declarado. Nao e previsto
-    // (106,4 - 791,7 = -685,3) nem realizado (476,3 - 563,7 = -87,4).
-    resultadoLiquido: -607.9,
-    resultadoOperTendencia: -44.3, resultadoOperPrevisto: 106.4,
-    naoOperacionais: {previsto:-791.7, tendencia:-563.7, realizado:-563.7},
-    resultadoLiquidoTendencia: -607.9,
-    saldoBancoObservacaoFonte: 'O relatório de NOV2026 traz também uma linha "SALDO BANCO 31/07/2026 = R$ 843,0 mil". O rótulo de data continua congelado na origem. Pela sétima carga seguida, o valor não corresponde a julho (julho fechou em R$ 2.200,2 mil) nem à data do cabeçalho (26/11, R$ 1.363,5 mil): equivale à posição projetada para 30/11/2026, último dia útil do mês (banco -R$ 861.822 + índices R$ 1.704.776 = R$ 842.954). O número fica exatamente como veio da fonte e nenhuma data nova foi atribuída a ele.',
-    dataReferencia: '26/11/2026',
-    // Novembro EM CURSO: posicao de 26/11, faltam 27 e 30/11. Nao e fechamento.
+    // RESIDUOS DE ARREDONDAMENTO DA FONTE, conferidos e NAO compensados:
+    //   receita previsto   as 8 contas somam 3.838,0 / declarado 3.838,0 exato
+    //   receita tendencia  somam 3.829,2 / declarado 3.829,1 (+0,1)
+    //   receita realizado  somam   544,2 / declarado   544,1 (+0,1)
+    //   despesa previsto   somam 4.125,3 / declarado 4.125,2 (+0,1)
+    //   despesa tendencia  somam 4.126,4 / declarado 4.126,4 exato
+    //   despesa realizado  somam   829,2 / declarado   829,3 (-0,1)
+    //   result. oper. tend.  3.829,1-4.126,4 = -297,3 / declarado (297,3) exato
+    //   result. liquido      -297,3-90,8 = -388,1 / declarado (388,1) exato
+    //
+    // TRACO NA COLUNA DE REALIZADO = nada correu ate 04/12, que e zero medido
+    // em um mes em andamento, diferente de dado ausente. Entra 0.
+    //
+    // NAO OPERACIONAIS DERIVADOS DA CONTA DOS INDICES: a conta caiu de
+    // 1.692.030 (30/nov) para 1.627.048 (04/dez) = 64.982, que e o (65,0)
+    // declarado como realizado.
+    despesas: [
+      {nome:'Pessoal de Apoio', prev:2296.1, tend:2299.9, real:500.8},
+      {nome:'Despesas de Funcionamento', prev:1080.8, tend:1079.2, real:304.2},
+      {nome:'Despesas Fixas', prev:348.1, tend:347.9, real:2.1},
+      {nome:'Esporte', prev:117.4, tend:117.1, real:18.1},
+      {nome:'Eventos', prev:65.4, tend:64.8, real:0.1},
+      {nome:'Taxas e Impostos', prev:159.0, tend:159.0, real:0},
+      {nome:'Imobilizado', prev:36.3, tend:36.3, real:0},
+      {nome:'Tarifas e Desp. Bancárias', prev:9.3, tend:9.3, real:3.9},
+      {nome:'Contingências (Indenizações)', prev:12.9, tend:12.9, real:0},
+    ],
+    receitas: [
+      {nome:'Boletos', prev:1480.0, tend:1480.8, real:319.8},
+      {nome:'Débito em Conta', prev:692.0, tend:692.0, real:0},
+      {nome:'Receitas Diversas', prev:762.0, tend:758.1, real:108.1},
+      {nome:'Cartões Crédito', prev:663.0, tend:663.0, real:91.0},
+      {nome:'Cartões Débito', prev:241.0, tend:235.2, real:25.2},
+      {nome:'Cheque pré-datados', prev:0, tend:0, real:0},
+      {nome:'Rendimento Aplicação', prev:0, tend:0.1, real:0.1},
+      {nome:'Patrocínios', prev:0, tend:0, real:0},
+    ],
+    totaisReceitaDespesa: {
+      previsto:  {receita:3838.0, despesa:4125.2},
+      tendencia: {receita:3829.1, despesa:4126.4},
+      realizado: {receita:544.1, despesa:829.3},
+    },
+    // Cronograma VIGENTE da conta dos Indices, pagina 2 da Relacao de
+    // Necessidades de 04/12: 28 lancamentos de 02/12/2026 a 20/12/2027,
+    // somando R$ 953.294,41, exatamente o TOTAL impresso na fonte. Nenhuma
+    // parcela duplicada e nada classificado como realizado: sao compromissos
+    // futuros. A programacao de novembro fica guardada naquele mes e os dois
+    // conjuntos nunca sao somados.
+    obras: [
+      {data:'02/12/2026', fornecedor:'Cesar V da Luz e Merelo Cia ltda', projeto:'Caminho Alternativo', valor:18795.00},
+      {data:'02/12/2026', fornecedor:'Telles Engenharia e Construções ltda', projeto:'Estrut. Vest. Buffet Bet.', valor:7865.87},
+      {data:'04/12/2026', fornecedor:'GALBO Parc 4', projeto:'Quadro Elétr. Piscina', valor:8119.30},
+      {data:'04/12/2026', fornecedor:'WTEC Móveis e Equip Tecnicos Parc 2/3', projeto:'Armários Inteligentes', valor:30516.96},
+      {data:'10/12/2026', fornecedor:'Cesar V da Luz e Merelo Cia ltda', projeto:'Luminária Tênis', valor:7992.00},
+      {data:'16/12/2026', fornecedor:'CL Soluções em Engenharia ltda', projeto:'Salão Panorâmico', valor:145200.00},
+      {data:'16/12/2026', fornecedor:'CL Soluções em Engenharia ltda Parc 1/3', projeto:'Passarela Sl. Panorâmico', valor:7130.97},
+      {data:'16/12/2026', fornecedor:'GALBO Parc 4', projeto:'Quadro Elétr. Piscina', valor:12178.95},
+      {data:'21/12/2026', fornecedor:'MTX Parc 3/15', projeto:'Aparelh. Musculação', valor:45333.38},
+      {data:'04/01/2027', fornecedor:'Santori Comerci de Móveis Parc 1/4', projeto:'Playground Piscina', valor:21372.00},
+      {data:'06/01/2027', fornecedor:'WTEC Móveis e Equip Tecnicos Parc 3/3', projeto:'Armários Inteligentes', valor:30516.96},
+      {data:'20/01/2027', fornecedor:'MTX Parc 4/15', projeto:'Aparelh. Musculação', valor:45333.38},
+      {data:'25/01/2027', fornecedor:'CL Soluções em Engenharia ltda Parc 2/3', projeto:'Passarela Sl. Panorâmico', valor:5078.23},
+      {data:'03/02/2027', fornecedor:'Santori Comerci de Móveis Parc 2/4', projeto:'Playground Piscina', valor:21372.00},
+      {data:'19/02/2027', fornecedor:'MTX Parc 5/15', projeto:'Aparelh. Musculação', valor:45333.38},
+      {data:'25/02/2027', fornecedor:'CL Soluções em Engenharia ltda Parc 3/3', projeto:'Passarela Sl. Panorâmico', valor:5078.23},
+      {data:'03/03/2027', fornecedor:'Santori Comerci de Móveis Parc 3/4', projeto:'Playground Piscina', valor:21372.00},
+      {data:'20/03/2027', fornecedor:'MTX Parc 6/15', projeto:'Aparelh. Musculação', valor:45333.38},
+      {data:'05/04/2027', fornecedor:'Santori Comerci de Móveis Parc 4/4', projeto:'Playground Piscina', valor:21372.00},
+      {data:'20/04/2027', fornecedor:'MTX Parc 7/15', projeto:'Aparelh. Musculação', valor:45333.38},
+      {data:'20/05/2027', fornecedor:'MTX Parc 8/15', projeto:'Aparelh. Musculação', valor:45333.38},
+      {data:'20/06/2027', fornecedor:'MTX Parc 9/15', projeto:'Aparelh. Musculação', valor:45333.38},
+      {data:'20/07/2027', fornecedor:'MTX Parc 10/15', projeto:'Aparelh. Musculação', valor:45333.38},
+      {data:'20/08/2027', fornecedor:'MTX Parc 11/15', projeto:'Aparelh. Musculação', valor:45333.38},
+      {data:'20/09/2027', fornecedor:'MTX Parc 12/15', projeto:'Aparelh. Musculação', valor:45333.38},
+      {data:'20/10/2027', fornecedor:'MTX Parc 13/15', projeto:'Aparelh. Musculação', valor:45333.38},
+      {data:'20/11/2027', fornecedor:'MTX Parc 14/15', projeto:'Aparelh. Musculação', valor:45333.38},
+      {data:'20/12/2027', fornecedor:'MTX Parc 15/15', projeto:'Aparelh. Musculação', valor:45333.38},
+    ],
+    obrasTotal: 953294.41,
+    // 04/12: banco -905.846 + indices 1.627.048 = 721.202, o saldo final
+    // declarado. Percentuais derivados do proprio saldo: -905,8/721,2 =
+    // -125,6% e 1.627,0/721,2 = 225,6% (somam 100%).
+    caixaLivre: -905.8, fundoObras: 1627.0, resultadoOper: -285.1, saldoTotal: 721.2,
+    caixaLivrePct: -125.6, fundoObrasPct: 225.6, negativo: true,
+    receitaReal: 544.1, despesaReal: 829.3,
+    resultadoLiquido: -388.1,
+    resultadoOperTendencia: -297.3, resultadoOperPrevisto: -287.2,
+    naoOperacionais: {previsto:-91.1, tendencia:-90.8, realizado:-65.0},
+    resultadoLiquidoTendencia: -388.1,
+    saldoBancoObservacaoFonte: 'O relatório de DEZ2026 traz, na última linha, o rótulo congelado "SALDO BANCO 31/07/2026" com R$ 683,2 mil. O valor nao corresponde a julho nem a data do cabecalho (04/12, R$ 721,2 mil): equivale a posicao projetada para 30/12/2026 na Relacao de Necessidades (banco -918.007 + indices 1.601.213 = 683.206). O número fica exatamente como veio da fonte e nenhuma data nova foi atribuída a ele.',
+    dataReferencia: '04/12/2026',
     fechado: false,
-    ptoAtencao: '<b>Posição de 26/11 — novembro em curso, com dois dias úteis ainda por correr (27 e 30/11).</b> Os números abaixo são uma posição parcial e não representam o fechamento do mês.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">1 · O QUE JÁ FOI REALIZADO ATÉ 26/11</b><br>Receita realizada de <b>R$ 3.607,8 mil</b> e despesa realizada de <b>R$ 3.131,6 mil</b>, com resultado operacional realizado de <b>+R$ 476,3 mil</b>. A receita já entrou quase inteira — 96,4% da tendência do mês — enquanto a despesa correu 82,7%, e é essa defasagem de calendário que sustenta o número positivo da posição, não um ganho de eficiência.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">2 · O QUE É TENDÊNCIA E PROJEÇÃO</b><br>A coluna que projeta o mês fechado é a tendência: receita de <b>R$ 3.740,8 mil</b>, praticamente a prevista (R$ 3.735,0 mil), e despesa de <b>R$ 3.785,1 mil</b>, <b>R$ 156,5 mil acima do previsto</b>. O <b style="color:var(--red);">resultado operacional projetado fica negativo em R$ 44,3 mil</b>, contra +R$ 106,4 mil previstos. A virada está concentrada em <b>Pessoal de Apoio</b>, que vai de R$ 1.811,2 mil previstos para R$ 2.060,2 mil de tendência (<b>+R$ 249,0 mil</b>), puxado por rescisões sem previsão no orçamento do mês (R$ 178,6 mil) e por salários (+R$ 69,5 mil); Esporte (-R$ 52,9 mil), Contingências (-R$ 18,4 mil), Imobilizado (-R$ 17,5 mil) e Taxas e Impostos (-R$ 11,8 mil) compensam apenas parte. Somadas as movimentações não operacionais de R$ 563,7 mil, que são a movimentação da conta dos Índices Construtivos, o <b style="color:var(--red);">resultado líquido projetado é negativo em R$ 607,9 mil</b>.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">3 · PRESSÃO SOBRE O CAIXA OPERACIONAL</b><br>O caixa próprio está <b style="color:var(--red);">negativo em R$ 341,3 mil</b> na data da posição. O saldo total de R$ 1.363,5 mil só aparece positivo porque inclui <b>R$ 1.704,8 mil da conta dos Índices Construtivos</b>, que é recurso vinculado às obras e não financia a operação. A projeção da Controladoria mantém o caixa próprio negativo em <b>24 dos 28 dias</b> até 30/12, com mínimo de <b>-R$ 1.485,3 mil em 30/12</b>.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">4 · LIMITE DE CRÉDITO E PRÓXIMOS MESES</b><br>Somando caixa próprio, conta dos Índices e o limite de crédito de R$ 6,4 milhões, o total disponível cai <b>abaixo da referência de R$ 6,4 milhões pela primeira vez em 30/12/2026</b> (R$ 6.329,1 mil) e permanece abaixo em 41 das posições projetadas até 31/03/2027. O ponto mais apertado da série é <b>08/01/2027</b>, com caixa próprio de -R$ 1.947,2 mil e total disponível de R$ 5.815,3 mil. Os compromissos da conta dos Índices somam <b>R$ 1.006,9 mil</b> até 20/12/2027, com <b>R$ 290,4 mil concentrados em dezembro/2026</b> e R$ 102,3 mil em janeiro/2027 — calendário que merece acompanhamento mês a mês.'},
+    ptoAtencao: '<b>Dezembro em andamento — posição de 04/12/2026.</b> Os números de realizado cobrem apenas os quatro primeiros dias do mês e não devem ser lidos como fechamento.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">1 · O QUE JÁ CORREU ATÉ 04/12</b><br>Receita realizada de <b>R$ 544,1 mil</b> e despesa de <b>R$ 829,3 mil</b>, com resultado operacional realizado de <b style="color:var(--red);">-R$ 285,1 mil</b>. É efeito de calendário: a despesa de início de mês corre antes da arrecadação, que se concentra nos vencimentos de boleto e débito em conta.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">2 · O QUE É TENDÊNCIA E PROJEÇÃO</b><br>A projeção de fechamento é a coluna de tendência: receita de <b>R$ 3.829,1 mil</b> e despesa de <b>R$ 4.126,4 mil</b>, levando a um <b style="color:var(--red);">resultado operacional projetado de -R$ 297,3 mil</b>, próximo dos -R$ 287,2 mil já previstos. <b>Dezembro nasce no vermelho por orçamento</b>, não por desvio: o previsto já apontava déficit operacional. A despesa de pessoal do mês (R$ 2.299,9 mil de tendência) é 11,5% maior que a de novembro, o que é esperado na competência do 13º salário. Com a conta dos Índices (R$ 90,8 mil), o <b style="color:var(--red);">resultado líquido projetado é -R$ 388,1 mil</b>.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">3 · CAIXA E LIMITE DE CRÉDITO</b><br>Em 04/12 o caixa próprio está <b style="color:var(--red);">negativo em R$ 905,8 mil</b> e o saldo total de R$ 721,2 mil só é positivo pelos R$ 1.627,0 mil da conta dos Índices Construtivos. A projeção da Controladoria mantém o caixa próprio negativo até <b>10/12</b>, vira positivo entre 11 e 17/12 com a arrecadação do meio do mês, e volta ao negativo em 18/12, quando sai a folha. O total disponível, somando caixa, conta dos Índices e o limite de R$ 6,4 milhões, <b>não cai abaixo de R$ 6,4 milhões em nenhuma posição até 31/03/2027</b> — o ponto mais apertado da série é <b>08/01/2027</b>, com R$ 6.569,5 mil.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">4 · COMPROMISSOS DAS OBRAS</b><br>O cronograma da conta dos Índices soma <b>R$ 953,3 mil</b> até 20/12/2027, com <b>R$ 283,1 mil concentrados em dezembro/2026</b> — e R$ 217,8 mil deles ainda por desembolsar a partir de 10/12. É recurso vinculado às obras: não entra no caixa operacional nem cobre despesa corrente.'},
 };
 
 // ═══════════════════════════════════════════════════════════
@@ -11630,7 +11702,9 @@ const COBERTURA_RETENCAO_CRA = {
   // 25/11: entrou nov2026 — 2 retencoes (17 e 18/11) e 2 licencas (03 e
   // 12/11). O ultimo registro da planilha e 18/11 e o mes segue em curso,
   // por isso a janela para em 18/11 e nao em 30/11.
-  nov2026: {ini:'2026-11-01', fim:'2026-11-18'},
+  // 08/12/2026: janela de novembro fechada em 30/11. A planilha de Retencao
+  // NAO traz nenhum registro de dezembro, por isso dez2026 NAO entra aqui.
+  nov2026: {ini:'2026-11-01', fim:'2026-11-30'},
 };
 const CORES_CRA = ['#3d7bff','#00e5a0','#a855f7','#f2b705','#06b6d4','#fb923c','#e8192c','#b0b0d0','#5a5c78','#22d3ee','#f472b6','#facc15','#8b8fa8'];
 
@@ -11846,17 +11920,24 @@ const CRA_TRAVAS = {
   // valida. Jan–Ago ficaram IDENTICAS as da carga anterior; setembro ganhou 2
   // registros lancados retroativamente (21/09 Sindicancia e 22/09 Sinistro) e
   // outubro entrou com 16. 122 + 2 + 16 = 140. Nenhum registro desapareceu.
-  ocorrencias:   {painel:140, fonte:140, origem:'linhas válidas de Ocorrências 2026(6) — 124 jan–set + 16 out'},
+  // 08/12/2026 · "Ocorrencias 2026(20261208-184127)": 154 linhas com data de
+  // abertura valida. Jan-out ficaram IDENTICAS as 140 ja publicadas; novembro
+  // entrou com 14. Dezembro nao tem nenhuma abertura.
+  ocorrencias:   {painel:154, fonte:154, origem:'linhas válidas de Ocorrências 2026 (08/12) — 140 jan–out + 14 nov'},
   // 10/11/2026 · "Satisfacao  2026(6).xlsx": 284 protocolos com data de
   // abertura valida. Jan–Set bateram EXATAMENTE com os 231 ja publicados, sem
   // uma unica revisao historica; outubro entrou com 53 (37 reclamacoes,
   // 13 sugestoes, 3 elogios). 231 + 53 = 284.
   // A classificacao da fonte foi PRESERVADA: nem todo protocolo e reclamacao
   // nem avaliacao positiva — os tres status entram como vem.
-  manifestacoes: {painel:284, fonte:284, origem:'linhas válidas de Satisfação 2026(6) — 231 jan–set + 53 out'},
-  reclamacoes:   {painel:221, fonte:221, origem:'Satisfação 2026(6), Status = Reclamação'},
-  sugestoes:     {painel:57,  fonte:57,  origem:'Satisfação 2026(6), Status = Sugestão'},
-  elogios:       {painel:6,   fonte:6,   origem:'Satisfação 2026(6), Status = Elogio'},
+  // 08/12/2026 · "Satisfacao 2026(20261208-184134)": 349 protocolos com data
+  // de abertura valida. Jan-out bateram EXATAMENTE com os 284 publicados;
+  // novembro entrou com 65 (52 reclamacoes + 13 sugestoes). Dezembro nao tem
+  // nenhuma abertura. A classificacao da fonte foi PRESERVADA.
+  manifestacoes: {painel:349, fonte:349, origem:'linhas válidas de Satisfação 2026 (08/12) — 284 jan–out + 65 nov'},
+  reclamacoes:   {painel:273, fonte:273, origem:'Satisfação 2026 (08/12), Status = Reclamação'},
+  sugestoes:     {painel:70,  fonte:70,  origem:'Satisfação 2026 (08/12), Status = Sugestão'},
+  elogios:       {painel:6,   fonte:6,   origem:'Satisfação 2026 (08/12), Status = Elogio'},
 };
 function conferirCRA(){
   const d=[], obs=[];
@@ -11884,10 +11965,14 @@ function conferirCRA(){
 // ── DIVERGÊNCIAS DA PRÓPRIA FONTE, PRESERVADAS E REGISTRADAS ───────────────
 // Nenhuma destas foi corrigida na origem nem compensada no painel.
 const CRA_OBS = [
-  'Retenção 2026 (26/11): o bloco declarado traz "Valor negociado" de R$ 5.499,96, mas a coluna VNEGOCIAÇÃO das 45 retenções soma R$ 7.511,96 — diferença de R$ 2.012,00 dentro da própria planilha. O painel usa o somatório das colunas, como em todos os outros indicadores. Pende conferência da gestora. O "Valor retido" dessa mesma carga RECONCILIOU: declarado R$ 125.386,50 e colunas R$ 125.386,50 — a célula com data que inflava esse total nas cargas anteriores não existe mais.',
+  'Retenção 2026 (08/12, inalterado desde 26/11): o bloco declarado traz "Valor negociado" de R$ 5.499,96, mas a coluna VNEGOCIAÇÃO das 45 retenções soma R$ 7.511,96 — diferença de R$ 2.012,00 dentro da própria planilha. O painel usa o somatório das colunas, como em todos os outros indicadores. Pende conferência da gestora. O "Valor retido" dessa mesma carga RECONCILIOU: declarado R$ 125.386,50 e colunas R$ 125.386,50 — a célula com data que inflava esse total nas cargas anteriores não existe mais.',
   'Desligamento 2026 (26/11): a gestora passou a excluir os PROGRAMADOS do total de solicitações. Agosto 66→56, setembro 28→15, outubro 46→41 e novembro 24→19; o acumulado vai de 678 para 645, exatamente os 33 programados. Desligados (574) e retidos (69) não mudaram. Os programados seguem gravados mês a mês, sem card próprio.',
   'Desligamento 2026(10), aba Outubro — DIVERGÊNCIA REABERTA em 10/11/2026, AGUARDANDO VALIDAÇÃO. A planilha foi editada depois da confirmação da gestora: a aba de Outubro passou a ter 36 linhas com matrícula, não as 37 confirmadas em 03/11. Saiu uma das linhas que estavam sem a coluna DESLIGADO preenchida (eram 3, agora são 2). Há três números concorrentes para o mesmo mês: 37 confirmado expressamente pela gestora (que é o que o painel exibe), 36 linhas na aba detalhada e 30 declarado pela aba Evolução. Os agregados também mudaram — o motivo mudança caiu de 13 para 12 e o ticket médio sobre 36 linhas dá R$ 453,30 contra os R$ 460,63 validados sobre 37. Outubro NÃO foi alterado: não existe regra documentada que diga qual dos três números vale, e a instrução desta carga é explícita em não forçar o total sem conciliação e pedir validação antes de substituir o indicador oficial. A divergência é sistêmica e não um defeito de outubro: nesta planilha a Evolução fica abaixo do detalhado em todos os dez meses (jan 49/48, fev 68/67, mar 33/32, abr 139/138, mai 84/83, jun 53/52, jul 45/44, ago 48/46, set 13/10, out 36/30).',
-  'Desligamento 2026(10), aba Novembro — PARCIAL, posição de 09/11/2026. 15 linhas com matrícula: 14 desligamentos e 1 licença, que não entra como saída efetiva. Dos 14, 12 têm data efetiva e 2 seguem pendentes. 3 são residuais de outubro (solicitados em 03, 13 e 20/10, efetivados em 01/11) e 11 foram solicitados em novembro. A aba Evolução não declara nada para novembro, então não há número oficial para confrontar e nenhum foi inventado. Retidos e programados aparecem como “—”, não como zero: a planilha de Retenção não tem nenhum registro de novembro. A linha de licença está na aba de Desligamento mas não aparece na planilha de Retenção & licenças — não foi somada em nenhuma das duas contagens, para não haver dupla contagem, e aguarda definição da gestora sobre em qual base deve viver.',
+  'Desligamento 2026 (08/12), aba Novembro — MÊS ENCERRADO. O resumo lateral declara 19 solicitações = 15 desligamentos + 4 retidos, com 4 residuais e 11 do próprio mês; categorias (15) e motivos (15) conferem um a um com os registros individuais. Ticket médio: o painel passa a exibir os R$ 539,65 declarados na célula U18, que é a referência oficial da gestora; a média aritmética das 15 linhas da aba dá R$ 503,36, porque a fórmula da planilha é =AVERAGE(G6:G90) e começa na linha 6, deixando 2 dos 15 de fora. Divergência da fonte, registrada e não corrigida. A aba declara ainda média de 2,14 dependentes por desligamento (célula R29), contra 1,0 apurado linha a linha — PENDE conferência da gestora, e o painel manteve o 1,0 já validado. Quadro social: 17 contra os 15 do CRA.',
+  'Desligamento 2026 (08/12), aba Dezembro — DIVERGÊNCIA INTERNA DA FONTE, EM ABERTO. O resumo lateral declara 1 solicitação, 0 desligamentos efetivos e 1 retenção. A mesma aba lista 19 registros com data na coluna DESLIGADO entre 01 e 03/12 (a maioria de solicitações de novembro), seus quadros de categorias e motivos somam 19 e a célula do quadro social registra 19. Os 19 NÃO foram importados como desligamentos realizados, conforme instrução expressa da carga: os universos de registros, solicitações, programados e desligamentos efetivos ficam separados. Dezembro entra com 0 desligamentos, marcado como parcial e sem quebra por categoria ou motivo, e AGUARDA DEFINIÇÃO da gestora do CRA. A retenção de dezembro declarada no resumo (1) ainda não existe na planilha de Retenção & licenças, por isso não foi somada às 45 retenções — não há dupla contagem entre as duas bases.',
+  'Desligamento 2026 (08/12), aba Evolução — DESATUALIZADA: novembro e dezembro em branco. Não foi usada para sobrescrever os números mensais, conforme instrução da carga. Registros da aba "Janeiro 2027" não foram contabilizados em 2026.',
+  'Retenção 2026 (08/12) — a planilha segue com 74 registros (45 retenções + 29 licenças), os mesmos da carga de 25/11: 4 deles são de novembro e NENHUM é de dezembro. Por isso a cobertura de Retenção fecha em 30/11 e dezembro não entra — sem dado não é zero. O resumo da planilha informa ainda 529 desligamentos, número de um universo distinto do total oficial do painel; não foi utilizado nem substituiu nenhum indicador.',
+  'Ocorrências e Satisfação 2026 (08/12) — dezembro não registra NENHUMA abertura até 08/12. Os 2 encerramentos de ocorrências e os 14 de manifestações lançados em dezembro pertencem a registros abertos em novembro e foram contabilizados como encerramento, nunca como entrada do mês.',
   'Ocorrências 2026(6) — setembro ganhou 2 registros lançados retroativamente (21/09 Sindicância na Ginástica Artística, fechada em 10/11; 22/09 Sinistro no Estacionamento, ainda aberta). Janeiro a agosto ficaram idênticos à carga anterior e nenhum registro desapareceu. Outubro entrou com 16. Total 140 = 122 anteriores + 2 + 16.',
   'Satisfação 2026(6) — janeiro a setembro bateram exatamente com os 231 já publicados, sem uma única revisão histórica. Outubro entrou com 53 protocolos: 37 reclamações, 13 sugestões e 3 elogios. A classificação da fonte foi preservada — os três status entram como vêm, sem tratar todo protocolo como reclamação nem como avaliação positiva.',
   'Desligamento 2026, aba Outubro — RESOLVIDO em 03/11/2026. A gestora do CRA confirmou expressamente 37 desligamentos, 42 solicitações totais, 16 residuais, 21 deste mês, 5 retidos e 0 programados. O 37 é o número de LINHAS da aba: a leitura da carga da manhã parou em 34 porque a coluna DESLIGADO está em branco em 3 linhas, e essas três são desligamento do mesmo jeito. Recalculado sobre as 37, tudo fecha com o quadro lateral da própria aba — ticket médio R$ 460,63 idêntico ao declarado, dependentes 1,65 contra 1,647, e as sete categorias e seis motivos batendo um a um com o COUNTIF do quadro. As duas identidades fecham exatas: 37 = 16 + 21 e 42 = 37 + 5. Nada foi redistribuído.',
@@ -12489,12 +12574,28 @@ const OCORRENCIAS = [
  {"tipo": "Administrativa", "nome": "T.R.O.", "ger": "Gerência Operações", "local": "Escoteiros", "assunto": "Outros", "mes": "out2026", "abertura": "13/10/2026", "fechamento": "16/10/2026", "prazo": 3, "prazoCorridos": 3, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
  {"tipo": "Administrativa", "nome": "I.S.G.", "ger": "Gerência Operações", "local": "Recepção", "assunto": "Comportamento de Não Associado", "mes": "out2026", "abertura": "16/10/2026", "fechamento": "16/10/2026", "prazo": 0, "prazoCorridos": 0, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
  {"tipo": "Administrativa", "nome": "J.R.T.", "ger": "Gerência Operações", "local": "Economatos", "assunto": "Segurança", "mes": "out2026", "abertura": "19/10/2026", "fechamento": "21/10/2026", "prazo": 2, "prazoCorridos": 2, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
- {"tipo": "Sinistro", "nome": "A.R.", "ger": "Diretoria", "local": "Tênis", "assunto": "Comportamento de Associado", "mes": "out2026", "abertura": "19/10/2026", "fechamento": null, "prazo": 16, "prazoCorridos": 22, "ressarc": false, "valor": 0.0, "aberta": true, "diasAberto": 22, "foraPrazo": true},
+ {"tipo": "Sindicância", "nome": "A.R.", "ger": "Diretoria", "local": "Tênis", "assunto": "Comportamento de Associado", "mes": "out2026", "abertura": "19/10/2026", "fechamento": null, "prazo": 16, "prazoCorridos": 22, "ressarc": false, "valor": 0.0, "aberta": true, "diasAberto": 22, "foraPrazo": true},
  {"tipo": "Interna", "nome": "R.M.B.", "ger": "Gerência Operações", "local": "Área Ajardinada", "assunto": "Segurança", "mes": "out2026", "abertura": "19/10/2026", "fechamento": "21/10/2026", "prazo": 2, "prazoCorridos": 2, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
  {"tipo": "Administrativa", "nome": "K.P.S.", "ger": "Gerência Operações", "local": "GINÁSTICA ARTISTICA", "assunto": "Dano Material", "mes": "out2026", "abertura": "20/10/2026", "fechamento": "27/10/2026", "prazo": 5, "prazoCorridos": 7, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
  {"tipo": "Sinistro", "nome": "M.L.E.", "ger": "Gerência Operações", "local": "Sem Local", "assunto": "Dano Material", "mes": "out2026", "abertura": "20/10/2026", "fechamento": "20/10/2026", "prazo": 0, "prazoCorridos": 0, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
  {"tipo": "Interna", "nome": "D.M.F.", "ger": "Gerência Operações", "local": "Fitness", "assunto": "Dano Material", "mes": "out2026", "abertura": "26/10/2026", "fechamento": "10/11/2026", "prazo": 11, "prazoCorridos": 15, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": true},
  {"tipo": "Interna", "nome": "G.G.", "ger": "Gerência Operações", "local": "Ginásio 1", "assunto": "Dano Material", "mes": "out2026", "abertura": "28/10/2026", "fechamento": "10/11/2026", "prazo": 9, "prazoCorridos": 13, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": true},
+ // ── CARGA 08/12/2026 · 14 ocorrencias abertas em novembro/2026.
+ // Prazo, situacao e fora-de-prazo sao recalculados por recalcularPrazos().
+ {"tipo": "Administrativa", "nome": "C.G.Z.J.", "ger": "Gerência Operações", "local": "Jardinagem", "assunto": "Controle de Acesso", "mes": "nov2026", "abertura": "10/11/2026", "fechamento": "16/11/2026", "prazo": null, "prazoCorridos": 6, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
+ {"tipo": "Administrativa", "nome": "E.M.", "ger": "Gerência Operações", "local": "Praça grande", "assunto": "Dano Material", "mes": "nov2026", "abertura": "17/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 0, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
+ {"tipo": "Administrativa", "nome": "J.P.B.L.", "ger": "Gerência Operações", "local": "Piscinas", "assunto": "Dano Material", "mes": "nov2026", "abertura": "17/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 0, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
+ {"tipo": "Administrativa", "nome": "M.D.C.T.D.", "ger": "Gerência Operações", "local": "Pista de Atletismo", "assunto": "Comportamento de Associado", "mes": "nov2026", "abertura": "18/11/2026", "fechamento": "23/11/2026", "prazo": null, "prazoCorridos": 5, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
+ {"tipo": "Administrativa", "nome": "P.R.C.", "ger": "Gerência Operações", "local": "Piscinas", "assunto": "Dano Material", "mes": "nov2026", "abertura": "24/11/2026", "fechamento": "26/11/2026", "prazo": null, "prazoCorridos": 2, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
+ {"tipo": "Sinistro", "nome": "V.B.A.", "ger": "Gerência Operações", "local": "Estacionamento", "assunto": "Dano Material", "mes": "nov2026", "abertura": "04/11/2026", "fechamento": "04/11/2026", "prazo": null, "prazoCorridos": 0, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
+ {"tipo": "Sinistro", "nome": "M.B.", "ger": "Gerência Operações", "local": "Estacionamento", "assunto": "Dano Material", "mes": "nov2026", "abertura": "06/11/2026", "fechamento": "06/11/2026", "prazo": null, "prazoCorridos": 0, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
+ {"tipo": "Sinistro", "nome": "C.A.D.D.L.", "ger": "Gerência Operações", "local": "Estacionamento", "assunto": "Dano Material", "mes": "nov2026", "abertura": "06/11/2026", "fechamento": "30/11/2026", "prazo": null, "prazoCorridos": 24, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
+ {"tipo": "Sinistro", "nome": "J.B.", "ger": "Gerência Operações", "local": "Estacionamento", "assunto": "Dano Material", "mes": "nov2026", "abertura": "18/11/2026", "fechamento": "18/11/2026", "prazo": null, "prazoCorridos": 0, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
+ {"tipo": "Interna", "nome": "P.R.D.S.D.S.", "ger": "Gerência Operações", "local": "GINÁSTICA ARTISTICA", "assunto": "Dano Material", "mes": "nov2026", "abertura": "14/11/2026", "fechamento": "01/12/2026", "prazo": null, "prazoCorridos": 17, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
+ {"tipo": "Interna", "nome": "I.V.", "ger": "Gerência Operações", "local": "Estacionamento", "assunto": "Comportamento de Associado", "mes": "nov2026", "abertura": "23/11/2026", "fechamento": "25/11/2026", "prazo": null, "prazoCorridos": 2, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
+ {"tipo": "Interna", "nome": "I.D.V.", "ger": "Gerência Operações", "local": "GINÁSTICA ARTISTICA", "assunto": "Dano Material", "mes": "nov2026", "abertura": "23/11/2026", "fechamento": "02/12/2026", "prazo": null, "prazoCorridos": 9, "ressarc": false, "valor": 0.0, "aberta": false, "diasAberto": null, "foraPrazo": false},
+ {"tipo": "Sindicância", "nome": "N.C.C.", "ger": "Diretoria", "local": "Pista de Atletismo", "assunto": "Comportamento de Associado", "mes": "nov2026", "abertura": "06/11/2026", "fechamento": null, "prazo": null, "prazoCorridos": null, "ressarc": false, "valor": 0.0, "aberta": true, "diasAberto": null, "foraPrazo": false},
+ {"tipo": "Sinistro", "nome": "A.B.T.", "ger": "Gerência Operações", "local": "Estacionamento", "assunto": "Dano Material", "mes": "nov2026", "abertura": "27/11/2026", "fechamento": null, "prazo": null, "prazoCorridos": null, "ressarc": false, "valor": 0.0, "aberta": true, "diasAberto": null, "foraPrazo": false},
 ];
 
 
@@ -12515,6 +12616,11 @@ const COBERTURA_OCORRENCIAS = {
   set2026: {ini:'2026-09-01', fim:'2026-09-30'},
   // 10/11/2026: outubro entra FECHADO — 16 ocorrencias de 01 a 31/10.
   out2026: {ini:'2026-10-01', fim:'2026-10-31'},
+  // 08/12/2026: novembro FECHADO. Dezembro entra PARCIAL — a base vai ate
+  // 08/12 e NAO registra nenhuma abertura no mes; os encerramentos de
+  // dezembro pertencem a registros abertos em novembro.
+  nov2026: {ini:'2026-11-01', fim:'2026-11-30'},
+  dez2026: {ini:'2026-12-01', fim:'2026-12-08'},
 };
 const CORES_OCOR = ['#3d7bff','#e8192c','#f2b705','#00e5a0','#a855f7','#fb923c','#06b6d4','#f472b6','#b0b0d0','#22d3ee','#facc15','#8b8fa8','#5a5c78'];
 
@@ -13047,6 +13153,74 @@ const MANIFESTACOES = [
  {"tipo": "Reclamação", "nome": "J.L.S.", "ger": "Gerência Esportiva", "local": "Tênis", "assunto": "Eventos", "mes": "out2026", "abertura": "29/10/2026", "fechamento": "06/11/2026", "prazo": 6, "prazoCorridos": 8, "prot": "8807"},
  {"tipo": "Reclamação", "nome": "M.M.I.F.", "ger": "Gerência Esportiva", "local": "Tênis", "assunto": "Eventos", "mes": "out2026", "abertura": "29/10/2026", "fechamento": "06/11/2026", "prazo": 6, "prazoCorridos": 8, "prot": "8808"},
  {"tipo": "Reclamação", "nome": "R.S.", "ger": "Gerência Esportiva", "local": "Tênis", "assunto": "Eventos", "mes": "out2026", "abertura": "29/10/2026", "fechamento": "06/11/2026", "prazo": 6, "prazoCorridos": 8, "prot": "8809"},
+ // ── CARGA 08/12/2026 · 65 manifestacoes abertas em novembro/2026.
+ // A planilha de Satisfacao nao traz coluna de protocolo nesta versao:
+ // "prot" fica null e a tabela exibe "—", nunca um numero inventado.
+ {"tipo": "Reclamação", "nome": "J.R.R.", "ger": "Gerência Administrativa - Financeira", "local": "Secretaria Administrativa", "assunto": "Atendimento", "mes": "nov2026", "abertura": "05/11/2026", "fechamento": "10/11/2026", "prazo": null, "prazoCorridos": 5, "prot": null},
+ {"tipo": "Reclamação", "nome": "R.G.M.R.D.S.", "ger": "Gerência Administrativa - Financeira", "local": "Salões", "assunto": "Eventos", "mes": "nov2026", "abertura": "17/11/2026", "fechamento": "23/11/2026", "prazo": null, "prazoCorridos": 6, "prot": null},
+ {"tipo": "Reclamação", "nome": "R.M.", "ger": "Gerência Administrativa - Financeira", "local": "Salões", "assunto": "Eventos", "mes": "nov2026", "abertura": "17/11/2026", "fechamento": "24/11/2026", "prazo": null, "prazoCorridos": 7, "prot": null},
+ {"tipo": "Reclamação", "nome": "A.M.M.", "ger": "Gerência Administrativa - Financeira", "local": "Secretaria Administrativa", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "23/11/2026", "fechamento": "24/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "C.V.F.A.", "ger": "Gerência Administrativa - Financeira", "local": "Secretaria Administrativa", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "23/11/2026", "fechamento": "04/12/2026", "prazo": null, "prazoCorridos": 11, "prot": null},
+ {"tipo": "Reclamação", "nome": "C.S.", "ger": "Gerência Administrativa - Financeira", "local": "Secretaria Administrativa", "assunto": "Atendimento", "mes": "nov2026", "abertura": "30/11/2026", "fechamento": "02/12/2026", "prazo": null, "prazoCorridos": 2, "prot": null},
+ {"tipo": "Reclamação", "nome": "J.S.A.", "ger": "Gerência Esportiva", "local": "Pista de Atletismo", "assunto": "Eventos", "mes": "nov2026", "abertura": "09/11/2026", "fechamento": "30/11/2026", "prazo": null, "prazoCorridos": 21, "prot": null},
+ {"tipo": "Reclamação", "nome": "G.B.D.C.G.", "ger": "Gerência Esportiva", "local": "Pista de Atletismo", "assunto": "Eventos", "mes": "nov2026", "abertura": "09/11/2026", "fechamento": "04/12/2026", "prazo": null, "prazoCorridos": 25, "prot": null},
+ {"tipo": "Reclamação", "nome": "G.P.C.N.", "ger": "Gerência Esportiva", "local": "Pista de Atletismo", "assunto": "Eventos", "mes": "nov2026", "abertura": "10/11/2026", "fechamento": "13/11/2026", "prazo": null, "prazoCorridos": 3, "prot": null},
+ {"tipo": "Reclamação", "nome": "M.M.S.S.", "ger": "Gerência Esportiva", "local": "Athletic Training", "assunto": "Organização de Aula", "mes": "nov2026", "abertura": "16/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "N.L.", "ger": "Gerência Esportiva", "local": "Athletic Training", "assunto": "Organização de Aula", "mes": "nov2026", "abertura": "16/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "T.Z.B.", "ger": "Gerência Esportiva", "local": "Athletic Training", "assunto": "Organização de Aula", "mes": "nov2026", "abertura": "16/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "A.V.", "ger": "Gerência Esportiva", "local": "Athletic Training", "assunto": "Organização de Aula", "mes": "nov2026", "abertura": "17/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 0, "prot": null},
+ {"tipo": "Reclamação", "nome": "D.V.", "ger": "Gerência Esportiva", "local": "Athletic Training", "assunto": "Organização de Aula", "mes": "nov2026", "abertura": "17/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 0, "prot": null},
+ {"tipo": "Reclamação", "nome": "J.L.P.P.B.", "ger": "Gerência Esportiva", "local": "Athletic Training", "assunto": "Organização de Aula", "mes": "nov2026", "abertura": "17/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 0, "prot": null},
+ {"tipo": "Reclamação", "nome": "R.C.R.K.", "ger": "Gerência Esportiva", "local": "VOLEI", "assunto": "Comportamento de Funcionário", "mes": "nov2026", "abertura": "17/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 0, "prot": null},
+ {"tipo": "Reclamação", "nome": "W.G.D.S.", "ger": "Gerência Esportiva", "local": "Athletic Training", "assunto": "Organização de Aula", "mes": "nov2026", "abertura": "17/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 0, "prot": null},
+ {"tipo": "Reclamação", "nome": "C.R.D.S.W.", "ger": "Gerência Esportiva", "local": "Athletic Training", "assunto": "Organização de Aula", "mes": "nov2026", "abertura": "17/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 0, "prot": null},
+ {"tipo": "Reclamação", "nome": "M.P.D.V.", "ger": "Gerência Esportiva", "local": "Athletic Training", "assunto": "Organização de Aula", "mes": "nov2026", "abertura": "17/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 0, "prot": null},
+ {"tipo": "Reclamação", "nome": "T.R.", "ger": "Gerência Esportiva", "local": "Athletic Training", "assunto": "Organização de Aula", "mes": "nov2026", "abertura": "17/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 0, "prot": null},
+ {"tipo": "Reclamação", "nome": "L.A.L.D.S.", "ger": "Gerência Geral", "local": "Piscinas", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "16/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "R.F.D.A.", "ger": "Gerência Manutenção", "local": "Tênis", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "10/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 7, "prot": null},
+ {"tipo": "Reclamação", "nome": "G.D.", "ger": "Gerência Manutenção", "local": "Vestiário das piscinas", "assunto": "Manutenção", "mes": "nov2026", "abertura": "16/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "L.B.O.", "ger": "Gerência Manutenção", "local": "Vestiário das piscinas", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "21/11/2026", "fechamento": "03/12/2026", "prazo": null, "prazoCorridos": 12, "prot": null},
+ {"tipo": "Reclamação", "nome": "A.C.S.", "ger": "Gerência Manutenção", "local": "Vestiário das piscinas", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "23/11/2026", "fechamento": "25/11/2026", "prazo": null, "prazoCorridos": 2, "prot": null},
+ {"tipo": "Reclamação", "nome": "J.V.B.", "ger": "Gerência Manutenção", "local": "Praça pequena", "assunto": "Manutenção", "mes": "nov2026", "abertura": "23/11/2026", "fechamento": "25/11/2026", "prazo": null, "prazoCorridos": 2, "prot": null},
+ {"tipo": "Reclamação", "nome": "F.L.S.F.", "ger": "Gerência Manutenção", "local": "Piscinas", "assunto": "Piscinas", "mes": "nov2026", "abertura": "24/11/2026", "fechamento": "26/11/2026", "prazo": null, "prazoCorridos": 2, "prot": null},
+ {"tipo": "Reclamação", "nome": "I.C.F.A.", "ger": "Gerência Manutenção", "local": "Vestiário das piscinas", "assunto": "Manutenção", "mes": "nov2026", "abertura": "24/11/2026", "fechamento": "25/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "A.P.", "ger": "Gerência Operações", "local": "Piscinas", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "04/11/2026", "fechamento": "05/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "C.M.M.", "ger": "Gerência Operações", "local": "Piscinas", "assunto": "Higienização e Limpeza", "mes": "nov2026", "abertura": "05/11/2026", "fechamento": "10/11/2026", "prazo": null, "prazoCorridos": 5, "prot": null},
+ {"tipo": "Reclamação", "nome": "A.I.H.J.", "ger": "Gerência Operações", "local": "Pista de Atletismo", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "09/11/2026", "fechamento": "10/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "J.T.P.", "ger": "Gerência Operações", "local": "Praça grande", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "10/11/2026", "fechamento": "13/11/2026", "prazo": null, "prazoCorridos": 3, "prot": null},
+ {"tipo": "Reclamação", "nome": "P.R.D.", "ger": "Gerência Operações", "local": "Vestiário das piscinas", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "11/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 6, "prot": null},
+ {"tipo": "Reclamação", "nome": "V.P.M.", "ger": "Gerência Operações", "local": "Tênis", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "16/11/2026", "fechamento": "04/12/2026", "prazo": null, "prazoCorridos": 18, "prot": null},
+ {"tipo": "Reclamação", "nome": "I.D.R.V.", "ger": "Gerência Operações", "local": "Piscinas", "assunto": "Comportamento de Terceirizado", "mes": "nov2026", "abertura": "18/11/2026", "fechamento": "23/11/2026", "prazo": null, "prazoCorridos": 5, "prot": null},
+ {"tipo": "Reclamação", "nome": "C.P.C.", "ger": "Gerência Operações", "local": "Estacionamento", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "19/11/2026", "fechamento": "24/11/2026", "prazo": null, "prazoCorridos": 5, "prot": null},
+ {"tipo": "Reclamação", "nome": "P.S.R.", "ger": "Gerência Operações", "local": "Recepção", "assunto": "Comportamento de Funcionário", "mes": "nov2026", "abertura": "21/11/2026", "fechamento": "24/11/2026", "prazo": null, "prazoCorridos": 3, "prot": null},
+ {"tipo": "Reclamação", "nome": "A.C.S.", "ger": "Gerência Operações", "local": "Vestiário das piscinas", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "23/11/2026", "fechamento": "24/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "V.D.S.K.P.", "ger": "Gerência Operações", "local": "Churrasqueiras", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "24/11/2026", "fechamento": "25/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "H.M.S.A.", "ger": "Gerência Operações", "local": "Vestiário das piscinas", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "24/11/2026", "fechamento": "25/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "T.F.S.B.", "ger": "Gerência Operações", "local": "Piscinas", "assunto": "Piscinas", "mes": "nov2026", "abertura": "24/11/2026", "fechamento": "25/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "I.C.F.A.", "ger": "Gerência Operações", "local": "Vestiário das piscinas", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "24/11/2026", "fechamento": "25/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "M.I.P.", "ger": "Gerência Operações", "local": "Churrasqueiras", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "25/11/2026", "fechamento": "26/11/2026", "prazo": null, "prazoCorridos": 1, "prot": null},
+ {"tipo": "Reclamação", "nome": "V.B.", "ger": "Gerência Operações", "local": "Estacionamento", "assunto": "Estacionamento", "mes": "nov2026", "abertura": "26/11/2026", "fechamento": "01/12/2026", "prazo": null, "prazoCorridos": 5, "prot": null},
+ {"tipo": "Reclamação", "nome": "C.M.", "ger": "Gerência Operações", "local": "Piscinas", "assunto": "Higienização e Limpeza", "mes": "nov2026", "abertura": "27/11/2026", "fechamento": "30/11/2026", "prazo": null, "prazoCorridos": 3, "prot": null},
+ {"tipo": "Reclamação", "nome": "P.S.R.", "ger": "Gerência Operações", "local": "Recepção", "assunto": "Comportamento de Funcionário", "mes": "nov2026", "abertura": "27/11/2026", "fechamento": "01/12/2026", "prazo": null, "prazoCorridos": 4, "prot": null},
+ {"tipo": "Reclamação", "nome": "C.L.P.", "ger": "Gerência Operações", "local": "FUTEBOL", "assunto": "Dano Material", "mes": "nov2026", "abertura": "28/11/2026", "fechamento": "02/12/2026", "prazo": null, "prazoCorridos": 4, "prot": null},
+ {"tipo": "Reclamação", "nome": "M.M.S.S.", "ger": "Gerência Operações", "local": "Ginásio 2", "assunto": "Dano Material", "mes": "nov2026", "abertura": "28/11/2026", "fechamento": "03/12/2026", "prazo": null, "prazoCorridos": 5, "prot": null},
+ {"tipo": "Reclamação", "nome": "C.B.S.", "ger": "Gerência Operações", "local": "Limpeza e Conservação", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "28/11/2026", "fechamento": "01/12/2026", "prazo": null, "prazoCorridos": 3, "prot": null},
+ {"tipo": "Reclamação", "nome": "C.G.C.", "ger": "Gerência TI", "local": "Sistema", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "13/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 4, "prot": null},
+ {"tipo": "Sugestão", "nome": "J.D.S.", "ger": "Gerência Administrativa - Financeira", "local": "Secretaria Administrativa", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "16/11/2026", "fechamento": "23/11/2026", "prazo": null, "prazoCorridos": 7, "prot": null},
+ {"tipo": "Sugestão", "nome": "N.A.P.C.R.", "ger": "Gerência Esportiva", "local": "Recreação", "assunto": "Procedimentos Internos", "mes": "nov2026", "abertura": "10/11/2026", "fechamento": "13/11/2026", "prazo": null, "prazoCorridos": 3, "prot": null},
+ {"tipo": "Sugestão", "nome": "J.D.C.C.", "ger": "Gerência Esportiva", "local": "Judo", "assunto": "Horários", "mes": "nov2026", "abertura": "14/11/2026", "fechamento": "03/12/2026", "prazo": null, "prazoCorridos": 19, "prot": null},
+ {"tipo": "Sugestão", "nome": "L.B.O.", "ger": "Gerência Esportiva", "local": "Academia", "assunto": "Horários", "mes": "nov2026", "abertura": "21/11/2026", "fechamento": "04/12/2026", "prazo": null, "prazoCorridos": 13, "prot": null},
+ {"tipo": "Sugestão", "nome": "C.L.C.L.", "ger": "Gerência Esportiva", "local": "Piscinas", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "23/11/2026", "fechamento": "03/12/2026", "prazo": null, "prazoCorridos": 10, "prot": null},
+ {"tipo": "Sugestão", "nome": "M.P.F.A.", "ger": "Gerência Esportiva", "local": "Academia", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "24/11/2026", "fechamento": "04/12/2026", "prazo": null, "prazoCorridos": 10, "prot": null},
+ {"tipo": "Sugestão", "nome": "R.M.L.", "ger": "Gerência Manutenção", "local": "Área Ajardinada", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "04/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 13, "prot": null},
+ {"tipo": "Sugestão", "nome": "J.H.M.R.", "ger": "Gerência Manutenção", "local": "Beach Tênis", "assunto": "Manutenção", "mes": "nov2026", "abertura": "13/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 4, "prot": null},
+ {"tipo": "Sugestão", "nome": "C.F.A.M.", "ger": "Gerência Manutenção", "local": "Pista de Atletismo", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "24/11/2026", "fechamento": "27/11/2026", "prazo": null, "prazoCorridos": 3, "prot": null},
+ {"tipo": "Sugestão", "nome": "R.M.L.", "ger": "Gerência Operações", "local": "Estacionamento", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "04/11/2026", "fechamento": "06/11/2026", "prazo": null, "prazoCorridos": 2, "prot": null},
+ {"tipo": "Sugestão", "nome": "F.B.K.", "ger": "Gerência Operações", "local": "Piscinas", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "09/11/2026", "fechamento": "17/11/2026", "prazo": null, "prazoCorridos": 8, "prot": null},
+ {"tipo": "Sugestão", "nome": "L.R.D.F.G.D.S.", "ger": "Gerência Operações", "local": "Churrasqueiras", "assunto": "Informações", "mes": "nov2026", "abertura": "23/11/2026", "fechamento": "25/11/2026", "prazo": null, "prazoCorridos": 2, "prot": null},
+ {"tipo": "Sugestão", "nome": "C.S.B.", "ger": "Gerência Operações", "local": "Piscinas", "assunto": "Comportamento de Terceirizado", "mes": "nov2026", "abertura": "25/11/2026", "fechamento": "25/11/2026", "prazo": null, "prazoCorridos": 0, "prot": null},
+ {"tipo": "Reclamação", "nome": "B.B.", "ger": "Gerência Manutenção", "local": "Vestiário das piscinas", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "30/11/2026", "fechamento": null, "prazo": null, "prazoCorridos": null, "prot": null},
+ {"tipo": "Reclamação", "nome": "J.O.D.S.", "ger": "Gerência Administrativa - Financeira", "local": "Economatos", "assunto": "Investimento em Melhorias", "mes": "nov2026", "abertura": "17/11/2026", "fechamento": null, "prazo": null, "prazoCorridos": null, "prot": null}
 ];;
 
 
@@ -13067,6 +13241,11 @@ const COBERTURA_MANIFESTACOES = {
   set2026: {ini:'2026-09-01', fim:'2026-09-30'},
   // 10/11/2026: outubro entra FECHADO — 53 protocolos de 01 a 31/10.
   out2026: {ini:'2026-10-01', fim:'2026-10-31'},
+  // 08/12/2026: novembro FECHADO. Dezembro entra PARCIAL — a base vai ate
+  // 08/12 e NAO registra nenhuma abertura no mes; os encerramentos de
+  // dezembro pertencem a registros abertos em novembro.
+  nov2026: {ini:'2026-11-01', fim:'2026-11-30'},
+  dez2026: {ini:'2026-12-01', fim:'2026-12-08'},
 };
 // Descreve a cobertura de um bloco a partir do próprio dado. Antes, o aviso de
 // "nenhum registro no período" trazia a frase "Janeiro a Junho/2026" cravada no
@@ -13828,7 +14007,7 @@ function renderRetencaoPeriodo(mesKeyRet, mesesRet){
       <div class="card"><div class="card-label">Motivos de Desligamento</div>
         <table><thead><tr><th>Motivo</th><th class="num">Qtd.</th><th class="num">%</th></tr></thead>
         <tbody id="tabelaMotivos"></tbody>
-        <tfoot><tr><td style="font-weight:700;">Total</td><td class="num" style="font-weight:700;">${r.motivos.reduce((s,m)=>s+m.qtd,0)}</td><td class="num" style="font-weight:700;">100%</td></tr></tfoot></table>
+        <tfoot><tr><td style="font-weight:700;">Total</td><td class="num" style="font-weight:700;">${r.motivos.reduce((s,m)=>s+m.qtd,0)}</td><td class="num" style="font-weight:700;">${r.motivos.reduce((s,m)=>s+m.qtd,0) ? '100%' : '—'}</td></tr></tfoot></table>
       </div>
     </div>
     <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit, minmax(205px, 1fr));">
@@ -14670,80 +14849,75 @@ const DESLIGAMENTOS_MESES = {
     analise: 'Fonte: <b>planilha Desligamento 2026, aba Outubro</b>. <b>41 solicitações</b>, das quais <b>36 desligados</b> e <b>5 retidos</b> (4 retenções + 1 licença) — 36 + 5 = 41, fecha exato. Outros <b>5 pedidos ficaram programados</b> para data futura e não entram no total, por critério da gestora. Das 41, <b>16 são residuais</b> e <b>20 são do próprio outubro</b>. Ticket médio de <b>R$ 453,30</b>. Mudança lidera com 12 saídas (33,3%), seguida de financeiro (10) e saúde (7); as três explicam 80,6% do mês. Contribuinte Individual e Contribuinte respondem por 25 dos 36. Dependentes: 1,6 por titular. Sem dupla contagem entre as bases: os 5 retidos não são linhas desta aba — estão na planilha de Retenção, com 4 retenções e 1 licença registradas em outubro. O quadro social registra 37 contra os 36 do CRA.',
   },
   nov2026: {
-    // ── NOVEMBRO/2026 PARCIAL · POSICAO DE 18/11/2026 ─────────────────────
-    // 20 linhas com matricula na aba de Novembro. NAO E MES ENCERRADO: 18 dias
-    // corridos de 30. A aba Evolucao segue sem declarar nada para novembro, por
-    // isso nov2026 continua FORA de DESLIGAMENTO_EVOLUCAO.
-    //
-    // ── REVISAO DE METODOLOGIA · 18/11/2026 (auditoria) ───────────────────
-    // A carga anterior contava 16 DESLIGADOS, somando 13 com data efetiva de
-    // saida e 3 ainda sem data. O criterio vinha de outubro, onde a gestora
-    // validou linhas sem a coluna DESLIGADO preenchida como desligamento.
-    // AQUI ELE NAO SE APLICA, e a diferenca e o estado do mes: outubro estava
-    // FECHADO quando foi validado, entao aquelas linhas ja tinham desfecho
-    // conhecido. Novembro esta EM CURSO, e uma solicitacao de 07, 09 ou 11/11
-    // sem data de saida pode ainda virar retencao. Contar como efetivada seria
-    // decidir o desfecho antes de ele existir.
-    //   DESLIGADOS = 13  (somente os que tem data efetiva na coluna DESLIGADO)
-    //   PENDENTES  =  3  (matriculas 119895, 15330 e 119779, solicitadas em
-    //                     07, 09 e 11/11 — SEM data, e nenhuma foi inventada)
-    //   RETIDOS    =  4  (2 retencoes + 2 licencas)
-    //   SOLICITACOES TOTAIS = 20 = 13 + 3 + 4, fecha exato.
-    // Os 3 pendentes NAO sumiram: estao em "Programados", o card que ja existia
-    // para solicitacao ainda a processar — nenhum card removido pela gestora
-    // foi restaurado, e "Programados" segue oculto na tela como os demais.
-    // DIVERGENCIA REGISTRADA: pelo criterio de outubro o mes teria 16
-    // desligamentos. Enquanto a regra para mes em curso nao for documentada
-    // pela CRA, vale o numero que se pode afirmar com seguranca, que e 13.
-    //
-    // TUDO RECALCULADO SOBRE OS 13, nao herdado dos 16:
-    //   residuais 3 (solicitados em out: 03/10, 13/10 e 20/10) + deste mes 10
-    //   categorias somam 13 e motivos somam 13
-    //   ticket medio R$ 6.206,20 / 12 linhas com o campo = R$ 517,18
-    //   dependentes 12 / 11 linhas com o campo = 1,09
-    //
-    // ⚠️ O QUADRO LATERAL DA ABA DE NOVEMBRO ESTA DEFASADO e NAO foi usado:
-    // declara 4 solicitacoes totais e 0 desligados, enquanto a aba lista 20
-    // linhas com 13 datas de saida. So o campo "quantos retidos? 4" bate com a
-    // contagem individual. Os cards saem dos REGISTROS INDIVIDUAIS.
-    //
-    // ✅ RESOLVIDO EM 25/11/2026: a planilha "Retencao 2026(10)" passou a
-    // trazer os 4 registros de novembro — 2 retencoes (17 e 18/11) e 2
-    // licencas (03 e 12/11). Foram lancados em RETENCAO_CRA e LICENCAS_CRA,
-    // que subiram de 43+27 para 45+29. Os 4 Retidos deste card e os 4 da base
-    // de Retencao sao os mesmos 4 registros, conciliados individualmente —
-    // nao ha soma dupla. A pendencia aberta em 18/11 esta encerrada.
-    periodoTag:'Novembro/2026 (parcial · 01 a 25/11)',
+    // ── NOVEMBRO/2026 · MES ENCERRADO · carga de 08/12/2026 ────────────────
+    // Resumo lateral da aba Novembro (indicador oficial de movimentacao):
+    //   solicitacoes 19 = 15 desligamentos + 4 retidos
+    //   residuais 4 · deste mes 11 · retidos 4 = 2 retencoes + 2 licencas
+    //   ticket medio declarado R$ 539,65 (celula U18)
+    // Categorias (15) e motivos (15) conferidos um a um contra os registros
+    // individuais da aba: batem exatamente, nada foi redistribuido.
+    // Os 4 retidos sao os MESMOS 4 registros de novembro da planilha de
+    // Retencao (2 retencoes em 17 e 18/11, 2 licencas em 03 e 12/11) — bases
+    // conciliadas individualmente, sem soma dupla.
+    // PROGRAMADOS: esta versao da aba nao declara o campo para novembro. O
+    // valor validado anteriormente (5) foi PRESERVADO — ausencia de celula nao
+    // e zero e nao autoriza apagar um indicador ja validado.
+    periodoTag:'Novembro/2026 (fechado)',
     kpis:[
         {icone:'📋', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Solicitações Totais', valor:'19', sub:'15 desligados + 4 retidos'},
-        {icone:'📁', cor:'#ffd32a', bg:'rgba(255,211,42,.15)', label:'Residuais', valor:'3', sub:'solicitados em outubro, saída em 01/11', valorCor:'#ffd32a'},
-        {icone:'🆕', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Deste Mês', valor:'12', sub:'solicitados e desligados em novembro'},
-        {icone:'❌', cor:'#e8192c', bg:'rgba(232,25,44,.15)', label:'Desligados', valor:'15', sub:'total informado pela gestora do CRA', valorCor:'#e8192c'},
+        {icone:'📁', cor:'#ffd32a', bg:'rgba(255,211,42,.15)', label:'Residuais', valor:'4', sub:'solicitados antes de novembro', valorCor:'#ffd32a'},
+        {icone:'🆕', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Deste Mês', valor:'11', sub:'solicitados e desligados em novembro'},
+        {icone:'❌', cor:'#e8192c', bg:'rgba(232,25,44,.15)', label:'Desligados', valor:'15', sub:'resumo da aba · fecha com os registros individuais', valorCor:'#e8192c'},
         {icone:'✅', cor:'#00e5a0', bg:'rgba(0,229,160,.15)', label:'Retidos', valor:'4', sub:'2 retenções + 2 licenças · conciliados com a planilha de Retenção', valorCor:'#00e5a0'},
         {icone:'🚫', cor:'#fb923c', bg:'rgba(251,146,60,.15)', label:'Programados', valor:'5', sub:'solicitações ainda sem data efetiva de saída', valorCor:'#fb923c'},
     ],
-    // 25/11: detalhamento REAL, lido linha a linha da aba Novembro da planilha
-    // "Desligamento 2026(20261125-155655)". Os buckets "Aguardando
-    // detalhamento" sairam porque as 15 linhas agora tem categoria e motivo.
-    // Categorias: 14 pagantes + 1 isento (Veterano), igual ao quadro lateral.
     categorias: [{"nome": "Contribuinte Individual", "qtd": 6, "cor": "#3d7bff"}, {"nome": "Contribuinte", "qtd": 5, "cor": "#00e5a0"}, {"nome": "Veterano Contribuinte", "qtd": 1, "cor": "#a855f7"}, {"nome": "Veterano (isento)", "qtd": 1, "cor": "#f2b705"}, {"nome": "Contribuinte Derivado", "qtd": 1, "cor": "#06b6d4"}, {"nome": "Patrimonial", "qtd": 1, "cor": "#fb923c"}],
     motivos: [{"motivo": "Não utilização", "qtd": 6, "pct": 40.00, "cor": "#a855f7"}, {"motivo": "Financeiro", "qtd": 5, "pct": 33.33, "cor": "#3d7bff"}, {"motivo": "Mudança", "qtd": 4, "pct": 26.67, "cor": "#00e5a0"}],
     totalDesligamentos: 15,
-    // TICKET: R$ 7.550,45 / 15 = R$ 503,36, calculado sobre as 15 linhas.
-    // ⚠️ A planilha declara R$ 539,65 na celula U18, mas a formula e
-    // =AVERAGE(G6:G90) — comeca na linha 6 e deixa 2 dos 15 desligados fora
-    // (L4 ticket 368 e L5 ticket 167, os residuais de outubro). 7.015,45/13 =
-    // 539,65, confere. O painel usa a media dos 15, que e a que corresponde ao
-    // numero de desligamentos exibido. Divergencia registrada, nao corrigida
-    // na fonte. DEPENDENTES: 15 dependentes / 15 desligamentos = 1,0.
-    ticketMedio: 'R$ 503,36', dependentes: '1,0',
-    residual: 3, residualLabel: 'Residual de Outubro',
+    ticketMedio: 'R$ 539,65', dependentes: '1,0',
+    residual: 4, residualLabel: 'Residual Acumulado',
     desligadosComTaxa: '—', taxaQtd: 0, modalidadeTaxa: {sim:3, nao:9},
     quadroSocial: 17,
     negociacoesDesligados: '—',
     evolucaoDeclarada: null, registrosNaAba: 15, linhasNaAba: 15,
+    analise: 'Fonte: <b>planilha Desligamento 2026, aba Novembro</b> — mês encerrado. <b>19 solicitações: 15 desligamentos e 4 retidos</b> (2 retenções + 2 licenças) — 15 + 4 = 19, fecha exato. Dos 15 desligamentos, <b>4 são residuais</b> de solicitações anteriores e <b>11 nasceram e se encerraram no próprio novembro</b>. Três motivos explicam o mês inteiro: <b>não utilização (6), financeiro (5) e mudança (4)</b>. Em categorias, <b>Contribuinte Individual (6) e Contribuinte (5) respondem por 11 das 15 saídas</b>; 14 são pagantes e 1 isento. Ticket médio de <b>R$ 539,65</b>, o maior desde agosto — as saídas de novembro são de associados de mensalidade mais alta que a média do segundo semestre. Retenção de <b>21% das solicitações</b> (4 de 19). <b style="color:var(--gold);">Limitação da fonte:</b> o quadro social registra <b>17 desligamentos</b> no mês, 2 a mais que os 15 tratados pelo CRA.',
+  },
+  dez2026: {
+    // ── DEZEMBRO/2026 · PARCIAL · posicao de 08/12/2026 ───────────────────
+    // Resumo lateral da aba Dezembro (indicador oficial de movimentacao):
+    //   solicitacoes totais 1 · desligados 0 · retidos 1 (1 retencao, 0 licenca)
+    //
+    // ⚠️ DIVERGENCIA INTERNA DA FONTE, NAO RESOLVIDA E NAO COMPENSADA:
+    // a MESMA aba lista 19 registros com data na coluna DESLIGADO entre 01 e
+    // 03/12 — a maioria originada de solicitacoes de novembro — e os quadros de
+    // categorias e motivos somam 19. O resumo lateral, que e a referencia
+    // oficial de movimentacao, declara ZERO desligamentos efetivos.
+    // OS 19 NAO FORAM IMPORTADOS COMO DESLIGAMENTOS REALIZADOS. Os universos
+    // ficam separados: o painel exibe o resumo oficial e registra a lacuna.
+    // Por isso categorias e motivos ficam VAZIOS — preenche-los com os 19
+    // contradiria o proprio numero de desligamentos exibido.
+    // A aba Evolucao esta em branco para novembro e dezembro e NAO foi usada.
+    // Registros da aba "Janeiro 2027" NAO entraram em 2026.
+    periodoTag:'Dezembro/2026 (parcial · posição em 08/12)',
     parcial: true,
-    analise: 'Fonte: <b>planilha Desligamento 2026, aba Novembro</b> — posição de 25/11/2026. <b style="color:var(--gold);">Mês em curso — não é fechamento.</b> A gestora informou <b>19 solicitações: 15 desligamentos e 4 retenções/licenças</b> — 15 + 4 = 19, fecha exato. Outros <b>5 pedidos ficaram programados</b> para data futura e não entram no total, por critério da gestora. <b>3 dos 15 são residuais de outubro</b> (solicitados em 03, 13 e 20/10, efetivados em 01/11) e <b>12 são do próprio novembro</b>. <b style="color:var(--green);">O detalhamento chegou:</b> as 15 linhas agora têm categoria e motivo, e os buckets de "aguardando detalhamento" saíram. Motivos: <b>não utilização 6, financeiro 5 e mudança 4</b>. Categorias: <b>14 pagantes e 1 isento</b>. <b style="color:var(--green);">Inconsistência entre as bases RESOLVIDA:</b> a nova planilha de Retenção traz os 4 registros de novembro — 2 retenções (17 e 18/11) e 2 licenças (03 e 12/11) —, que agora vivem na base de Retenção e fazem os totais oficiais subirem de 43+27 para <b>45 retenções e 29 licenças</b>. <b style="color:var(--gold);">Três limitações da fonte, ainda em aberto:</b> (1) o quadro lateral declara 4 residuais e 11 do próprio mês, mas as datas de solicitação das 15 linhas mostram <b>3 de outubro</b> (03, 13 e 20/10) e <b>12 de novembro</b> — prevalece a contagem individual; (2) a planilha declara ticket médio de R$ 539,65, mas a fórmula começa na linha 6 e deixa 2 dos 15 fora — a média dos 15 é <b>R$ 503,36</b>; (3) o quadro social registra <b>17 desligamentos</b> contra os 15 tratados pelo CRA.',
+    kpis:[
+        {icone:'📋', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Solicitações Totais', valor:'1', sub:'0 desligados + 1 retido'},
+        {icone:'📁', cor:'#ffd32a', bg:'rgba(255,211,42,.15)', label:'Residuais', valor:'—', sub:'não declarado pela fonte', valorCor:'#ffd32a'},
+        {icone:'🆕', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Deste Mês', valor:'—', sub:'não declarado pela fonte'},
+        {icone:'❌', cor:'#e8192c', bg:'rgba(232,25,44,.15)', label:'Desligados', valor:'0', sub:'resumo da aba · 19 registros aguardam classificação', valorCor:'#e8192c'},
+        {icone:'✅', cor:'#00e5a0', bg:'rgba(0,229,160,.15)', label:'Retidos', valor:'1', sub:'1 retenção · ainda não consta na planilha de Retenção', valorCor:'#00e5a0'},
+        {icone:'🚫', cor:'#fb923c', bg:'rgba(251,146,60,.15)', label:'Programados', valor:'—', sub:'não declarado pela fonte', valorCor:'#fb923c'},
+    ],
+    categorias: [],
+    motivos: [],
+    totalDesligamentos: 0,
+    ticketMedio: '—', dependentes: '—',
+    residual: '—', residualLabel: 'Residual Acumulado',
+    desligadosComTaxa: '—', taxaQtd: 0, modalidadeTaxa: {sim:0, nao:0},
+    quadroSocial: 19,
+    negociacoesDesligados: '—',
+    evolucaoDeclarada: null, registrosNaAba: 0, linhasNaAba: 19,
+    analise: 'Fonte: <b>planilha Desligamento 2026, aba Dezembro</b> — <b style="color:var(--gold);">posição parcial de 08/12/2026, mês em curso</b>. O resumo da aba declara <b>1 solicitação, nenhum desligamento efetivado e 1 retenção</b>. <b style="color:var(--gold);">Limitação da fonte, em aberto:</b> a mesma aba lista <b>19 registros com data de saída entre 01 e 03/12</b>, em sua maioria originados de solicitações de novembro, e a célula do quadro social da aba registra <b>19 desligamentos</b> — números que o resumo oficial de movimentação não reconhece como desligamentos efetivos. <b>Os dois universos foram mantidos separados e nenhum dos 19 foi convertido em desligamento realizado</b>: enquanto a classificação não for definida pela gestora do CRA, o indicador de dezembro deve ser lido como provisório e tende a subir no fechamento. Por isso o mês ainda não tem quebra por categoria nem por motivo.',
   },
 
 
@@ -15659,6 +15833,10 @@ function renderDiagnosticoMeses(mesesFlx, mesesRet, mesesVen){
   const retidosUlt = kpiRet(r,'Retidos');
   const taxaRetUltimo = (retidosUlt + r.totalDesligamentos) ? retidosUlt/(retidosUlt+r.totalDesligamentos)*100 : 0;
   const nMesesRet = itensRet.length;
+  // Mes em andamento sozinho no recorte: a taxa de fechamento ainda nao existe.
+  // Dezembro/2026, por exemplo, tem 1 retido de 1 caso = 100%, que seria lido
+  // como resultado excepcional. Exibe-se o numero absoluto, nunca o percentual.
+  const retParcialSoz = (nMesesRet === 1 && r && r.parcial === true);
   let taxaRetencaoAnterior = null, labelRetAnterior = '';
   if(mesesRet && mesesRet.length>1){
     const rOutro = getRetencaoMes(mesesRet[mesesRet.length-2].key);
@@ -15755,9 +15933,10 @@ function renderDiagnosticoMeses(mesesFlx, mesesRet, mesesVen){
       <div class="status-card ${retStatus}">
         <div class="status-icon">🔄</div>
         <div class="status-label">Taxa de Retenção</div>
-        <div class="status-value">${taxaRetencao.toFixed(1).replace('.',',')}%</div>
-        <div class="status-meta">${retidosPer} ${vb(retidosPer,'retido','retidos')} de ${qt(casosPer,'caso','casos')}${nMesesRet>1?` · ${nMesesRet} meses somados`:''}<br><span style="opacity:.75;">último mês: ${taxaRetUltimo.toFixed(1).replace('.',',')}%</span></div>
-        ${taxaRetAnt!=null ? linhaDelta(taxaRetencao, taxaRetAnt, 'período anterior', {pontos:true, maiorMelhor:true})
+        <div class="status-value">${retParcialSoz ? '—' : taxaRetencao.toFixed(1).replace('.',',')+'%'}</div>
+        <div class="status-meta">${retidosPer} ${vb(retidosPer,'retido','retidos')} de ${qt(casosPer,'caso','casos')}${nMesesRet>1?` · ${nMesesRet} meses somados`:''}<br><span style="opacity:.75;">último mês: ${r.parcial ? '— mês em andamento' : taxaRetUltimo.toFixed(1).replace('.',',')+'%'}</span></div>
+        ${retParcialSoz ? `<div class="status-trend">Sem taxa de fechamento — mês em andamento</div>`
+          : taxaRetAnt!=null ? linhaDelta(taxaRetencao, taxaRetAnt, 'período anterior', {pontos:true, maiorMelhor:true})
                           : `<div class="status-trend ${corTrendClass[retStatus]}">${taxaRetencaoAnterior!=null ? (taxaRetencao>taxaRetencaoAnterior?'▲ Melhor que '+labelRetAnterior:'▼ Pior que '+labelRetAnterior) : 'Sem comparativo'}</div>`}
       </div>
       <div class="status-card ${vendasStatus}">
@@ -15881,7 +16060,7 @@ function renderDiagnosticoMeses(mesesFlx, mesesRet, mesesVen){
     // existe taxa anterior; sem ela, declara o limite.
     titulo: retidos===0 ? 'Retenção sem resultado no período'
           : taxaRetencaoAnterior==null ? 'Retenção sem período anterior para comparar'
-          : 'Retenção '+(retStatus==='green'?'melhorando':retStatus==='red'?'piorando':'estável'), texto: retidos===0 ? `Nenhuma das ${r.totalDesligamentos} solicitações de desligamento foi revertida neste recorte. <b>O dado não diz por quê:</b> pode ser ausência de ação de retenção, pode ser que as solicitações não fossem reversíveis, e pode ser lacuna de registro. Verificar com a gestora do CRA antes de concluir.` : `Taxa de retenção de ${taxaRetencao.toFixed(1).replace('.',',')}% no período (${retidosPer} ${vb(retidosPer,'retido','retidos')} de ${qt(casosPer,'caso','casos')}${nMesesRet>1?', '+nMesesRet+' meses somados':''}).${nMesesRet>1?' Só em '+r.periodoTag.split('/')[0]+': '+taxaRetUltimo.toFixed(1).replace('.',',')+'%.':''}`},
+          : 'Retenção '+(retStatus==='green'?'melhorando':retStatus==='red'?'piorando':'estável'), texto: retidos===0 ? `Nenhuma das ${r.totalDesligamentos} solicitações de desligamento foi revertida neste recorte. <b>O dado não diz por quê:</b> pode ser ausência de ação de retenção, pode ser que as solicitações não fossem reversíveis, e pode ser lacuna de registro. Verificar com a gestora do CRA antes de concluir.` : retParcialSoz ? `O recorte tem um único mês ainda em andamento (${r.periodoTag.split(' (')[0]}), com ${retidosPer} ${vb(retidosPer,'retido','retidos')} de ${qt(casosPer,'caso','casos')} registrados até agora. <b>Não há taxa de fechamento para este mês</b> — o percentual só ganha sentido quando o mês encerra.` : `Taxa de retenção de ${taxaRetencao.toFixed(1).replace('.',',')}% no período (${retidosPer} ${vb(retidosPer,'retido','retidos')} de ${qt(casosPer,'caso','casos')}${nMesesRet>1?', '+nMesesRet+' meses somados':''}).${nMesesRet>1 ? (r.parcial ? ' O último mês do recorte ('+r.periodoTag.split('/')[0]+') ainda está em andamento e não entra como taxa de fechamento.' : ' Só em '+r.periodoTag.split('/')[0]+': '+taxaRetUltimo.toFixed(1).replace('.',',')+'%.') : ''}`},
     // 26/11: sem meta no periodo, o titulo afirmava "Vendas abaixo da meta" —
     // frase falsa, porque nao havia meta com que comparar. Alinhado ao criterio
     // que Locacoes ja usava ("sem meta no periodo"), para os dois cards irmaos
@@ -19832,55 +20011,56 @@ const FLUXO_ANALISE = {
   // A versao anterior vinha da projecao de 10/09 (deficit de R$ 221 mil e
   // saldo bancario de -R$ 1,076 milhao) e nao conversa mais com o relatorio
   // oficial do mes, entao foi substituida, nao mantida em paralelo.
+  // 08/12: novembro FECHADO. As duas analises passam a ler o resultado
+  // efetivo de 30/11; a versao anterior era da posicao parcial de 26/11.
   nov2026: {
     resultadoOper: {
-      oficial:true, projecao:true, titulo:'Rescisões levam o resultado projetado ao negativo',
-      principal:'Relatório de 26/11: a tendência fecha novembro com <b>resultado operacional '
-              + 'negativo em R$ 44,3 mil</b>, contra +R$ 106,4 mil previstos. A receita projetada '
-              + 'praticamente cumpre o previsto (R$ 3.740,8 mil contra R$ 3.735,0 mil) — o desvio '
-              + 'inteiro está na despesa, <b>R$ 156,5 mil acima</b> do orçado.',
-      fatores:[{txt:'Rescisões', v:178.6, sobe:true, nota:'sem previsão no orçamento do mês'},
-               {txt:'Salários', v:69.5, sobe:true, nota:'acima do previsto na tendência'},
-               {txt:'Esporte', v:-52.9, sobe:false, nota:'desembolso menor que o previsto'},
-               {txt:'Contingências e Imobilizado', v:-35.9, sobe:false, nota:'compensam parte da pressão'}],
-      contexto:'Pessoal de Apoio responde por +R$ 249,0 mil da variação da despesa; os demais grupos devolvem R$ 92,5 mil.',
-      atencao:'Com as não operacionais da conta dos Índices (R$ 563,7 mil), o resultado líquido projetado é -R$ 607,9 mil.'},
+      oficial:true, titulo:'Novembro fecha positivo na operação',
+      principal:'Fechamento de 30/11: <b>resultado operacional de +R$ 196,8 mil</b>, R$ 90,4 mil acima '
+              + 'dos R$ 106,4 mil previstos. A receita fechou R$ 225,5 mil acima do previsto e a '
+              + 'despesa, R$ 135,1 mil — o mês ganhou porque a arrecadação subiu mais que o gasto.',
+      fatores:[{txt:'Receitas Diversas', v:242.7, sobe:true, nota:'R$ 851,7 mil contra R$ 609,0 mil previstos'},
+               {txt:'Pessoal de Apoio', v:251.5, sobe:false, nota:'rescisões de R$ 188,3 mil sem previsão no mês'},
+               {txt:'Esporte', v:-72.5, sobe:true, nota:'desembolso menor que o previsto'},
+               {txt:'Boletos', v:-32.0, sobe:false, nota:'abaixo do previsto'}],
+      contexto:'Receitas Diversas sozinha responde por mais do que todo o ganho do mês; do lado da despesa, Pessoal de Apoio é o único grupo relevante acima do previsto.',
+      atencao:'Com a movimentação da conta dos Índices (R$ 576,4 mil), o resultado líquido do mês é -R$ 379,6 mil.'},
     caixaLivre: {
-      oficial:true, projecao:true, titulo:'Caixa próprio volta ao negativo',
-      principal:'Em 26/11 o caixa próprio está <b>negativo em R$ 341,3 mil</b> e a projeção o leva a '
-              + '<b>-R$ 861,8 mil em 30/11</b>. O saldo total de R$ 1.363,5 mil só aparece positivo '
-              + 'porque soma R$ 1.704,8 mil da conta dos Índices Construtivos, recurso vinculado às '
-              + 'obras que não financia a operação.',
-      fatores:[{txt:'Caixa próprio em 26/11', v:-341.3, sobe:false, nota:'posição do relatório'},
-               {txt:'Projeção para 30/11', v:-861.8, sobe:false, nota:'último dia útil do mês'},
-               {txt:'Conta dos Índices Construtivos', v:1704.8, sobe:true, nota:'vinculada às obras'}],
-      contexto:'A projeção mantém o caixa próprio negativo em 24 dos 28 dias até 30/12, com mínimo de -R$ 1.485,3 mil em 30/12.',
-      atencao:'O total disponível cai abaixo de R$ 6,4 milhões em 30/12/2026 e o ponto mais apertado da série é 08/01/2027.'},
+      oficial:true, titulo:'Caixa próprio fecha novembro negativo',
+      principal:'O saldo final dos bancos em 30/11 é de <b>R$ 1.071,3 mil</b>, mas o <b>caixa próprio '
+              + 'fechou negativo em R$ 620,7 mil</b>. O saldo só aparece positivo porque soma '
+              + 'R$ 1.692,0 mil da conta dos Índices Construtivos, recurso vinculado às obras.',
+      fatores:[{txt:'Caixa próprio em 30/11', v:-620.7, sobe:false, nota:'posição de fechamento'},
+               {txt:'Conta dos Índices Construtivos', v:1692.0, sobe:true, nota:'vinculada às obras'},
+               {txt:'Saldo final dos bancos', v:1071.3, sobe:true, nota:'soma dos dois'}],
+      contexto:'O operacional positivo do mês não se converteu em caixa próprio: a movimentação da conta das obras consumiu o resultado.',
+      atencao:'A projeção mantém o caixa próprio negativo durante quase toda a primeira quinzena de dezembro.'},
   },
+  // 08/12: dezembro passa a ler o relatorio do proprio mes, posicao 04/12.
+  // A versao anterior vinha da projecao de 10/09 (despesa de R$ 4,016 mi e
+  // deficit de R$ 403 mil) e da divergencia contra a FLUXO_PREVISAO, que
+  // deixaram de valer: o relatorio oficial de dezembro ja existe.
   dez2026: {
     resultadoOper: {
-      oficial:true, projecao:true, titulo:'Maior concentração de obrigações',
-      principal:'Projeção da Controladoria: dezembro concentra a maior pressão de obrigações do '
-              + 'período. As despesas chegam a R$ 4,016 milhões e o déficit alcança R$ 403 mil.',
-      fatores:[{txt:'Segunda parcela do 13º salário', v:null, sobe:true, nota:'obrigação concentrada no mês'},
-               {txt:'Encargos da folha e do 13º', v:null, sobe:true, nota:'obrigação concentrada no mês'},
-               {txt:'Impostos mensais', v:null, sobe:true, nota:'obrigação concentrada no mês'},
-               {txt:'Férias projetadas', v:null, sobe:true, nota:'obrigação concentrada no mês'}],
-      // 26/11: o relatorio de 10/09 projeta despesa de R$ 4,016 mi para
-      // dezembro; a tabela de projecao vigente do painel (FLUXO_PREVISAO) traz
-      // R$ 3,907 mi. Divergencia de R$ 109 mil entre duas fontes oficiais,
-      // REGISTRADA e nao conciliada por suposicao.
-      contexto:'Maior despesa mensal da série projetada. O relatório de 10/09 projeta R$ 4,016 milhões; a tabela de projeção vigente do painel traz R$ 3,907 milhões — divergência de R$ 109 mil entre as duas fontes, a confirmar com a Controladoria.',
-      atencao:'A concentração de obrigações amplia a necessidade de capital de giro no fechamento do ano.'},
+      oficial:true, projecao:true, titulo:'Dezembro nasce no vermelho por orçamento',
+      principal:'Relatório de 04/12: a tendência fecha dezembro com <b>resultado operacional '
+              + 'negativo em R$ 297,3 mil</b>, bem perto dos -R$ 287,2 mil já previstos. Não é desvio '
+              + 'de execução — o próprio orçamento do mês já nascia deficitário.',
+      fatores:[{txt:'Pessoal de Apoio', v:2299.9, sobe:true, nota:'11,5% acima de novembro, competência do 13º'},
+               {txt:'Despesas Fixas', v:347.9, sobe:true, nota:'R$ 57,3 mil acima de novembro'},
+               {txt:'Taxas e Impostos', v:159.0, sobe:true, nota:'R$ 61,3 mil acima de novembro'},
+               {txt:'Esporte', v:117.1, sobe:false, nota:'R$ 51,7 mil abaixo de novembro'}],
+      contexto:'Realizado de -R$ 285,1 mil cobre apenas os quatro primeiros dias do mês e é efeito de calendário: a despesa corre antes da arrecadação.',
+      atencao:'Com a conta dos Índices (R$ 90,8 mil), o resultado líquido projetado é -R$ 388,1 mil.'},
     caixaLivre: {
-      oficial:true, projecao:true, titulo:'Necessidade acumulada no pico do ano',
-      principal:'Projeção da Controladoria: o saldo bancário encerra o ano negativo em '
-              + 'R$ 1,479 milhão. <b>Sem ajustes operacionais e financeiros, a necessidade '
-              + 'acumulada pode alcançar cerca de R$ 1,5 milhão negativo ao final de dezembro.</b>',
-      fatores:[{txt:'Necessidade herdada de novembro', v:-1076.0, sobe:false, nota:'saldo bancário previsto anterior'},
-               {txt:'Déficit operacional de dezembro', v:-403.0, sobe:false, nota:'resultado projetado'}],
-      contexto:'A operação projeta déficit em todos os meses de julho a dezembro.',
-      atencao:'Risco de aumento da dependência de crédito bancário e dos custos financeiros.'},
+      oficial:true, projecao:true, titulo:'Caixa próprio negativo, limite preservado',
+      principal:'Em 04/12 o caixa próprio está <b>negativo em R$ 905,8 mil</b> e o saldo total de '
+              + 'R$ 721,2 mil só é positivo pelos R$ 1.627,0 mil da conta dos Índices Construtivos.',
+      fatores:[{txt:'Caixa próprio em 04/12', v:-905.8, sobe:false, nota:'posição do relatório'},
+               {txt:'Conta dos Índices Construtivos', v:1627.0, sobe:true, nota:'vinculada às obras'},
+               {txt:'Compromissos de obras em dez/26', v:283.1, sobe:false, nota:'R$ 217,8 mil ainda a desembolsar'}],
+      contexto:'A projeção leva o caixa próprio a positivo entre 11 e 17/12, com a arrecadação do meio do mês, e de volta ao negativo em 18/12, quando sai a folha.',
+      atencao:'O total disponível não cai abaixo de R$ 6,4 milhões em nenhuma posição até 31/03/2027; o ponto mais apertado é 08/01/2027, com R$ 6.569,5 mil.'},
   },
 };
 // Contexto estrutural do fluxo, da Controladoria. Aparece uma única vez, no
