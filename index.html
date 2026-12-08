@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v427 · 08/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v428 · 08/12/2026
      Fluxo de Caixa: novembro FECHADO em 30/11 (oper. +196,8 mil, liquido
      -379,6 mil, saldo 1.071,3 mil) e dezembro ABERTO na posicao 04/12
      (oper. tendencia -297,3 mil, liquido -388,1 mil, saldo 721,2 mil).
@@ -11969,7 +11969,7 @@ const CRA_OBS = [
   'Desligamento 2026 (26/11): a gestora passou a excluir os PROGRAMADOS do total de solicitações. Agosto 66→56, setembro 28→15, outubro 46→41 e novembro 24→19; o acumulado vai de 678 para 645, exatamente os 33 programados. Desligados (574) e retidos (69) não mudaram. Os programados seguem gravados mês a mês, sem card próprio.',
   'Desligamento 2026(10), aba Outubro — DIVERGÊNCIA REABERTA em 10/11/2026, AGUARDANDO VALIDAÇÃO. A planilha foi editada depois da confirmação da gestora: a aba de Outubro passou a ter 36 linhas com matrícula, não as 37 confirmadas em 03/11. Saiu uma das linhas que estavam sem a coluna DESLIGADO preenchida (eram 3, agora são 2). Há três números concorrentes para o mesmo mês: 37 confirmado expressamente pela gestora (que é o que o painel exibe), 36 linhas na aba detalhada e 30 declarado pela aba Evolução. Os agregados também mudaram — o motivo mudança caiu de 13 para 12 e o ticket médio sobre 36 linhas dá R$ 453,30 contra os R$ 460,63 validados sobre 37. Outubro NÃO foi alterado: não existe regra documentada que diga qual dos três números vale, e a instrução desta carga é explícita em não forçar o total sem conciliação e pedir validação antes de substituir o indicador oficial. A divergência é sistêmica e não um defeito de outubro: nesta planilha a Evolução fica abaixo do detalhado em todos os dez meses (jan 49/48, fev 68/67, mar 33/32, abr 139/138, mai 84/83, jun 53/52, jul 45/44, ago 48/46, set 13/10, out 36/30).',
   'Desligamento 2026 (08/12), aba Novembro — MÊS ENCERRADO. O resumo lateral declara 19 solicitações = 15 desligamentos + 4 retidos, com 4 residuais e 11 do próprio mês; categorias (15) e motivos (15) conferem um a um com os registros individuais. Ticket médio: o painel passa a exibir os R$ 539,65 declarados na célula U18, que é a referência oficial da gestora; a média aritmética das 15 linhas da aba dá R$ 503,36, porque a fórmula da planilha é =AVERAGE(G6:G90) e começa na linha 6, deixando 2 dos 15 de fora. Divergência da fonte, registrada e não corrigida. A aba declara ainda média de 2,14 dependentes por desligamento (célula R29), contra 1,0 apurado linha a linha — PENDE conferência da gestora, e o painel manteve o 1,0 já validado. Quadro social: 17 contra os 15 do CRA.',
-  'Desligamento 2026 (08/12), aba Dezembro — DIVERGÊNCIA INTERNA DA FONTE, EM ABERTO. O resumo lateral declara 1 solicitação, 0 desligamentos efetivos e 1 retenção. A mesma aba lista 19 registros com data na coluna DESLIGADO entre 01 e 03/12 (a maioria de solicitações de novembro), seus quadros de categorias e motivos somam 19 e a célula do quadro social registra 19. Os 19 NÃO foram importados como desligamentos realizados, conforme instrução expressa da carga: os universos de registros, solicitações, programados e desligamentos efetivos ficam separados. Dezembro entra com 0 desligamentos, marcado como parcial e sem quebra por categoria ou motivo, e AGUARDA DEFINIÇÃO da gestora do CRA. A retenção de dezembro declarada no resumo (1) ainda não existe na planilha de Retenção & licenças, por isso não foi somada às 45 retenções — não há dupla contagem entre as duas bases.',
+  'Desligamento 2026 (08/12), aba Dezembro — RECARREGADA pelos registros individuais, a pedido da gestora do CRA. A aba tem 20 linhas com nome: 17 desligamentos com data efetiva na coluna DESLIGADO (01, 02 e 03/12), 2 solicitações ainda sem data (05 e 08/12, lançadas como programados) e 1 retenção — 17 + 2 + 1 = 20. Nenhum registro válido foi descartado e os três universos ficam separados. DIVERGÊNCIAS DA FONTE, REGISTRADAS E NÃO CORRIGIDAS: (1) o resumo lateral da aba declara 1 solicitação, 0 desligamentos e 1 retido, sem acompanhar os próprios registros — prevalece a contagem individual, e a correção do resumo foi solicitada à gestora; (2) os quadros de categoria e motivo da aba somam 19 porque incluem os 2 programados, enquanto o painel soma 17 para fechar com o número de desligamentos exibido; (3) as células de ticket (R$ 477,55), dependentes (1,25) e modalidade (4/8) da aba saem de fórmulas que começam na linha 6 e deixam 2 registros de fora — mesmo padrão de novembro; sobre os 17 efetivos o ticket é R$ 484,37, os dependentes 1,4 e a modalidade 4/10. Uma linha traz o ticket como TEXTO ("R$1409.75") e por isso a própria planilha a ignora em qualquer média. A retenção de dezembro vive só na aba de Desligamento e NÃO foi lançada em RETENCAO_CRA, para não duplicar com a planilha de Retenção & licenças.',
   'Desligamento 2026 (08/12), aba Evolução — DESATUALIZADA: novembro e dezembro em branco. Não foi usada para sobrescrever os números mensais, conforme instrução da carga. Registros da aba "Janeiro 2027" não foram contabilizados em 2026.',
   'Retenção 2026 (08/12) — a planilha segue com 74 registros (45 retenções + 29 licenças), os mesmos da carga de 25/11: 4 deles são de novembro e NENHUM é de dezembro. Por isso a cobertura de Retenção fecha em 30/11 e dezembro não entra — sem dado não é zero. O resumo da planilha informa ainda 529 desligamentos, número de um universo distinto do total oficial do painel; não foi utilizado nem substituiu nenhum indicador.',
   'Ocorrências e Satisfação 2026 (08/12) — dezembro não registra NENHUMA abertura até 08/12. Os 2 encerramentos de ocorrências e os 14 de manifestações lançados em dezembro pertencem a registros abertos em novembro e foram contabilizados como encerramento, nunca como entrada do mês.',
@@ -12189,7 +12189,23 @@ function renderRetencaoCRA(mesesSel){
         <div class="card-value" style="color:var(--muted);">—</div>
         <div class="card-meta">${nDeslig ? `sem retenção para medir · ${nDeslig} desligamento${nDeslig===1?'':'s'} no período` : 'sem base para calcular'}</div></div>
     </div>
-    ${blocoSemAtualizacao(COBERTURA_RETENCAO_CRA, 'os acordos de retenção')}
+    ${blocoSemAtualizacao(COBERTURA_RETENCAO_CRA, 'os acordos de retenção', (()=>{
+        // Houve retencao no periodo registrada na BASE DE DESLIGAMENTO? Entao
+        // a tela diz isso, em vez de sugerir que o mes nao teve movimentacao.
+        const ks = (typeof mesesDesligamentoAtuais==='function') ? mesesDesligamentoAtuais() : [];
+        const n = ks.reduce((s,k)=>{
+          const d = (typeof DESLIGAMENTOS_MESES!=='undefined') && DESLIGAMENTOS_MESES[k];
+          const kp = d && d.kpis && d.kpis.find(x=>x.label==='Retidos');
+          const v = kp ? parseInt(String(kp.valor).replace(/\D/g,''),10) : NaN;
+          return s + (isFinite(v) ? v : 0);
+        }, 0);
+        return n ? `<div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+            <b style="color:var(--green);">Houve retenção no período.</b> A CRA registrou
+            <b style="color:var(--text);">${n} ${n===1?'retenção':'retenções'}</b> na aba de Desligamento,
+            que ${n===1?'aparece':'aparecem'} na sub-aba 🚪 Desligamento. ${n===1?'Ela':'Elas'} não ${n===1?'é somada':'são somadas'}
+            aos cards acima para não duplicar com a base de Retenção &amp; licenças.
+          </div>` : '';
+      })())}
     <div class="alert-box" style="border-color:var(--gold);"><span>🗓️</span><div>
       O acompanhamento de retenção da CRA cobre <b>${textoCobertura(COBERTURA_RETENCAO_CRA)}</b>,
       pela <b>data de início do acordo</b>.
@@ -12648,9 +12664,15 @@ function renderOcorrencias(mesesSel){
     // 25/11 — ITEM 5. Mesma separacao da Satisfacao: abertura e encerramento
     // sao coisas diferentes, e a ultima competencia fechada aparece rotulada.
     const fechNoPeriodo = OCORRENCIAS.filter(o => dataDentroDoFiltro(o.fechamento));
-    const uk  = Object.keys(COBERTURA_OCORRENCIAS).slice(-1)[0];
+    // 08/12: a cobertura passou a incluir um mes SEM nenhuma abertura
+    // (dezembro). Pegar a ultima chave da cobertura devolvia um recorte
+    // vazio e o bloco de referencia sumia da tela. Agora a referencia e a
+    // ultima competencia que de fato TEM registro.
+    const _cobCom = Object.fromEntries(Object.entries(COBERTURA_OCORRENCIAS)
+                      .filter(([k]) => OCORRENCIAS.some(o => o.mes === k)));
+    const uk  = Object.keys(_cobCom).slice(-1)[0];
     const ult = OCORRENCIAS.filter(o => o.mes === uk);
-    const rotUlt = ultimaCompetenciaCob(COBERTURA_OCORRENCIAS) || uk;
+    const rotUlt = ultimaCompetenciaCob(_cobCom) || uk;
     const cpU = ult.filter(o=>o.prazo!=null);
     const medU = cpU.length ? (cpU.reduce((s,o)=>s+o.prazo,0)/cpU.length) : null;
     const abertasU = ult.filter(o=>o.aberta).length;
@@ -12679,7 +12701,16 @@ function renderOcorrencias(mesesSel){
             <div class="card-meta" style="margin-top:3px; font-size:11px;">ocorrências abertas em meses anteriores</div>
           </div>
         </div>
-      </div>`
+      </div>
+      ${fechNoPeriodo.length ? `
+      <div class="card">
+        <div class="card-label">Encerramentos no período — ${fechNoPeriodo.length} ${fechNoPeriodo.length===1?'ocorrência encerrada':'ocorrências encerradas'}</div>
+        <div class="card-meta" style="margin-bottom:12px;">Ocorrências <b>abertas em meses anteriores e encerradas dentro do recorte</b>. Entram pela data de fechamento, não pela de abertura — por isso não contam como abertura do mês. Ausência de nova abertura não é ausência de movimentação.</div>
+        <div class="scrollx"><table>
+          <thead><tr><th>Tipo</th><th>Gerência</th><th>Local</th><th>Assunto</th><th class="num">Abertura</th><th class="num">Encerramento</th></tr></thead>
+          <tbody>${fechNoPeriodo.map(o=>`<tr><td>${o.tipo||'—'}</td><td>${o.ger||'—'}</td><td>${o.local||'—'}</td><td>${o.assunto||'—'}</td><td class="num" style="white-space:nowrap;">${o.abertura||'—'}</td><td class="num" style="white-space:nowrap;">${o.fechamento||'—'}</td></tr>`).join('')}</tbody>
+        </table></div>
+      </div>` : ''}`
       + (ult.length ? blocoUltimaCompetencia(rotUlt,
             cardKpi('📋 Ocorrências', String(ult.length), 'abertas em '+rotUlt)
           + cardKpi('⏱️ Tempo Médio', medU!=null ? medU.toFixed(1).replace('.',',')+' dias úteis' : '—', 'até o fechamento · D+1')
@@ -13310,17 +13341,22 @@ function blocoUltimaCompetencia(rotulo, cards){
     </div>`;
 }
 // Bloco que substitui os indicadores zerados quando a carga nao chegou.
-function blocoSemAtualizacao(cob, oQue){
+// `nota` (opcional) entra quando HA movimentacao conhecida em outra base no
+// mesmo periodo — caso da retencao de dezembro/2026, registrada na aba de
+// Desligamento e nao na planilha de Retencao & licencas. Sem ela a tela diria
+// que nada foi enviado, o que nao e verdade.
+function blocoSemAtualizacao(cob, oQue, nota){
   const u = ultimaCompetenciaCob(cob);
   return `
     <div class="card" style="border-left:4px solid var(--gold); text-align:center; padding:32px 20px;">
       <div style="font-size:28px; line-height:1; margin-bottom:10px;">🗓️</div>
       <div style="font-size:19px; font-weight:800; color:var(--text);">Dados ainda não atualizados</div>
       <div class="card-meta" style="margin:10px auto 0; max-width:640px;">
-        A gestora do CRA ainda não enviou ${oQue} deste período.
+        A planilha de Retenção &amp; licenças ainda não traz ${oQue} deste período.
         ${u ? `A última competência disponível é <b style="color:var(--text);">${u}</b>.` : ''}
         Ausência de carga não é resultado zero — por isso os indicadores não aparecem zerados,
         e os números da competência anterior não são repetidos aqui.
+        ${nota || ''}
       </div>
     </div>`;
 }
@@ -13412,9 +13448,15 @@ function renderManifestacoes(mesesSel){
     // encerramento de protocolos abertos antes; (3) a ultima competencia
     // fechada existe e e exibida em bloco proprio, rotulado, para referencia.
     const fechNoPeriodo = MANIFESTACOES.filter(m => dataDentroDoFiltro(m.fechamento));
-    const uk  = Object.keys(COBERTURA_MANIFESTACOES).slice(-1)[0];
+    // 08/12: a cobertura passou a incluir um mes SEM nenhuma abertura
+    // (dezembro). Pegar a ultima chave da cobertura devolvia um recorte
+    // vazio e o bloco de referencia sumia da tela. Agora a referencia e a
+    // ultima competencia que de fato TEM registro.
+    const _cobCom = Object.fromEntries(Object.entries(COBERTURA_MANIFESTACOES)
+                      .filter(([k]) => MANIFESTACOES.some(m => m.mes === k)));
+    const uk  = Object.keys(_cobCom).slice(-1)[0];
     const ult = MANIFESTACOES.filter(m => m.mes === uk);
-    const rotUlt = ultimaCompetenciaCob(COBERTURA_MANIFESTACOES) || uk;
+    const rotUlt = ultimaCompetenciaCob(_cobCom) || uk;
     const cp = ult.filter(m=>m.prazo!=null);
     const slaUlt = cp.length ? Math.round(cp.filter(m=>m.prazo<=SLA_MANIF).length/cp.length*100) : null;
     const tipoUlt = t => ult.filter(m=>m.tipo===t).length;
@@ -13442,7 +13484,16 @@ function renderManifestacoes(mesesSel){
             <div class="card-meta" style="margin-top:3px; font-size:11px;">protocolos abertos em meses anteriores</div>
           </div>
         </div>
-      </div>`
+      </div>
+      ${fechNoPeriodo.length ? `
+      <div class="card">
+        <div class="card-label">Encerramentos no período — ${fechNoPeriodo.length} ${fechNoPeriodo.length===1?'manifestação encerrada':'manifestações encerradas'}</div>
+        <div class="card-meta" style="margin-bottom:12px;">Manifestações <b>abertas em meses anteriores e encerradas dentro do recorte</b>. Entram pela data de fechamento, não pela de abertura — por isso não contam como abertura do mês. Ausência de nova abertura não é ausência de movimentação.</div>
+        <div class="scrollx"><table>
+          <thead><tr><th>Tipo</th><th>Gerência</th><th>Local</th><th>Assunto</th><th class="num">Abertura</th><th class="num">Encerramento</th></tr></thead>
+          <tbody>${fechNoPeriodo.map(m=>`<tr><td>${m.tipo||'—'}</td><td>${m.ger||'—'}</td><td>${m.local||'—'}</td><td>${m.assunto||'—'}</td><td class="num" style="white-space:nowrap;">${m.abertura||'—'}</td><td class="num" style="white-space:nowrap;">${m.fechamento||'—'}</td></tr>`).join('')}</tbody>
+        </table></div>
+      </div>` : ''}`
       + (ult.length ? blocoUltimaCompetencia(rotUlt,
             cardKpi('💬 Manifestações', String(ult.length), 'abertas em '+rotUlt)
           + cardKpi('🚩 Reclamações', String(tipoUlt('Reclamação')), 'do total')
@@ -14883,41 +14934,59 @@ const DESLIGAMENTOS_MESES = {
     analise: 'Fonte: <b>planilha Desligamento 2026, aba Novembro</b> — mês encerrado. <b>19 solicitações: 15 desligamentos e 4 retidos</b> (2 retenções + 2 licenças) — 15 + 4 = 19, fecha exato. Dos 15 desligamentos, <b>4 são residuais</b> de solicitações anteriores e <b>11 nasceram e se encerraram no próprio novembro</b>. Três motivos explicam o mês inteiro: <b>não utilização (6), financeiro (5) e mudança (4)</b>. Em categorias, <b>Contribuinte Individual (6) e Contribuinte (5) respondem por 11 das 15 saídas</b>; 14 são pagantes e 1 isento. Ticket médio de <b>R$ 539,65</b>, o maior desde agosto — as saídas de novembro são de associados de mensalidade mais alta que a média do segundo semestre. Retenção de <b>21% das solicitações</b> (4 de 19). <b style="color:var(--gold);">Limitação da fonte:</b> o quadro social registra <b>17 desligamentos</b> no mês, 2 a mais que os 15 tratados pelo CRA.',
   },
   dez2026: {
-    // ── DEZEMBRO/2026 · PARCIAL · posicao de 08/12/2026 ───────────────────
-    // Resumo lateral da aba Dezembro (indicador oficial de movimentacao):
-    //   solicitacoes totais 1 · desligados 0 · retidos 1 (1 retencao, 0 licenca)
+    // ── DEZEMBRO/2026 · PARCIAL ate 08/12 · RECARGA DE 08/12/2026 ─────────
+    // Correcao solicitada pela gestora do CRA: os registros individuais de
+    // dezembro passam a ser a referencia, lidos pela DATA EFETIVA de
+    // desligamento (coluna DESLIGADO). Nenhum registro valido foi descartado.
     //
-    // ⚠️ DIVERGENCIA INTERNA DA FONTE, NAO RESOLVIDA E NAO COMPENSADA:
-    // a MESMA aba lista 19 registros com data na coluna DESLIGADO entre 01 e
-    // 03/12 — a maioria originada de solicitacoes de novembro — e os quadros de
-    // categorias e motivos somam 19. O resumo lateral, que e a referencia
-    // oficial de movimentacao, declara ZERO desligamentos efetivos.
-    // OS 19 NAO FORAM IMPORTADOS COMO DESLIGAMENTOS REALIZADOS. Os universos
-    // ficam separados: o painel exibe o resumo oficial e registra a lacuna.
-    // Por isso categorias e motivos ficam VAZIOS — preenche-los com os 19
-    // contradiria o proprio numero de desligamentos exibido.
-    // A aba Evolucao esta em branco para novembro e dezembro e NAO foi usada.
+    // A aba tem 20 linhas com nome:
+    //   17 desligamentos COM data efetiva (01, 02 e 03/12)
+    //    2 solicitacoes SEM data efetiva (05/12 e 08/12) -> PROGRAMADOS
+    //    1 retencao (01/12) -> RETIDOS
+    //   20 = 17 + 2 + 1, fecha exato.
+    // Os tres universos ficam separados: solicitacao nao e desligamento
+    // efetivo, e programado nao e saida consumada.
+    //
+    // CATEGORIAS, MOTIVOS, TICKET E DEPENDENTES SAO DOS 17 EFETIVOS, nao das
+    // 19 linhas de desligamento — mesma metodologia validada para mes em
+    // curso: so entra no indicador quem tem desfecho conhecido.
+    //   categorias somam 17 e motivos somam 17
+    //   ticket: 13 das 17 linhas tem valor numerico; media = R$ 484,37
+    //   dependentes: 16 das 17 tem o campo; media = 1,4
+    //
+    // ⚠️ DIVERGENCIAS DA FONTE, REGISTRADAS E NAO CORRIGIDAS:
+    // (1) o resumo lateral da aba declara 1 solicitacao, 0 desligados e 1
+    //     retido — numeros que nao acompanham os proprios registros da aba.
+    //     Prevalece a contagem individual, por instrucao expressa da gestora.
+    // (2) os quadros de categoria e motivo da aba somam 19 porque incluem os
+    //     2 programados; aqui eles somam 17, para fechar com o numero de
+    //     desligamentos exibido.
+    // (3) ticket R$ 477,55 e dependentes 1,25 declarados nas celulas da aba
+    //     saem de formulas que comecam na linha 6 e deixam 2 registros de
+    //     fora (mesmo padrao de novembro). Uma linha traz o ticket como TEXTO
+    //     ("R$1409.75") e por isso a planilha a ignora na media.
+    // A aba Evolucao esta em branco para dezembro e NAO foi usada.
     // Registros da aba "Janeiro 2027" NAO entraram em 2026.
     periodoTag:'Dezembro/2026 (parcial · posição em 08/12)',
     parcial: true,
     kpis:[
-        {icone:'📋', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Solicitações Totais', valor:'1', sub:'0 desligados + 1 retido'},
-        {icone:'📁', cor:'#ffd32a', bg:'rgba(255,211,42,.15)', label:'Residuais', valor:'—', sub:'não declarado pela fonte', valorCor:'#ffd32a'},
-        {icone:'🆕', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Deste Mês', valor:'—', sub:'não declarado pela fonte'},
-        {icone:'❌', cor:'#e8192c', bg:'rgba(232,25,44,.15)', label:'Desligados', valor:'0', sub:'resumo da aba · 19 registros aguardam classificação', valorCor:'#e8192c'},
-        {icone:'✅', cor:'#00e5a0', bg:'rgba(0,229,160,.15)', label:'Retidos', valor:'1', sub:'1 retenção · ainda não consta na planilha de Retenção', valorCor:'#00e5a0'},
-        {icone:'🚫', cor:'#fb923c', bg:'rgba(251,146,60,.15)', label:'Programados', valor:'—', sub:'não declarado pela fonte', valorCor:'#fb923c'},
+        {icone:'📋', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Solicitações Totais', valor:'20', sub:'17 desligados + 2 programados + 1 retido'},
+        {icone:'📁', cor:'#ffd32a', bg:'rgba(255,211,42,.15)', label:'Residuais', valor:'12', sub:'solicitados antes de dezembro', valorCor:'#ffd32a'},
+        {icone:'🆕', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Deste Mês', valor:'5', sub:'solicitados e desligados em dezembro'},
+        {icone:'❌', cor:'#e8192c', bg:'rgba(232,25,44,.15)', label:'Desligados', valor:'17', sub:'com data efetiva entre 01 e 03/12', valorCor:'#e8192c'},
+        {icone:'✅', cor:'#00e5a0', bg:'rgba(0,229,160,.15)', label:'Retidos', valor:'1', sub:'1 retenção · registrada na aba de Desligamento', valorCor:'#00e5a0'},
+        {icone:'🚫', cor:'#fb923c', bg:'rgba(251,146,60,.15)', label:'Programados', valor:'2', sub:'solicitados em 05 e 08/12, ainda sem data de saída', valorCor:'#fb923c'},
     ],
-    categorias: [],
-    motivos: [],
-    totalDesligamentos: 0,
-    ticketMedio: '—', dependentes: '—',
-    residual: '—', residualLabel: 'Residual Acumulado',
-    desligadosComTaxa: '—', taxaQtd: 0, modalidadeTaxa: {sim:0, nao:0},
+    categorias: [{"nome": "Contribuinte", "qtd": 9, "cor": "#3d7bff"}, {"nome": "Contribuinte Individual", "qtd": 4, "cor": "#00e5a0"}, {"nome": "Contribuinte Derivado", "qtd": 1, "cor": "#a855f7"}, {"nome": "Contribuinte Sênior", "qtd": 1, "cor": "#f2b705"}, {"nome": "Patrimonial", "qtd": 1, "cor": "#06b6d4"}, {"nome": "Patrimonial Individual", "qtd": 1, "cor": "#fb923c"}],
+    motivos: [{"motivo": "Mudança", "qtd": 7, "pct": 41.18, "cor": "#3d7bff"}, {"motivo": "Não utilização", "qtd": 3, "pct": 17.65, "cor": "#00e5a0"}, {"motivo": "Saúde", "qtd": 3, "pct": 17.65, "cor": "#a855f7"}, {"motivo": "Financeiro", "qtd": 2, "pct": 11.76, "cor": "#f2b705"}, {"motivo": "Viagem", "qtd": 2, "pct": 11.76, "cor": "#06b6d4"}],
+    totalDesligamentos: 17,
+    ticketMedio: 'R$ 484,37', dependentes: '1,4',
+    residual: 12, residualLabel: 'Residual de Novembro',
+    desligadosComTaxa: '—', taxaQtd: 0, modalidadeTaxa: {sim:4, nao:10},
     quadroSocial: 19,
     negociacoesDesligados: '—',
-    evolucaoDeclarada: null, registrosNaAba: 0, linhasNaAba: 19,
-    analise: 'Fonte: <b>planilha Desligamento 2026, aba Dezembro</b> — <b style="color:var(--gold);">posição parcial de 08/12/2026, mês em curso</b>. O resumo da aba declara <b>1 solicitação, nenhum desligamento efetivado e 1 retenção</b>. <b style="color:var(--gold);">Limitação da fonte, em aberto:</b> a mesma aba lista <b>19 registros com data de saída entre 01 e 03/12</b>, em sua maioria originados de solicitações de novembro, e a célula do quadro social da aba registra <b>19 desligamentos</b> — números que o resumo oficial de movimentação não reconhece como desligamentos efetivos. <b>Os dois universos foram mantidos separados e nenhum dos 19 foi convertido em desligamento realizado</b>: enquanto a classificação não for definida pela gestora do CRA, o indicador de dezembro deve ser lido como provisório e tende a subir no fechamento. Por isso o mês ainda não tem quebra por categoria nem por motivo.',
+    evolucaoDeclarada: null, registrosNaAba: 17, linhasNaAba: 19,
+    analise: 'Fonte: <b>planilha Desligamento 2026, aba Dezembro</b> — <b style="color:var(--gold);">posição parcial de 08/12/2026, mês em curso (8 dias de 31)</b>. A aba traz <b>20 solicitações: 17 desligamentos com data efetiva entre 01 e 03/12, 2 programados</b> (solicitados em 05 e 08/12, ainda sem data de saída) <b>e 1 retenção</b> — 17 + 2 + 1 = 20, fecha exato. <b>Mudança é o motivo dominante com 7 das 17 saídas (41,2%)</b>, muito acima do padrão do ano, seguida de não utilização e saúde (3 cada). <b>Contribuinte concentra 9 das 17</b>. Ticket médio de <b>R$ 484,37</b> e 1,4 dependente por titular. <b style="color:var(--gold);">Atenção ao ritmo:</b> 17 saídas em 3 dias úteis contra 15 em novembro inteiro — a maior parte são solicitações de novembro (12 das 17) que só se efetivaram na virada do mês, comportamento normal de competência, mas o mês ainda tem 23 dias pela frente e o número deve crescer. <b style="color:var(--gold);">Limitação da fonte:</b> o resumo lateral da aba ainda declara 1 solicitação e 0 desligamentos, sem acompanhar os próprios registros; prevalece a contagem individual, e a correção do resumo foi solicitada à gestora do CRA.',
   },
 
 
