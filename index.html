@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v428 · 08/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v429 · 09/12/2026
      Fluxo de Caixa: novembro FECHADO em 30/11 (oper. +196,8 mil, liquido
      -379,6 mil, saldo 1.071,3 mil) e dezembro ABERTO na posicao 04/12
      (oper. tendencia -297,3 mil, liquido -388,1 mil, saldo 721,2 mil).
@@ -8032,7 +8032,69 @@ const PAGAMENTOS_MESES = {
       {nome:"BANCO DO BR", qtd:1, total:120.00}
     ],
   },
-
+  nov2026: {
+    label:'Novembro/2026', qtd:698, total:4759697.43,
+    maiorQtd:120, maiorTotal:4001203.50, menorQtd:578, menorTotal:758493.93,
+    fornecedoresDistintos:354,
+    top:[
+      {nome:"Folha Pagamento", qtd:36, valor:1305155.22, pct:27.42},
+      {nome:"Secretaria da Receita Federal", qtd:3, valor:537381.92, pct:11.29},
+      {nome:"Cl Solucoes Em Engenharia Ltda", qtd:1, valor:338800.00, pct:7.12},
+      {nome:"Caixa Economica Federal", qtd:8, valor:217951.85, pct:4.58},
+      {nome:"Gba Brasil Administracao de Pessoas Ltda", qtd:1, valor:162739.80, pct:3.42},
+      {nome:"Vitale Restaurantes Empresariais Ltda", qtd:5, valor:106973.29, pct:2.25},
+      {nome:"3S Seguranca E Vigilancia Ltda", qtd:6, valor:105944.88, pct:2.23},
+      {nome:"Unimed Porto Alegre Soc. Coop. de Trabalho M", qtd:6, valor:100353.72, pct:2.11},
+      {nome:"Santori Comercio De Moveis Eireli", qtd:1, valor:85495.00, pct:1.80},
+      {nome:"Departamento Municipal de Agua e Esgotos", qtd:8, valor:83548.93, pct:1.76},
+      {nome:"Cia de Gas do Estado do RS Sulgas", qtd:1, valor:73720.59, pct:1.55},
+      {nome:"Companhia Estadual de Distribuição de Energi", qtd:3, valor:59827.77, pct:1.26},
+      {nome:"Mtx Solutions - Lic011 Ltda", qtd:1, valor:45342.83, pct:0.95},
+      {nome:"Vt Solucoes Administracao E Servicos Ltda", qtd:2, valor:44961.40, pct:0.94},
+      {nome:"Mercadopago.com Representacoes Ltda.", qtd:46, valor:39224.53, pct:0.82},
+    ],
+    bancos:[
+      {nome:"BANRISUL", qtd:562, total:3713010.79},
+      {nome:"ÍNDICES CONS", qtd:15, total:589272.55},
+      {nome:"PROJETO OLIM", qtd:57, total:272253.00},
+      {nome:"PATROCÍNIO A", qtd:13, total:60359.47},
+      {nome:"CBC EDIT 11 R", qtd:1, total:50082.48},
+      {nome:"Caixa Sogipa", qtd:43, total:42029.14},
+      {nome:"PROJ SOGIPA", qtd:5, total:19490.00},
+      {nome:"ALTO RENDIME", qtd:2, total:13200.00},
+    ],
+  },
+  dez2026: {
+    label:'Dezembro/2026 (parcial · 01 a 04/12)', qtd:116, total:994406.87,
+    maiorQtd:16, maiorTotal:879870.61, menorQtd:100, menorTotal:114536.26,
+    fornecedoresDistintos:81, parcial:true,
+    top:[
+      {nome:"Folha Pagamento", qtd:9, valor:583994.19, pct:58.73},
+      {nome:"Gba Brasil Administracao de Pessoas Ltda", qtd:1, valor:165580.67, pct:16.65},
+      {nome:"Wtec Moveis e Equipamentos Tecnicos Ltda", qtd:1, valor:30516.96, pct:3.07},
+      {nome:"3S Seguranca", qtd:1, valor:27827.64, pct:2.80},
+      {nome:"Centro de Integração Empresa Escola", qtd:1, valor:14635.18, pct:1.47},
+      {nome:"Contabilizi Consultoria Ltda", qtd:1, valor:10071.60, pct:1.01},
+      {nome:"Gf Infraestrutura Ltda", qtd:1, valor:10000.00, pct:1.01},
+      {nome:"Escola Racing Futsal Porto Alegre", qtd:1, valor:8717.22, pct:0.88},
+      {nome:"Fabricio Serviços De Divulgação De Eventos Ei", qtd:1, valor:8603.60, pct:0.87},
+      {nome:"Galbo Engenharia Ltda - Epp", qtd:1, valor:8119.30, pct:0.82},
+      {nome:"Telles Engenharia e Construcoes Ltda", qtd:1, valor:7865.87, pct:0.79},
+      {nome:"Copapel Comercio E Repres De Papel Ltda", qtd:2, valor:7745.59, pct:0.78},
+      {nome:"W.A.Z. (pessoa física)", qtd:1, valor:7500.00, pct:0.75},
+      {nome:"R.N.D.C. (pessoa física)", qtd:1, valor:7392.00, pct:0.74},
+      {nome:"Jj Mix Com.mats.constr.ltda", qtd:7, valor:5012.00, pct:0.50},
+    ],
+    bancos:[
+      {nome:"BANRISUL", qtd:105, total:825352.27},
+      {nome:"PROJETO OLIM", qtd:1, total:52719.35},
+      {nome:"CBC EDIT 11 R", qtd:1, total:50082.48},
+      {nome:"ÍNDICES CONS", qtd:3, total:46502.13},
+      {nome:"PATROCÍNIO A", qtd:4, total:11350.64},
+      {nome:"ALTO RENDIME", qtd:1, total:7500.00},
+      {nome:"Caixa Sogipa", qtd:1, total:900.00},
+    ],
+  },
 };
 // Cobertura da base MENSAL de pagamentos (jan a set/26). Os cortes semanais
 // vivem em PAGAMENTOS_POR_PERIODO/PERIODOS e são base separada: o corte de
@@ -8047,6 +8109,15 @@ const COBERTURA_PAGAMENTOS = {
   jul2026: {ini:'2026-07-01', fim:'2026-07-31'},
   ago2026: {ini:'2026-08-01', fim:'2026-08-31'},
   set2026: {ini:'2026-09-01', fim:'2026-09-30'},
+  // 09/12/2026 — "RELATORIO PAGAMENTOS NOVEMBRO TOTAL", aba 01.11-30.11:
+  // novembro entra FECHADO, mes completo, 698 lancamentos.
+  // OUTUBRO SEGUE AUSENTE DE PROPOSITO: a Controladoria so enviou cortes
+  // semanais de outubro (05-09, 13-16 e 19-23), nunca o fechamento mensal, e
+  // 26 a 30/10 nunca foi enviado. Sem dado nao e zero: o mes fica fora da
+  // cobertura em vez de entrar incompleto.
+  nov2026: {ini:'2026-11-01', fim:'2026-11-30'},
+  // Dezembro PARCIAL: "RELATORIO PAGAMENTOS 01.12 - 04.12", 116 lancamentos.
+  dez2026: {ini:'2026-12-01', fim:'2026-12-04'},
 };
 
 // ── Filtro de período — baseado nos períodos REAIS enviados pela controladoria ──
@@ -8205,107 +8276,144 @@ const PAGAMENTOS_POR_PERIODO = {
   // 3/3 valem 30.516,96 — um centavo a mais — e NAO foram forcadas a casar.
   // Estes desembolsos NAO sao somados ao fluxo operacional: saem da conta de
   // Indices Construtivos e ja estao refletidos na coluna de saldo do diario.
-  '03-06nov': {label:'03 a 06/11/2026', qtd:148, total:1208197.76, maiorQtd:24, maiorTotal:1050331.87, menorQtd:124, menorTotal:157865.89,
-    dias:[{data:"03/11/2026",qtd:45,total:225842.74},{data:"04/11/2026",qtd:19,total:63870.53},{data:"05/11/2026",qtd:36,total:102936.33},{data:"06/11/2026",qtd:48,total:815548.16}],
-    top:[{nome:"Folha Pagamento",qtd:12,valor:630200.86,pct:52.16},{nome:"Gba Brasil Administracao De Pessoas Ltda",qtd:1,valor:162739.8,pct:13.47},{nome:"Santori Moveis",qtd:1,valor:85945,pct:7.11},{nome:"Wtec",qtd:1,valor:30516.95,pct:2.53},{nome:"5 Continentes Viagens E Assessoria Ltda",qtd:4,valor:26343.43,pct:2.18},{nome:"M.A.G.F. (pessoa física)",qtd:2,valor:24715.76,pct:2.05},{nome:"3S Solucoes Em Servicos E Seguranca Ltda",qtd:1,valor:16849.13,pct:1.39},{nome:"Centro De Integração Empresa Escola",qtd:1,valor:16125.67,pct:1.33},{nome:"Mercadopago.com Representacoes Ltda.",qtd:6,valor:12982.34,pct:1.07},{nome:"Teletex Sul Tecnologia E Automacao Ltda",qtd:1,valor:12500,pct:1.03},{nome:"Contabilizi Consultoria Ltda",qtd:2,valor:11881.6,pct:0.98},{nome:"Escola Racing Futsal Porto Alegre",qtd:1,valor:10889.77,pct:0.90},{nome:"Beckenkamp Vestuario Ltda",qtd:1,valor:10208.02,pct:0.84},{nome:"Fabricio Serviços De Divulgação De Eventos Ei",qtd:1,valor:8603.6,pct:0.71},{nome:"Mogi & Mogi Consultorias, Treinamentos E Proj",qtd:1,valor:7967.48,pct:0.66}],
-    bancos:[{nome:"BANRISUL",qtd:136,total:930782.86},{nome:"ÍNDICES CONS",qtd:5,total:141847.71},{nome:"PROJETO OLIM",qtd:1,total:58783.22},{nome:"CBC EDIT 11 R",qtd:1,total:50082.48},{nome:"PATROCÍNIO A",qtd:2,total:13371.6},{nome:"ALTO RENDIME",qtd:1,total:7500},{nome:"PROJ SOGIPA",qtd:1,total:4500},{nome:"Caixa Sogipa",qtd:1,total:1329.89}]},
-  // ── RELATORIO PAGAMENTOS 09.11 a 13.11.26 (Controladoria), aba "09.11 - 13.11" ──
-  // CARGA DE 18/11/2026. 07/11 foi sabado e 08/11 domingo: o corte vai de
-  // segunda (09) a sexta (13), encostado no corte anterior sem lacuna nem
-  // sobreposicao. Nenhuma das 202 datas de pagamento e anterior a 09/11.
-  //
-  // CONCILIADO AO CENTAVO: 202 pagamentos, R$ 1.054.196,41, igual ao TOTAL
-  // GERAL da planilha (que NAO foi importado como pagamento). Os cinco totais
-  // diarios fecham exatos contra os informados. O proprio quadro gerencial da
-  // fonte confirma a leitura por outro caminho: 34 lancamentos >= R$ 5.000
-  // somando R$ 832.913,67 (79,0093%) e 168 abaixo somando R$ 221.282,74 —
-  // reproduzidos identicos a partir dos registros, o que fecha a importacao.
-  // `maiorQtd/maiorTotal` e `menorQtd/menorTotal` sao essas duas faixas.
-  //
-  // COMPETENCIA PELA DATA EFETIVA DE PAGAMENTO, nao pela emissao nem pelo
-  // vencimento, como manda a instrucao. Acrescimos de R$ 8,13 em 2 registros
-  // (AZ Motobombas R$ 8,11 e Mercadopago R$ 0,02) e nenhum desconto — o total
-  // declarado ja esta liquido, e os centavos nao foram arredondados.
-  //
-  // ZERO DUPLICIDADE. Chave composta (titulo + parcela + fornecedor + valor +
-  // data de pagamento + banco): nenhuma repeticao entre os 202. Ha 3 pares
-  // (fornecedor, valor) repetidos, que NAO sao duplicidade — titulo, parcela
-  // ou data diferem. Contra o corte 03-06/nov nao ha interseccao possivel:
-  // janelas de datas disjuntas.
-  //
-  // SEM FOLHA DE PAGAMENTO NESTA JANELA. "Folha Pagamento" aparece com apenas
-  // R$ 1.209,13, contra R$ 630.200,86 no corte anterior: a folha de novembro
-  // saiu em 06/11 e ja esta em 03-06nov. Por isso este corte tem 202
-  // pagamentos (54 mais) e um valor MENOR que o anterior. Nao e queda de
-  // despesa — e calendario. Nada foi somado duas vezes.
-  //
-  // CONTAS PRESERVADAS COMO NA FONTE, sem reclassificar: BANRISUL, INDICES
-  // CONS, PROJETO OLIM, Caixa Sogipa e PATROCINIO A. Os R$ 387.379,95 da
-  // conta INDICES CONS sao vinculados a obras e NAO sao despesa operacional:
-  // esta base e de REALIZADO e nao se soma ao Fluxo de Caixa, ao Resumo de
-  // Necessidades nem ao cronograma dos Indices, que ja os refletem.
-  //
-  // LGPD: 69 fornecedores pessoa fisica foram convertidos em iniciais com o
-  // sufixo "(pessoa fisica)". Nenhum deles entra no top-15 por valor.
-  //
-  // ⚠️ ACHADO 1 — O SALAO PANORAMICO DE R$ 338.800,00 FOI PAGO EM 11/11/2026,
-  // pela conta INDICES CONS (titulo 1/1, CL Solucoes em Engenharia). Isto
-  // CONFIRMA, com documento de realizado, a divergencia que o v388 registrou
-  // como pendente: a serie diaria da Relacao de Necessidades continua
-  // projetando R$ 338.800 de saida dos Indices em 10/12, o mesmo valor, ja
-  // pago. A hipotese de dupla contagem deixa de ser ponto cego.
-  //
-  // ⚠️ ACHADO 2 — QUATRO PAGAMENTOS PELA CONTA DOS INDICES EM 13/11 que nao
-  // constam de cronograma de obras nenhum, somando R$ 17.043,20:
-  //   R$ 7.493,20  R.N.C. (pessoa fisica), titulo 69848959
-  //   R$ 5.700,00  P C Pascual e Cia Ltda
-  //   R$ 2.500,00  Fabricio Servicos de Divulgacao de Eventos
-  //   R$ 1.350,00  Suporte Fisioterapia Comercio e Prestacao
-  // Divulgacao de eventos e fisioterapia nao tem natureza evidente de obra.
-  // NAO afirmo irregularidade: pode ser rateio, classificacao contabil ou
-  // servico vinculado a obra. Os tres primeiros pagamentos da conta no periodo
-  // casam ao centavo com o cronograma (GALBO 20.298,25 em 09/11, Cesar V da
-  // Luz 11.238,50 em 10/11, CL Solucoes 338.800,00 em 11/11); estes quatro
-  // nao casam com nada. PENDENTE DE VALIDACAO da Controladoria.
-  //
-  // NAO IMPORTADO DE PROPOSITO: a planilha traz outras duas abas, "DEZEMBRO
-  // 2025" (764 pagamentos, R$ 6.285.983,81) e "01-21 JAN" (436 pagamentos,
-  // R$ 2.833.032,87), com layout de colunas diferente. Nenhuma das duas entra:
-  // dez/2025 esta fora da serie do painel, e janeiro/2026 JA ESTA COMPLETO na
-  // base mensal (PAGAMENTOS_MESES.jan2026 = 640 pagamentos, R$ 4.292.651,46) —
-  // a aba cobre so 01 a 21/01 e seria subconjunto representado duas vezes.
-  // Preservadas sem alteracao; so lemos a aba do periodo.
-  '09-13nov': {label:'09 a 13/11/2026', qtd:202, total:1054196.41, maiorQtd:34, maiorTotal:832913.67, menorQtd:168, menorTotal:221282.74,
-    dias:[{data:"09/11/2026",qtd:42,total:138780.20},{data:"10/11/2026",qtd:41,total:216281.03},{data:"11/11/2026",qtd:15,total:354225.21},{data:"12/11/2026",qtd:27,total:110791.56},{data:"13/11/2026",qtd:77,total:234118.41}],
-    top:[{nome:"Cl Solucoes Em Engenharia Ltda",qtd:1,valor:338800,pct:32.14},{nome:"Unimed Porto Alegre",qtd:1,valor:100353.72,pct:9.52},{nome:"Departamento Municipal De Agua E Esgotos",qtd:6,valor:83097.93,pct:7.88},{nome:"Capitale Energia Comercializadora Ltda.",qtd:1,valor:35937.65,pct:3.41},{nome:"3S Solucoes Em Servicos E Seguranca Ltda",qtd:1,valor:30084.78,pct:2.85},{nome:"Galbo Engenharia Ltda - Epp",qtd:1,valor:20298.25,pct:1.93},{nome:"Comite Brasileiro De Clubes",qtd:1,valor:17842.50,pct:1.69},{nome:"Postura Fitness Ltda",qtd:1,valor:17500.98,pct:1.66},{nome:"Soji Centro De Capacitacao De Idiomas Ltda",qtd:1,valor:15470.74,pct:1.47},{nome:"Minuzzi Faccin E Simon Sociedade De Advogados",qtd:2,valor:13812.05,pct:1.31},{nome:"Jb Esporte E Marketing Ltda",qtd:1,valor:13471.79,pct:1.28},{nome:"Beckenkamp Vestuario Ltda",qtd:2,valor:13020.61,pct:1.24},{nome:"Stv Seguranca Tecnologia E Vigilancia",qtd:1,valor:12828.74,pct:1.22},{nome:"Mercadopago.com Representacoes Ltda.",qtd:14,valor:12682.97,pct:1.20},{nome:"Cesar V Da Luz & Melero Cia Ltda",qtd:1,valor:11238.50,pct:1.07}],
-    bancos:[{nome:"BANRISUL",qtd:138,total:522861.48},{nome:"ÍNDICES CONS",qtd:7,total:387379.95},{nome:"PROJETO OLIM",qtd:44,total:132500},{nome:"Caixa Sogipa",qtd:11,total:5751.09},{nome:"PATROCÍNIO A",qtd:2,total:5703.89}]},
-  // ── CARGA 26/11/2026 · "RELATORIO PAGAMENTOS - 16.11.26 a 19.11.26.xlsx",
-  // aba "16.11 - 19.11" (a unica lida; as abas "DEZEMBRO 2025" e "01-21 JAN"
-  // NAO foram importadas de novo). 154 lancamentos por DATA DE PAGAMENTO,
-  // de 16 a 19/11/2026. Encostado no corte anterior (09 a 13/11): 14 e 15/11
-  // sao sabado e domingo, entao nao ha lacuna nem sobreposicao.
-  // Conferencia contra os totais da Controladoria: 154 / R$ 1.374.054,17;
-  // >= R$ 5.000 => 35 / R$ 1.218.458,13 (88,68%); < R$ 5.000 => 119 /
-  // R$ 155.596,04 (11,32%). Todos bateram exatamente, inclusive os 4 dias.
-  // 19/11 concentra 73,8% do valor por causa de 2 guias da Receita Federal
-  // (R$ 535.725,82) e da folha (R$ 134.354,91) caindo no mesmo dia.
-  '16-19nov': {label:'16 a 19/11/2026', qtd:154, total:1374054.17, maiorQtd:35, maiorTotal:1218458.13, menorQtd:119, menorTotal:155596.04,
-    dias:[{data:"16/11/2026",qtd:57,total:226697.53},{data:"17/11/2026",qtd:7,total:19844.80},{data:"18/11/2026",qtd:31,total:113553.10},{data:"19/11/2026",qtd:59,total:1013958.74}],
-    top:[{nome:"Secretaria Da Receita Federal",qtd:2,valor:535725.82,pct:38.99},{nome:"Folha Pagamento",qtd:4,valor:147236.83,pct:10.72},{nome:"Caixa Economica Federal",qtd:3,valor:134540.56,pct:9.79},{nome:"Vitale Restaurantes Empresariais Ltda",qtd:3,valor:60955.49,pct:4.44},{nome:"Companhia Estadual De Distribuição De Energi",qtd:2,valor:59023.36,pct:4.30},{nome:"R.D.C.F. (pessoa física)",qtd:1,valor:28996.12,pct:2.11},{nome:"Percorrer Atividades Fisicas Ltda-Me",qtd:2,valor:27492.82,pct:2.00},{nome:"3S Seguranca E Vigilancia Ltda",qtd:2,valor:26120.88,pct:1.90},{nome:"Lobl Cenografia Ltda",qtd:1,valor:19000.00,pct:1.38},{nome:"Drogaria Benjamin",qtd:1,valor:17718.01,pct:1.29},{nome:"A.D.G. (pessoa física)",qtd:1,valor:17419.44,pct:1.27},{nome:"R.N.D.C. (pessoa física)",qtd:6,valor:16421.98,pct:1.20},{nome:"M.R.C.B. (pessoa física)",qtd:1,valor:13860.00,pct:1.01},{nome:"Dullius & Cia Ltda- Me",qtd:1,valor:12399.65,pct:0.90},{nome:"Copapel Comercio E Repres De Papel Ltda",qtd:3,valor:10273.07,pct:0.75}],
-    bancos:[{nome:"BANRISUL",qtd:128,total:1263418.14},{nome:"PROJETO OLIM",qtd:9,total:46127.12},{nome:"PATROCÍNIO A",qtd:6,total:33711.35},{nome:"Caixa Sogipa",qtd:9,total:18318.58},{nome:"ÍNDICES CONS",qtd:1,total:6778.98},{nome:"ALTO RENDIME",qtd:1,total:5700.00}]},
-  // ── 23 a 27/11/2026 · 128 lancamentos · R$ 579.159,57 ──────────────────
-  // Importado da aba "23.11 - 27.11" do relatorio da Controladoria, linha a
-  // linha: data da coluna J (pagamento) e valor da coluna M (valor pago). As
-  // linhas de TOTAL GERAL e do quadro resumo ficaram de fora. Sexta 20/11 e
-  // feriado, entao o corte encosta no anterior (16 a 19/11) sem lacuna.
-  // Faixas conferidas contra o resumo: >= R$ 5.000 sao 19 lancamentos e
-  // R$ 443.375,30 (76,55%); abaixo disso, 109 e R$ 135.784,27 (23,45%).
-  // Um fornecedor pessoa fisica aparece entre os 15 maiores e entra por
-  // iniciais, como manda a regra de privacidade do painel.
-  '23-27nov': {label:'23 a 27/11/2026', qtd:128, total:579159.57, maiorQtd:19, maiorTotal:443375.30, menorQtd:109, menorTotal:135784.27,
-    dias:[{data:"23/11/2026",qtd:29,total:76599.00},{data:"24/11/2026",qtd:22,total:65426.16},{data:"25/11/2026",qtd:31,total:154981.32},{data:"26/11/2026",qtd:14,total:116992.23},{data:"27/11/2026",qtd:32,total:165160.86}],
-    top:[{nome:"Folha Pagamento",qtd:8,valor:108240.32,pct:18.69},{nome:"Caixa Economica Federal",qtd:3,valor:79545.78,pct:13.73},{nome:"Cia De Gas Do Estado Do Rs Sulgas",qtd:1,valor:73720.59,pct:12.73},{nome:"MTX Solutions - Lic011 Ltda",qtd:1,valor:45342.83,pct:7.83},{nome:"VT Solucoes Administracao E Servicos Ltda",qtd:2,valor:44961.40,pct:7.76},{nome:"3S Seguranca E Vigilancia Ltda",qtd:2,valor:32890.09,pct:5.68},{nome:"L.A.D.S. (pessoa física)",qtd:2,valor:23019.86,pct:3.97},{nome:"Teletex Sul Tecnologia E Automacao Ltda",qtd:2,valor:12755.68,pct:2.20},{nome:"Bass Comercio De Atacado De Guarda Chuvas L",qtd:1,valor:10850.00,pct:1.87},{nome:"Hyplas Ind Quimica Ltda",qtd:3,valor:7750.00,pct:1.34},{nome:"Escritorio Central De Distribuição E Arrecada",qtd:3,valor:7359.17,pct:1.27},{nome:"Deposito Dos Copos Ltda",qtd:1,valor:6666.68,pct:1.15},{nome:"Service Fitness Manut De Equipamentos E Com L",qtd:2,valor:6273.11,pct:1.08},{nome:"D & C Construcoes Ltda",qtd:1,valor:6171.00,pct:1.07},{nome:"M.M. Artigos De Limpeza Ltda",qtd:1,valor:6150.00,pct:1.06}],
-    bancos:[{nome:"BANRISUL",qtd:121,total:524942.15},{nome:"ÍNDICES CONS",qtd:2,total:46276.90},{nome:"PROJETO OLIM",qtd:1,total:3888.89},{nome:"PATROCÍNIO A",qtd:2,total:3672.63},{nome:"Caixa Sogipa",qtd:2,total:379.00}]},
+  '03-06nov': {label:'03 a 06/11/2026', qtd:151, total:1211125.61, maiorQtd:24, maiorTotal:1049881.88, menorQtd:127, menorTotal:161243.73,
+    dias:[{data:"03/11/2026",qtd:46,total:225942.45},{data:"04/11/2026",qtd:19,total:63870.53},{data:"05/11/2026",qtd:36,total:102936.33},{data:"06/11/2026",qtd:50,total:818376.30}],
+    top:[{nome:"Folha Pagamento", qtd:16, valor:635608.78, pct:52.48},
+          {nome:"Gba Brasil Administracao de Pessoas Ltda", qtd:1, valor:162739.80, pct:13.44},
+          {nome:"Santori Comercio De Moveis Eireli", qtd:1, valor:85495.00, pct:7.06},
+          {nome:"Wtec Moveis e Equipamentos Tecnicos Ltda", qtd:1, valor:30516.96, pct:2.52},
+          {nome:"5 Continentes Viagens e Assessoria LTDA", qtd:4, valor:26343.43, pct:2.18},
+          {nome:"M.A.G.F. (pessoa física)", qtd:2, valor:24715.76, pct:2.04},
+          {nome:"3S Seguranca E Vigilancia Ltda", qtd:1, valor:16849.13, pct:1.39},
+          {nome:"Centro de Integração Empresa Escola", qtd:1, valor:16125.67, pct:1.33},
+          {nome:"Mercadopago.com Representacoes Ltda.", qtd:7, valor:13082.05, pct:1.08},
+          {nome:"Teletex Sul Tecnologia E Automacao Ltda", qtd:1, valor:12500.00, pct:1.03},
+          {nome:"Contabilizi Consultoria Ltda", qtd:2, valor:11881.60, pct:0.98},
+          {nome:"H.D.O.A. (pessoa física)", qtd:1, valor:10889.77, pct:0.90},
+          {nome:"Beckenkamp Vestuario Ltda", qtd:1, valor:10208.02, pct:0.84},
+          {nome:"Fabricio Serviços De Divulgação De Eventos Ei", qtd:1, valor:8603.60, pct:0.71},
+          {nome:"Mogi & Mogi Consultorias, Treinamentos E Proj", qtd:1, valor:7967.48, pct:0.66}],
+    bancos:[{nome:"BANRISUL", qtd:136, total:930782.86},
+             {nome:"ÍNDICES CONS", qtd:5, total:141397.72},
+             {nome:"PROJETO OLIM", qtd:2, total:61894.33},
+             {nome:"CBC EDIT 11 R", qtd:1, total:50082.48},
+             {nome:"PATROCÍNIO A", qtd:2, total:13371.60},
+             {nome:"ALTO RENDIME", qtd:1, total:7500.00},
+             {nome:"PROJ SOGIPA", qtd:1, total:4500.00},
+             {nome:"Caixa Sogipa", qtd:3, total:1596.62}]},
+  '09-13nov': {label:'09 a 13/11/2026', qtd:219, total:1062178.07, maiorQtd:36, maiorTotal:821260.12, menorQtd:183, menorTotal:240917.95,
+    dias:[{data:"09/11/2026",qtd:43,total:138935.52},{data:"10/11/2026",qtd:46,total:216281.03},{data:"11/11/2026",qtd:15,total:354225.21},{data:"12/11/2026",qtd:31,total:121298.64},{data:"13/11/2026",qtd:84,total:231437.67}],
+    top:[{nome:"Cl Solucoes Em Engenharia Ltda", qtd:1, valor:338800.00, pct:31.90},
+          {nome:"Unimed Porto Alegre Soc. Coop. de Trabalho M", qtd:6, valor:100353.72, pct:9.45},
+          {nome:"Departamento Municipal de Agua e Esgotos", qtd:6, valor:83097.93, pct:7.82},
+          {nome:"Capitale Energia Comercializadora Ltda.", qtd:1, valor:35937.65, pct:3.38},
+          {nome:"3S Seguranca E Vigilancia Ltda", qtd:1, valor:30084.78, pct:2.83},
+          {nome:"Galbo Engenharia Ltda - Epp", qtd:1, valor:20298.25, pct:1.91},
+          {nome:"Comite Brasileiro de Clubes", qtd:1, valor:17842.50, pct:1.68},
+          {nome:"Postura Fitness Ltda", qtd:1, valor:17500.98, pct:1.65},
+          {nome:"Mercadopago.com Representacoes Ltda.", qtd:23, valor:15857.55, pct:1.49},
+          {nome:"Soji Centro de Capacitacao de Idiomas Ltda", qtd:1, valor:15470.74, pct:1.46},
+          {nome:"Minuzzi Faccin e Simon Sociedade de Advogados", qtd:2, valor:13812.05, pct:1.30},
+          {nome:"Jb Esporte E Marketing Ltda", qtd:1, valor:13471.79, pct:1.27},
+          {nome:"Beckenkamp Vestuario Ltda", qtd:2, valor:13020.61, pct:1.23},
+          {nome:"Stv Seguranca Tecnologia E Vigilancia", qtd:1, valor:12828.74, pct:1.21},
+          {nome:"Cesar V da Luz & Melero Cia Ltda", qtd:1, valor:11238.50, pct:1.06}],
+    bancos:[{nome:"BANRISUL", qtd:143, total:522861.48},
+             {nome:"ÍNDICES CONS", qtd:6, total:381679.95},
+             {nome:"PROJETO OLIM", qtd:44, total:132500.00},
+             {nome:"Caixa Sogipa", qtd:24, total:19432.75},
+             {nome:"PATROCÍNIO A", qtd:2, total:5703.89}]},
+  '16-19nov': {label:'16 a 19/11/2026', qtd:158, total:1377102.14, maiorQtd:34, maiorTotal:1213458.13, menorQtd:124, menorTotal:163644.01,
+    dias:[{data:"16/11/2026",qtd:58,total:227133.21},{data:"17/11/2026",qtd:7,total:19844.80},{data:"18/11/2026",qtd:31,total:113553.10},{data:"19/11/2026",qtd:62,total:1016571.03}],
+    top:[{nome:"Secretaria da Receita Federal", qtd:2, valor:535725.82, pct:38.90},
+          {nome:"Folha Pagamento", qtd:5, valor:148293.38, pct:10.77},
+          {nome:"Caixa Economica Federal", qtd:3, valor:134540.56, pct:9.77},
+          {nome:"Vitale Restaurantes Empresariais Ltda", qtd:3, valor:60955.49, pct:4.43},
+          {nome:"Companhia Estadual de Distribuição de Energi", qtd:2, valor:59023.36, pct:4.29},
+          {nome:"R.D.C.F. (pessoa física)", qtd:1, valor:28996.12, pct:2.11},
+          {nome:"Percorrer Atividades Fisicas Ltda-me", qtd:2, valor:27492.82, pct:2.00},
+          {nome:"3S Seguranca E Vigilancia Ltda", qtd:2, valor:26120.88, pct:1.90},
+          {nome:"Lobl Cenografia Ltda", qtd:1, valor:19000.00, pct:1.38},
+          {nome:"Drogaria Benjamin", qtd:1, valor:17718.01, pct:1.29},
+          {nome:"A.D.G. (pessoa física)", qtd:1, valor:17419.44, pct:1.26},
+          {nome:"R.N.D.C. (pessoa física)", qtd:6, valor:16421.98, pct:1.19},
+          {nome:"M.R.C.B. (pessoa física)", qtd:1, valor:13860.00, pct:1.01},
+          {nome:"Dullius & Cia Ltda- Me", qtd:1, valor:12399.65, pct:0.90},
+          {nome:"Copapel Comercio E Repres De Papel Ltda", qtd:3, valor:10273.07, pct:0.75}],
+    bancos:[{nome:"BANRISUL", qtd:129, total:1264474.69},
+             {nome:"PROJETO OLIM", qtd:9, total:46127.12},
+             {nome:"PATROCÍNIO A", qtd:6, total:33711.35},
+             {nome:"Caixa Sogipa", qtd:12, total:20310.00},
+             {nome:"ÍNDICES CONS", qtd:1, total:6778.98},
+             {nome:"ALTO RENDIME", qtd:1, total:5700.00}]},
+  '23-27nov': {label:'23 a 27/11/2026', qtd:130, total:579470.34, maiorQtd:18, maiorTotal:438375.30, menorQtd:112, menorTotal:141095.04,
+    dias:[{data:"23/11/2026",qtd:29,total:76599.00},{data:"24/11/2026",qtd:22,total:65426.16},{data:"25/11/2026",qtd:31,total:154981.32},{data:"26/11/2026",qtd:15,total:117034.63},{data:"27/11/2026",qtd:33,total:165429.23}],
+    top:[{nome:"Folha Pagamento", qtd:8, valor:108240.32, pct:18.68},
+          {nome:"Caixa Economica Federal", qtd:3, valor:79545.78, pct:13.73},
+          {nome:"Cia de Gas do Estado do RS Sulgas", qtd:1, valor:73720.59, pct:12.72},
+          {nome:"Mtx Solutions - Lic011 Ltda", qtd:1, valor:45342.83, pct:7.82},
+          {nome:"Vt Solucoes Administracao E Servicos Ltda", qtd:2, valor:44961.40, pct:7.76},
+          {nome:"3S Seguranca E Vigilancia Ltda", qtd:2, valor:32890.09, pct:5.68},
+          {nome:"L.D.S. (pessoa física)", qtd:2, valor:23019.86, pct:3.97},
+          {nome:"Teletex Sul Tecnologia E Automacao Ltda", qtd:2, valor:12755.68, pct:2.20},
+          {nome:"Bass Comercio De Atacado De Guarda Chuvas L", qtd:1, valor:10850.00, pct:1.87},
+          {nome:"Hyplas Ind Quimica Ltda", qtd:3, valor:7750.00, pct:1.34},
+          {nome:"Escritorio Central De Distribuição E Arrecada", qtd:3, valor:7359.17, pct:1.27},
+          {nome:"Deposito Dos Copos Ltda", qtd:1, valor:6666.68, pct:1.15},
+          {nome:"Service Fitness Manut De Equipamentos E Com L", qtd:2, valor:6273.11, pct:1.08},
+          {nome:"D & C Construcoes Ltda", qtd:1, valor:6171.00, pct:1.06},
+          {nome:"M.M. Artigos De Limpeza Ltda", qtd:1, valor:6150.00, pct:1.06}],
+    bancos:[{nome:"BANRISUL", qtd:121, total:524942.15},
+             {nome:"ÍNDICES CONS", qtd:2, total:46276.90},
+             {nome:"PROJETO OLIM", qtd:1, total:3888.89},
+             {nome:"PATROCÍNIO A", qtd:2, total:3672.63},
+             {nome:"Caixa Sogipa", qtd:4, total:689.77}]},
+  '30nov': {label:'30/11/2026', qtd:40, total:529821.27, maiorQtd:8, maiorTotal:478228.07, menorQtd:32, menorTotal:51593.20,
+    dias:[{data:"30/11/2026",qtd:40,total:529821.27}],
+    top:[{nome:"Folha Pagamento", qtd:6, valor:411803.61, pct:77.73},
+          {nome:"Vitale Restaurantes Empresariais Ltda", qtd:2, valor:46017.80, pct:8.69},
+          {nome:"Eduardo Almeida Ltda", qtd:1, valor:13139.00, pct:2.48},
+          {nome:"Bass Comercio De Atacado De Guarda Chuvas L", qtd:1, valor:7250.00, pct:1.37},
+          {nome:"E.M. (pessoa física)", qtd:1, valor:6950.00, pct:1.31},
+          {nome:"N.F. (pessoa física)", qtd:1, valor:4950.00, pct:0.93},
+          {nome:"Associação de Voleibol do Rio Grande do Sul", qtd:1, valor:4210.00, pct:0.79},
+          {nome:"R.N.D.C. (pessoa física)", qtd:1, valor:3900.00, pct:0.74},
+          {nome:"R.D.S.F. (pessoa física)", qtd:2, valor:3524.10, pct:0.67},
+          {nome:"Cadore Academia De Atividades Fisicas Ltda.", qtd:1, valor:3400.00, pct:0.64},
+          {nome:"Ak&Mv Servicos De Psicologia Ltda", qtd:1, valor:3360.00, pct:0.63},
+          {nome:"T.M.S. (pessoa física)", qtd:1, valor:3280.00, pct:0.62},
+          {nome:"P.D.A.C. (pessoa física)", qtd:1, valor:3050.00, pct:0.58},
+          {nome:"V.C. (pessoa física)", qtd:1, valor:2800.00, pct:0.53},
+          {nome:"Engincendio Comercio de Extintores Ltda", qtd:1, valor:1581.00, pct:0.30}],
+    bancos:[{nome:"BANRISUL", qtd:33, total:469949.61},
+             {nome:"PROJETO OLIM", qtd:1, total:27842.66},
+             {nome:"PROJ SOGIPA", qtd:4, total:14990.00},
+             {nome:"ÍNDICES CONS", qtd:1, total:13139.00},
+             {nome:"PATROCÍNIO A", qtd:1, total:3900.00}]},
+  '01-04dez': {label:'01 a 04/12/2026', qtd:116, total:994406.87, maiorQtd:16, maiorTotal:879870.61, menorQtd:100, menorTotal:114536.26,
+    dias:[{data:"01/12/2026",qtd:30,total:33763.58},{data:"02/12/2026",qtd:23,total:60051.87},{data:"03/12/2026",qtd:22,total:192495.79},{data:"04/12/2026",qtd:41,total:708095.63}],
+    top:[{nome:"Folha Pagamento", qtd:9, valor:583994.19, pct:58.73},
+          {nome:"Gba Brasil Administracao de Pessoas Ltda", qtd:1, valor:165580.67, pct:16.65},
+          {nome:"Wtec Moveis e Equipamentos Tecnicos Ltda", qtd:1, valor:30516.96, pct:3.07},
+          {nome:"3S Seguranca", qtd:1, valor:27827.64, pct:2.80},
+          {nome:"Centro de Integração Empresa Escola", qtd:1, valor:14635.18, pct:1.47},
+          {nome:"Contabilizi Consultoria Ltda", qtd:1, valor:10071.60, pct:1.01},
+          {nome:"Gf Infraestrutura Ltda", qtd:1, valor:10000.00, pct:1.01},
+          {nome:"Escola Racing Futsal Porto Alegre", qtd:1, valor:8717.22, pct:0.88},
+          {nome:"Fabricio Serviços De Divulgação De Eventos Ei", qtd:1, valor:8603.60, pct:0.87},
+          {nome:"Galbo Engenharia Ltda - Epp", qtd:1, valor:8119.30, pct:0.82},
+          {nome:"Telles Engenharia e Construcoes Ltda", qtd:1, valor:7865.87, pct:0.79},
+          {nome:"Copapel Comercio E Repres De Papel Ltda", qtd:2, valor:7745.59, pct:0.78},
+          {nome:"W.A.Z. (pessoa física)", qtd:1, valor:7500.00, pct:0.75},
+          {nome:"R.N.D.C. (pessoa física)", qtd:1, valor:7392.00, pct:0.74},
+          {nome:"Jj Mix Com.mats.constr.ltda", qtd:7, valor:5012.00, pct:0.50}],
+    bancos:[{nome:"BANRISUL", qtd:105, total:825352.27},
+             {nome:"PROJETO OLIM", qtd:1, total:52719.35},
+             {nome:"CBC EDIT 11 R", qtd:1, total:50082.48},
+             {nome:"ÍNDICES CONS", qtd:3, total:46502.13},
+             {nome:"PATROCÍNIO A", qtd:4, total:11350.64},
+             {nome:"ALTO RENDIME", qtd:1, total:7500.00},
+             {nome:"Caixa Sogipa", qtd:1, total:900.00}]},
 };
 const PERIODOS = [
   {key:'01-05jun',     temDados:{pagamentos:true}, ini:'2026-06-01', fim:'2026-06-05'},
@@ -8361,9 +8469,19 @@ const PERIODOS = [
   // pagamentos passa a ser 19/11/2026. A lacuna de 26 a 30/10 e 02/11
   // CONTINUA aberta e segue sem preenchimento por estimativa.
   {key:'16-19nov',     temDados:{pagamentos:true}, ini:'2026-11-16', fim:'2026-11-19'},
-  // 01/12: entra o corte de 23 a 27/11 e a posicao dos pagamentos passa a
-  // ser 27/11/2026. Sexta 20/11 e feriado, sem lancamento a importar.
-  {key:'23-27nov',     temDados:{pagamentos:true}, ini:'2026-11-23', fim:'2026-11-27', atual:true},
+  // 01/12: entra o corte de 23 a 27/11. Sexta 20/11 e feriado, sem lancamento.
+  {key:'23-27nov',     temDados:{pagamentos:true}, ini:'2026-11-23', fim:'2026-11-27'},
+  // 09/12: o fechamento mensal de novembro ("RELATORIO PAGAMENTOS NOVEMBRO
+  // TOTAL", aba 01.11-30.11) substituiu os quatro cortes semanais acima, que
+  // foram RECALCULADOS sobre a base consolidada — ela traz 6 lancamentos a
+  // mais nas mesmas datas, registrados depois que os relatorios semanais
+  // sairam. 02/11 nao e lacuna: foi feriado de Finados, sem nenhum pagamento.
+  // 30/11 (segunda) nunca tinha sido importado e entra agora como corte
+  // proprio, com 40 lancamentos e R$ 529.821,27.
+  {key:'30nov',        temDados:{pagamentos:true}, ini:'2026-11-30', fim:'2026-11-30'},
+  // "RELATORIO PAGAMENTOS 01.12 - 04.12", aba 01.12-04.12. Dezembro e PARCIAL:
+  // a base alcanca 04/12 e nao representa o mes fechado.
+  {key:'01-04dez',     temDados:{pagamentos:true}, ini:'2026-12-01', fim:'2026-12-04', atual:true},
 ];
 // Janelas de cobertura para as abas que só têm fechamento mensal (Retenção, Vendas, RH, Reingresso)
 const COBERTURA_MES = {
@@ -20897,7 +21015,23 @@ function renderPagamentosMeses(meses){
     txtAviso = `Sem relatório de pagamentos no intervalo selecionado — exibindo o último fechamento disponível (${PAGAMENTOS_MESES[u.key].label}).`;
   }
   const d = agregarPagamentos(lista);
-  if(d.agregado) txtAviso = `Somando <b>${d.agregado} meses</b> de pagamentos. Os percentuais por fornecedor são calculados sobre o total do período.`;
+  if(d.agregado){
+    txtAviso = `Somando <b>${d.agregado} meses</b> de pagamentos. Os percentuais por fornecedor são calculados sobre o total do período.`;
+    // 09/12: com novembro e dezembro na base, OUTUBRO virou um buraco NO MEIO
+    // da serie. O rotulo do periodo mostra so as pontas ("Janeiro a
+    // Dezembro"), o que faria o acumulado parecer completo. Aqui os meses que
+    // faltam sao nomeados, para que ninguem leia o total como o ano inteiro.
+    const falta = [];
+    for(let i = 1; i < lista.length; i++){
+      let a = lista[i-1].ano, m = lista[i-1].mes + 1, g = 0;
+      if(m > 12){ m = 1; a++; }
+      while((a < lista[i].ano || (a === lista[i].ano && m < lista[i].mes)) && g++ < 24){
+        falta.push(FMES_EXT[m] + '/' + a);
+        m++; if(m > 12){ m = 1; a++; }
+      }
+    }
+    if(falta.length) txtAviso += ` <b style="color:var(--gold);">${falta.join(', ')}</b> não ${falta.length===1?'entra':'entram'} nesta soma: o fechamento mensal ${falta.length===1?'desse mês':'desses meses'} não foi enviado pela Controladoria. O total do período <b>não é o acumulado do ano</b>.`;
+  }
   aviso.innerHTML = txtAviso
     ? `<div class="alert-box" style="border-color:var(--gold);"><span>ℹ️</span><div>${txtAviso}</div></div>` : '';
 
