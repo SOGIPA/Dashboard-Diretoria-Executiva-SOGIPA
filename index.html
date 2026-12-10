@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v429 · 09/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v430 · 10/12/2026
      Fluxo de Caixa: novembro FECHADO em 30/11 (oper. +196,8 mil, liquido
      -379,6 mil, saldo 1.071,3 mil) e dezembro ABERTO na posicao 04/12
      (oper. tendencia -297,3 mil, liquido -388,1 mil, saldo 721,2 mil).
@@ -8610,7 +8610,7 @@ function mesKeyParaRetencao(de, ate){
 // isso que a trava prova: a linha unica soma a MESMA quantidade e o MESMO valor
 // que as linhas individuais somavam — a consolidacao nao perdeu nem criou nada.
 const MESES_TRAVADOS_VENDAS = [['set2026','Setembro/2026'], ['out2026','Outubro/2026'],
-                               ['nov2026','Novembro/2026']];
+                               ['nov2026','Novembro/2026'], ['dez2026','Dezembro/2026']];
 function conferirVendasSet(){
   const q = [];
   MESES_TRAVADOS_VENDAS.forEach(([k, rotulo])=>{
@@ -9414,93 +9414,236 @@ const VENDAS_EXTRA_MESES = {
     },
   },
   nov2026: {
-    // ── NOVEMBRO/2026 PARCIAL · posicao de 09/11/2026 ─────────────────────
-    // 13 registros, de 03/11 a 09/11. R$ 6.599,25 — bate no centavo com o
-    // resumo da aba. NAO e fechamento: o mes esta em curso.
+    // ── NOVEMBRO/2026 · MES FECHADO · carga de 10/12/2026 ──────────────────
+    // Fonte: "ENTRADAS REALIZADAS V6.4.9.4", aba "Novembro - 2026".
+    // SUBSTITUI INTEGRALMENTE a posicao de 25/11 (51 vendas, R$ 28.750,00),
+    // que eram apenas os dois totais informados pela gestao. Agora ha
+    // detalhamento nome a nome. NAO se somam as duas posicoes.
     //
-    // NOMENCLATURA FINANCEIRA DIFERENTE DE OUTUBRO, sinalizada e NAO forcada:
-    // a aba de novembro tem UMA unica coluna financeira, chamada
-    // "Contribuicao". Outubro tem DUAS, "Adesao" e "Valor Contribuicao".
-    // O criterio do painel sempre foi o VALOR CONTRIBUICAO, entao os
-    // R$ 6.599,25 entram como contribuicao, que e o que a coluna diz ser.
-    // ADESAO DE NOVEMBRO NAO EXISTE NA FONTE: cada registro traz adesao null,
-    // nao zero e nao copia da contribuicao. Sem dado nao e zero.
+    // CONCILIACAO: a aba declara no topo meta 116 e REAL 116 — e ha
+    // exatamente 116 linhas com data dentro de novembro/2026. Fecha.
     //
-    // AS DUAS PRIMEIRAS LINHAS (F.P.O. e M.A.B., 03/11) sao as vendas que
-    // estavam em outubro na carga de 04/11 e foram reclassificadas. Entram
-    // aqui UMA unica vez — outubro foi reduzido a 83 justamente para elas nao
-    // serem contadas duas vezes. Ver o comentario de out2026.
-    //
-    // CAMPOS EM BRANCO NA ORIGEM, preservados como "Nao informado(a)":
-    // 9 dos 13 registros estao sem canal de venda e 1 sem categoria. Nao foi
-    // atribuido canal nem categoria por semelhanca.
-    //
-    // 25/11: a Central de Vendas informou os totais oficiais do mes em curso —
-    // 51 vendas e R$ 28.750,00 — SEM o detalhamento nome a nome. As 13 linhas
-    // abaixo sao a carga nominal de 09/11 e ficam PRESERVADAS aqui como
-    // registrosParciais: nao foram apagadas nem completadas com registros
-    // inventados para fechar as 51. Enquanto o detalhamento nao chegar,
-    // novembro e um mes declarado por agregado, exatamente como jan2026 — a
-    // chave `registros` esta ausente de proposito. conferirVendasSet() segue
-    // integra e ativa, sem nenhuma alteracao: ela audita apenas os meses que
-    // trazem `registros` (set2026 e out2026 continuam auditados linha a linha).
-    registrosParciais:[
-      {"nome": "F.P.O.", "data": "2026-11-03", "cons": "Nicole", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
-      {"nome": "M.A.B.", "data": "2026-11-03", "cons": "Nicole", "cat": "Universitário", "canal": "Campanha + WhatsApp", "valor": 266, "adesao": null},
-      {"nome": "T.G.A.", "data": "2026-11-04", "cons": "Nicole", "cat": "Teen", "canal": "Campanha + WhatsApp", "valor": 266, "adesao": null},
-      {"nome": "B.Z.", "data": "2026-11-04", "cons": "Nicole", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 699, "adesao": null},
-      {"nome": "I.L.M.", "data": "2026-11-04", "cons": "Nicole", "cat": "Duo", "canal": "Não informado", "valor": 699, "adesao": null},
-      {"nome": "J.P.R.S.", "data": "2026-11-04", "cons": "Nicole", "cat": "Contribuinte Familiar", "canal": "Não informado", "valor": 269.25, "adesao": null},
-      {"nome": "R.R.A.", "data": "2026-11-06", "cons": "Nicole", "cat": "Contribuinte Familiar", "canal": "Não informado", "valor": 501, "adesao": null},
-      {"nome": "L.L.", "data": "2026-11-06", "cons": "Nicole", "cat": "Duo", "canal": "Não informado", "valor": 699, "adesao": null},
-      {"nome": "V.", "data": "2026-11-06", "cons": "Não informada", "cat": "Não informada", "canal": "Não informado", "valor": 699, "adesao": null},
-      {"nome": "R.L.S.", "data": "2026-11-06", "cons": "Nicole", "cat": "Contribuinte Familiar", "canal": "Não informado", "valor": 501, "adesao": null},
-      {"nome": "T.W.V.", "data": "2026-11-09", "cons": "Nicole", "cat": "Plano Single", "canal": "Não informado", "valor": 499, "adesao": null},
-      {"nome": "C.P.M.B.", "data": "2026-11-07", "cons": "Nicole", "cat": "Plano Single", "canal": "Não informado", "valor": 499, "adesao": null},
-      {"nome": "J.V.M.", "data": "2026-11-09", "cons": "Nicole", "cat": "Contribuinte Familiar", "canal": "Não informado", "valor": 501, "adesao": null}
+    // DIVERGENCIAS DA FONTE, REGISTRADAS E NAO COMPENSADAS:
+    // (1) o total do topo (R$ 58.343,25) nao bate com a soma das 116 linhas
+    //     (R$ 56.942,25). A diferenca de R$ 1.401,00 e exatamente 501 + 501 +
+    //     399, as TRES linhas cuja data cai fora de novembro: 18/11/2027,
+    //     26/11/2029 e 28/01/2026. A contagem da aba as exclui, o somatorio
+    //     as inclui. Elas NAO foram importadas em novembro nem em outro mes —
+    //     precisam de correcao de data pela Central de Vendas.
+    // (2) 1 venda de 30/11 nao tem valor na planilha. Fica SEM VALOR, nao
+    //     zero, e por isso o ticket medio divide por 115, nao por 116.
+    // (3) 6 vendas estao sem canal e sem categoria na origem.
+    // (4) a categoria de 2 linhas veio preenchida com "VISITA", que e canal.
+    //     Nao foi adivinhada: ficou sem categoria.
+    // Consultores seguem consolidados como EQUIPE DE VENDAS, criterio ja
+    // validado nos meses anteriores.
+    periodoTag:'Novembro/2026 (fechado)',
+    registros:[
+      {"nome": "F.P.O.", "data": "2026-11-03", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "M.A.B.", "data": "2026-11-03", "cons": "EQUIPE DE VENDAS", "cat": "Universitário", "canal": "Campanha + WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "T.G.A.", "data": "2026-11-04", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Campanha + WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "B.Z.", "data": "2026-11-04", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 699, "adesao": null},
+      {"nome": "I.L.M.", "data": "2026-11-04", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 699, "adesao": null},
+      {"nome": "J.P.R.S.", "data": "2026-11-04", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 269.25, "adesao": null},
+      {"nome": "R.R.A.", "data": "2026-11-06", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "L.L.", "data": "2026-11-06", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 699, "adesao": null},
+      {"nome": "G.T.", "data": "2026-11-06", "cons": "EQUIPE DE VENDAS", "cat": null, "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "R.L.D.S.", "data": "2026-11-06", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "T.W.V.", "data": "2026-11-09", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 499, "adesao": null},
+      {"nome": "C.P.M.D.B.", "data": "2026-11-07", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 499, "adesao": null},
+      {"nome": "J.V.M.", "data": "2026-11-09", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "L.J.C.", "data": "2026-11-10", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 499, "adesao": null},
+      {"nome": "A.S.S.S.", "data": "2026-11-10", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 699, "adesao": null},
+      {"nome": "W.R.H.", "data": "2026-11-11", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Tour", "valor": 699, "adesao": null},
+      {"nome": "G.S.B.", "data": "2026-11-11", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 499, "adesao": null},
+      {"nome": "K.D.R.B.", "data": "2026-11-11", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "M.A.P.", "data": "2026-11-12", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Campanha + WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "G.R.R.", "data": "2026-11-12", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Individual", "canal": "Campanha + WhatsApp", "valor": 359, "adesao": null},
+      {"nome": "S.W.S.", "data": "2026-11-13", "cons": "EQUIPE DE VENDAS", "cat": "Sênior", "canal": "Campanha + WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "A.H.P.", "data": "2026-11-14", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "A.P.P.F.", "data": "2026-11-14", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "H.D.S.J.", "data": "2026-11-14", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "J.R.Q.D.S.", "data": "2026-11-14", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "D.S.R.", "data": "2026-11-17", "cons": "EQUIPE DE VENDAS", "cat": null, "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "L.M.C.", "data": "2026-11-17", "cons": "EQUIPE DE VENDAS", "cat": null, "canal": "Campanha + WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "L.F.", "data": "2026-11-18", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "A.J.D.S.", "data": "2026-11-18", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "R.M.C.S.", "data": "2026-11-18", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "P.B.I.", "data": "2026-11-18", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Individual", "canal": "Campanha + WhatsApp", "valor": 359, "adesao": null},
+      {"nome": "K.M.D.A.", "data": "2026-11-18", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 699, "adesao": null},
+      {"nome": "M.P.V.", "data": "2026-11-18", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Campanha + WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "T.D.O.D.", "data": "2026-11-18", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 699, "adesao": null},
+      {"nome": "T.A.P.", "data": "2026-11-18", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "R.S.A.G.", "data": "2026-11-19", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "M.H.M.", "data": "2026-11-19", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "M.F.P.B.", "data": "2026-11-19", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Visita", "valor": 499, "adesao": null},
+      {"nome": "M.A.D.S.F.", "data": "2026-11-19", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Visita", "valor": 699, "adesao": null},
+      {"nome": "R.N.W.", "data": "2026-11-19", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "R.M.C.", "data": "2026-11-21", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "C.C.B.R.", "data": "2026-11-24", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 399, "adesao": null},
+      {"nome": "M.P.V.", "data": "2026-11-23", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "K.M.D.A.", "data": "2026-11-18", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 699, "adesao": null},
+      {"nome": "V.L.D.S.", "data": "2026-11-19", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Tour", "valor": 501, "adesao": null},
+      {"nome": "A.M.D.R.", "data": "2026-11-19", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Visita", "valor": 501, "adesao": null},
+      {"nome": "G.S.D.L.", "data": "2026-11-20", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Visita", "valor": 501, "adesao": null},
+      {"nome": "M.B.C.", "data": "2026-11-25", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "F.D.R.D.", "data": "2026-11-25", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "T.W.N.M.", "data": "2026-11-25", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "B.T.B.", "data": "2026-11-25", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "WhatsApp", "valor": 399, "adesao": null},
+      {"nome": "C.R.V.F.G.", "data": "2026-11-25", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Visita", "valor": 599, "adesao": null},
+      {"nome": "G.S.D.L.", "data": "2026-11-25", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "G.M.P.", "data": "2026-11-25", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Campanha + WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "G.J.A.M.", "data": "2026-11-25", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "G.C.", "data": "2026-11-25", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "F.L.S.", "data": "2026-11-25", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "A.E.L.", "data": "2026-11-25", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "P.V.", "data": "2026-11-25", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Campanha + WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "R.R.M.", "data": "2026-11-26", "cons": "EQUIPE DE VENDAS", "cat": "Convênio OAB", "canal": "Campanha + WhatsApp", "valor": 375.75, "adesao": null},
+      {"nome": "A.L.V.", "data": "2026-11-26", "cons": "EQUIPE DE VENDAS", "cat": "Convênio Sintrajufe", "canal": "WhatsApp", "valor": 269.25, "adesao": null},
+      {"nome": "T.L.M.", "data": "2026-11-26", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "I.S.S.C.", "data": "2026-11-26", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 399, "adesao": null},
+      {"nome": "C.M.S.", "data": "2026-11-27", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "A.D.S.P.", "data": "2026-11-26", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": null, "valor": 599, "adesao": null},
+      {"nome": "M.R.F.B.", "data": "2026-11-26", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Sócio Atleta", "valor": 501, "adesao": null},
+      {"nome": "A.T.", "data": "2026-11-26", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "F.U.D.C.", "data": "2026-11-26", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Visita", "valor": 599, "adesao": null},
+      {"nome": "L.H.S.Q.", "data": "2026-11-27", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Visita", "valor": 399, "adesao": null},
+      {"nome": "L.C.B.D.O.", "data": "2026-11-27", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "A.B.L.", "data": "2026-11-27", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Visita", "valor": 501, "adesao": null},
+      {"nome": "A.A.M.R.A.", "data": "2026-11-27", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Campanha + WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "J.B.G.", "data": "2026-11-27", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 399, "adesao": null},
+      {"nome": "T.P.", "data": "2026-11-28", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "J.D.S.D.", "data": "2026-11-27", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "D.S.M.", "data": "2026-11-28", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "M.F.", "data": "2026-11-27", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "V.P.D.S.", "data": "2026-11-27", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Sócio Atleta", "valor": 266, "adesao": null},
+      {"nome": "R.N.W.", "data": "2026-11-27", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "D.F.R.", "data": "2026-11-28", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 399, "adesao": null},
+      {"nome": "R.C.Q.", "data": "2026-11-28", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "C.T.", "data": "2026-11-28", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 399, "adesao": null},
+      {"nome": "M.V.W.", "data": "2026-11-28", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "H.M.R.", "data": "2026-11-28", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "M.M.D.S.J.", "data": "2026-11-28", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 399, "adesao": null},
+      {"nome": "L.V.C.", "data": "2026-11-28", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "S.K.D.S.", "data": "2026-11-28", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 399, "adesao": null},
+      {"nome": "G.L.D.S.Z.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "A.L.C.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "E.H.D.R.C.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Sênior", "canal": "WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "D.R.S.A.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 899, "adesao": null},
+      {"nome": "M.P.D.S.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "L.G.S.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "S.M.B.C.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "N.C.J.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Sócio Atleta", "valor": 266, "adesao": null},
+      {"nome": "M.B.D.S.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 399, "adesao": null},
+      {"nome": "E.R.S.F.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": null, "valor": 599, "adesao": null},
+      {"nome": "E.S.J.J.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "R.R.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": null, "canal": null, "valor": 599, "adesao": null},
+      {"nome": "L.B.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 399, "adesao": null},
+      {"nome": "S.D.S.H.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "P.D.D.S.F.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "G.T.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "F.D.S.C.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Campanha + WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "T.D.O.J.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Sócio Atleta", "valor": 501, "adesao": null},
+      {"nome": "H.A.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "K.A.T.P.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Sócio Atleta", "valor": 501, "adesao": null},
+      {"nome": "B.S.G.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "M.A.R.M.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "V.J.M.C.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 399, "adesao": null},
+      {"nome": "R.V.D.A.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "N.S.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Campanha + WhatsApp", "valor": 599, "adesao": null},
+      {"nome": "S.I.M.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Campanha + WhatsApp", "valor": 399, "adesao": null},
+      {"nome": "V.J.D.F.M.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": null, "canal": null, "valor": null, "adesao": null},
+      {"nome": "M.T.D.S.W.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": null, "valor": 501, "adesao": null},
+      {"nome": "R.M.C.S.", "data": "2026-11-30", "cons": "EQUIPE DE VENDAS", "cat": null, "canal": null, "valor": 501, "adesao": null},
     ],
-    periodoTag:'Novembro/2026 (parcial · 01 a 25/11)',
-    // 25/11: a gestao informou os totais oficiais do mes — 51 vendas e
-    // R$ 28.750,00. SUBSTITUI os 13 / R$ 6.599,25 da posicao de 09/11, NAO
-    // soma. Ticket = 28.750,00 / 51 = R$ 563,73, calculado, nao digitado.
-    // DETALHAMENTO INDIVIDUAL NAO VEIO: `registros` segue com as 13 linhas
-    // nominais da carga de 09/11 e as outras 38 vendas entraram apenas no
-    // total. Nada foi inventado — nem nome, nem data, nem canal, nem
-    // categoria, nem rateio do valor. As quebras abaixo ganham um bloco
-    // explicito de "aguardando detalhamento" para somarem 51 sem atribuir
-    // o que a fonte nao informou.
-    associacoesNovas:'51', valorArrecadado:'R$ 28.750,00', ticketMedio:'R$ 563,73',
-    qtdOficialFonte:51, registrosDetalhados:13,
     campanhas:[
-      {nome:'Aguardando detalhamento', qtd:38, cor:'#4a4c68'},
-      {nome:'Não informado', qtd:9, cor:'#b0b0d0'},
-      {nome:'Campanha + WhatsApp', qtd:4, cor:'#3d7bff'},
-    ],
-    consultores:[
-      {nome:'EQUIPE DE VENDAS', qtd:51, valor:28750.00},
+      {nome:'Campanha + WhatsApp', qtd:84, cor:'#3d7bff'},
+      {nome:'WhatsApp', qtd:11, cor:'#00e5a0'},
+      {nome:'Visita', qtd:8, cor:'#f2b705'},
+      {nome:'Sócio Atleta', qtd:5, cor:'#a855f7'},
+      {nome:'Tour', qtd:2, cor:'#06b6d4'},
+      // 6 vendas sem canal na origem. Entram como balde proprio para que a
+      // quebra some os 116 — ausencia de informacao nao e um canal.
+      {nome:'Sem informação na fonte', qtd:6, cor:'#b0b0d0'},
     ],
     categorias:[
-      {nome:'Aguardando detalhamento', qtd:38}, {nome:'Contribuinte Familiar', qtd:5},
-      {nome:'Duo', qtd:3}, {nome:'Plano Single', qtd:2},
-      {nome:'Universitário', qtd:1}, {nome:'Teen', qtd:1}, {nome:'Não informada', qtd:1},
+      {nome:'Contribuinte Familiar', qtd:40},
+      {nome:'Duo', qtd:38},
+      {nome:'Plano Single', qtd:17},
+      {nome:'Teen', qtd:8},
+      {nome:'Contribuinte Individual', qtd:2},
+      {nome:'Sênior', qtd:2},
+      {nome:'Universitário', qtd:1},
+      {nome:'Convênio OAB', qtd:1},
+      {nome:'Convênio Sintrajufe', qtd:1},
+      // 6 sem categoria: 4 em branco e 2 preenchidas com "VISITA", que e
+      // canal, nao categoria. Nao foram adivinhadas.
+      {nome:'Sem informação na fonte', qtd:6},
     ],
-    alerta: '<b style="color:var(--gold);">Posição de novembro — 51 vendas e R$ 28.750,00.</b> Totais informados pela gestão em 25/11, com ticket médio calculado de <b>R$ 563,73</b> (28.750,00 ÷ 51). <b>Não é fechamento do mês.</b> Frente à meta de <b>116</b>, o atingimento está em <b>44,0%</b>, com <b>65 vendas a fazer</b> no restante do mês, e 79 para o desafio de 130. <b style="color:var(--gold);">Detalhamento individual não veio:</b> a fonte informou apenas os dois totais. As 13 vendas nominais da carga de 09/11 seguem detalhadas por canal, consultor e categoria; as outras <b>38 aparecem como "aguardando detalhamento"</b> nas quebras, sem atribuição de canal, categoria ou rateio de valor. <b style="color:var(--gold);">Nomenclatura:</b> o valor entrou como contribuição, que é o critério do painel; adesão de novembro não existe na fonte e segue em branco, não como zero.',
+    // Ticket pelo criterio do painel: valor / quantidade (56.942,25 / 116).
+    // A venda de 30/11 sem valor segue no denominador, como nos demais meses
+    // — o ticket das 115 com valor e R$ 495,15.
+    associacoesNovas:'116', valorArrecadado:'R$ 56.942,25', ticketMedio:'R$ 490,88',
+    consultores:[
+      {nome:'EQUIPE DE VENDAS', qtd:116, valor:56942.25},
+    ],
+    alerta: '<b style="color:var(--green);">Novembro fechou com 116 associações novas</b> e <b>R$ 56.942,25</b> de valor contribuição, ticket médio de <b>R$ 490,88</b>. <b style="color:var(--green);">É o melhor mês do ano em volume</b>, 33 acima das 83 de outubro. A posição anterior, de 25/11, registrava 51 vendas — o detalhamento nome a nome chegou agora e substituiu os totais. <b>Duo saltou de 13 para 38 vendas</b> e quase empata com Contribuinte Familiar (40): juntas são 78 das 116. Na origem, <b>Campanha + WhatsApp responde por 84</b> (72%), concentração bem maior que a de outubro (49%) — o mês está fortemente apoiado em um único canal. <b style="color:var(--red);">Atenção antes de comemorar a meta:</b> a planilha traz <b>a mesma venda lançada duas vezes</b> (mesma pessoa, mesma matrícula, mesma data e mesmo valor, em duas linhas). O painel preservou as 116 que a própria aba declara, mas <b>se a duplicidade se confirmar, novembro é 115 e a meta de 116 não foi batida por 1 venda</b>. Pende conferência da Central de Vendas. <b style="color:var(--gold);">Outras ressalvas da fonte:</b> 1 venda de 30/11 veio sem valor (o ticket das 115 com valor é R$ 495,15); 6 vendas estão sem canal e sem categoria; e 3 linhas têm data fora de novembro (18/11/2027, 26/11/2029 e 28/01/2026) — não foram contadas no mês, mas o somatório da própria aba as inclui, o que explica a diferença de R$ 1.401,00 para os R$ 58.343,25 declarados no topo.',
     metas:{
-      // A aba de vendas declara meta 116, realizado 51 e desafio 130.
-      // REINGRESSO — fechamento de 01 a 30/11/2026 informado pela Secretaria
-      // Administrativa: meta 111, realizado 117 (105,41%), R$ 99.270,79.
-      // Estes campos REPETEM o que esta em REINGRESSO_HISTORICO; os dois
-      // lugares foram atualizados na mesma carga.
-      vendas:{orcado:116, real:51}, reingressos:{orcado:111, real:117},
-      totalVR:{orcado:227, real:168}, desafioVenda:130, desafioReingresso:null,
-      // total.orcado = desafioVenda + desafioReingresso, mesma convencao de
-      // setembro e outubro; o desafio de reingresso nao veio na fonte.
-      total:{orcado:130, real:168, gap:38},
-      // So contribuicao: a fonte de novembro nao tem coluna de adesao.
-      // taxaReingresso recebe o valor do reingresso, como em ago/set/out.
-      taxaAdesao:28750.00, taxaReingresso:99270.79, taxaTotal:128020.79,
+      vendas:{orcado:116, real:116}, reingressos:{orcado:111, real:117},
+      totalVR:{orcado:116, real:233}, desafioVenda:130, desafioReingresso:null,
+      total:{orcado:130, real:233, gap:103},
+      // taxaAdesao = VALOR CONTRIBUICAO somado linha a linha (R$ 56.942,25),
+      // NAO os R$ 58.343,25 do topo da aba — ver divergencia (1).
+      taxaAdesao:56942.25, taxaReingresso:99270.79, taxaTotal:156213.04,
     },
   },
+  dez2026: {
+    // ── DEZEMBRO/2026 · PARCIAL ate 08/12 · carga de 10/12/2026 ────────────
+    // Fonte: "ENTRADAS REALIZADAS V6.4.9.4", aba "Dezembro - 2026".
+    // 12 vendas de 02 a 08/12, todas com nome, data, valor, consultor,
+    // categoria e canal. Soma R$ 4.707,75, que bate NO CENTAVO com o total
+    // declarado no topo da aba e com o REAL de 12.
+    // As linhas numeradas de 13 em diante estao inteiramente vazias e NAO
+    // foram contadas — numero de linha nao e prova de venda.
+    // REINGRESSOS de dezembro NAO constam na aba: ficam null, nao zero.
+    periodoTag:'Dezembro/2026 (parcial · 01 a 08/12)',
+    parcial: true,
+    registros:[
+      {"nome": "I.O.G.C.", "data": "2026-12-03", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Visita", "valor": 266, "adesao": null},
+      {"nome": "A.P.S.D.G.", "data": "2026-12-03", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Visita", "valor": 266, "adesao": null},
+      {"nome": "H.L.D.S.K.", "data": "2026-12-02", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Visita", "valor": 266, "adesao": null},
+      {"nome": "M.C.B.G.", "data": "2026-12-04", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Visita", "valor": 266, "adesao": null},
+      {"nome": "F.P.", "data": "2026-12-04", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Visita", "valor": 501, "adesao": null},
+      {"nome": "A.S.D.M.S.", "data": "2026-12-04", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Visita", "valor": 266, "adesao": null},
+      {"nome": "L.D.S.M.", "data": "2026-12-05", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Visita", "valor": 501, "adesao": null},
+      {"nome": "R.F.D.S.", "data": "2026-12-08", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Visita", "valor": 501, "adesao": null},
+      {"nome": "R.S.M.D.S.", "data": "2026-12-08", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "C.P.", "data": "2026-12-08", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "WhatsApp", "valor": 499, "adesao": null},
+      {"nome": "M.L.E.", "data": "2026-12-08", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Visita", "valor": 375.75, "adesao": null},
+      {"nome": "P.D.S.N.", "data": "2026-12-08", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Visita", "valor": 499, "adesao": null},
+    ],
+    campanhas:[
+      {nome:'Visita', qtd:10, cor:'#3d7bff'},
+      {nome:'WhatsApp', qtd:2, cor:'#00e5a0'},
+    ],
+    categorias:[
+      {nome:'Teen', qtd:5},
+      {nome:'Contribuinte Familiar', qtd:5},
+      {nome:'Plano Single', qtd:2},
+    ],
+    associacoesNovas:'12', valorArrecadado:'R$ 4.707,75', ticketMedio:'R$ 392,31',
+    consultores:[
+      {nome:'EQUIPE DE VENDAS', qtd:12, valor:4707.75},
+    ],
+    alerta: '<b style="color:var(--gold);">Dezembro em andamento — posição de 08/12.</b> <b>12 associações novas</b> somando <b>R$ 4.707,75</b>, ticket médio de <b>R$ 392,31</b>. <b>Não é fechamento do mês.</b> Frente à meta de <b>149</b>, o atingimento está em <b>8,1%</b>, com 137 vendas a fazer, e 153 para o desafio de 165. <b>Ritmo:</b> em 5 dias úteis entraram 12 vendas, ritmo levemente acima do início de novembro (11 vendas até o dia 8), mês que fechou em 116. <b>Visita responde por 10 das 12</b> — a campanha de WhatsApp, que trouxe 72% de novembro, ainda não apareceu em dezembro. O ticket caiu 21% ante novembro porque metade das entradas é Teen (5) e não há nenhuma Duo. <b style="color:var(--gold);">Nomenclatura:</b> a coluna financeira da aba de dezembro chama-se "mensalidade" — em novembro era "Contribuição" e em outubro havia duas colunas. O valor entrou como contribuição, que é o critério do painel; adesão não existe na fonte.',
+    metas:{
+      vendas:{orcado:149, real:12}, reingressos:{orcado:null, real:null},
+      totalVR:{orcado:149, real:12}, desafioVenda:165, desafioReingresso:null,
+      total:{orcado:165, real:12, gap:-153},
+      taxaAdesao:4707.75, taxaReingresso:null, taxaTotal:4707.75,
+    },
+  },
+
 };
 
 const VENDAS_FUNIL_DIARIO = [
@@ -9683,14 +9826,14 @@ const COBERTURA_VENDAS = {
   // 04/11: outubro FECHADO — a planilha trouxe o mês inteiro.
   // 10/11: a aba foi reescrita e passou a 83 vendas; a janela segue 01 a 31/10.
   out2026: {ini:'2026-10-01', fim:'2026-10-31'},
-  // Novembro PARCIAL: fim = 25/11, posição informada pela Central de Vendas
-  // na carga de 25/11 (51 vendas, R$ 28.750,00). Não é uma data de venda lida
-  // da planilha — o detalhamento nome a nome não foi fornecido. A carga
-  // nominal anterior, de 09/11, cobria 13 das 51 vendas.
-  // Não usar 30/11 — o mês está em curso.
-  // Dezembro NÃO entra: a aba tem metas (149/165) e linhas numeradas de 1 a 4
-  // com todos os campos vazios. Número de linha não é prova de venda.
-  nov2026: {ini:'2026-11-01', fim:'2026-11-25'},
+  // 10/12: novembro FECHADO. A planilha "ENTRADAS REALIZADAS V6.4.9.4" trouxe
+  // o detalhamento nome a nome das 116 vendas, substituindo a posicao de
+  // 25/11 (51 vendas, so os dois totais). A janela cobre o mes inteiro.
+  nov2026: {ini:'2026-11-01', fim:'2026-11-30'},
+  // Dezembro PARCIAL: 12 vendas de 02 a 08/12, detalhadas uma a uma. As linhas
+  // numeradas de 13 em diante seguem com todos os campos vazios e NAO foram
+  // contadas — numero de linha nao e prova de venda.
+  dez2026: {ini:'2026-12-01', fim:'2026-12-08'},
 };
 // Jan-Mai vêm de VENDAS_EXTRA_MESES; Jun/Jul continuam dentro de DADOS_MES
 function getVendasMes(key){
