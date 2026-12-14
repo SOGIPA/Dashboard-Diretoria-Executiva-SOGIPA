@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v431 · 11/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v432 · 14/12/2026
      Fluxo de Caixa: novembro FECHADO em 30/11 (oper. +196,8 mil, liquido
      -379,6 mil, saldo 1.071,3 mil) e dezembro ABERTO na posicao 04/12
      (oper. tendencia -297,3 mil, liquido -388,1 mil, saldo 721,2 mil).
@@ -2232,82 +2232,94 @@ const PROJECAO = [
   {d:'02/dez', mov:153706, banco:-380810, indices:1665527, total:7684716.75},
   {d:'03/dez', mov:-76722, banco:-457532, indices:1665527, total:7607994.44},
   {d:'04/dez', mov:-448313, banco:-905846, indices:1627048, total:7121202.85},
-  {d:'07/dez', mov:208654, banco:-697192, indices:1627048, total:7329856.85},
-  {d:'08/dez', mov:110613, banco:-586578, indices:1627048, total:7440470.15},
-  {d:'09/dez', mov:95885, banco:-490693, indices:1627048, total:7536355.31},
-  {d:'10/dez', mov:95626, banco:-395067, indices:1619056, total:7623989.19},
-  {d:'11/dez', mov:884366, banco:489298, indices:1619056, total:8508354.69},
-  {d:'14/dez', mov:268422, banco:757720, indices:1619056, total:8776776.69},
-  {d:'15/dez', mov:40873, banco:798593, indices:1619056, total:8817649.69},
-  {d:'16/dez', mov:-136, banco:798457, indices:1454547, total:8653003.49},
-  {d:'17/dez', mov:-3121, banco:795336, indices:1646547, total:8841882.59},
-  {d:'18/dez', mov:-1526578, banco:-731242, indices:1646547, total:7315304.41},
-  {d:'21/dez', mov:71431, banco:-659811, indices:1601213, total:7341401.93},
-  {d:'22/dez', mov:4899, banco:-654912, indices:1601213, total:7346301.04},
-  {d:'23/dez', mov:-91587, banco:-746499, indices:1601213, total:7254714.32},
-  {d:'24/dez', mov:1950, banco:-744549, indices:1601213, total:7256664.32},
-  {d:'28/dez', mov:-39250, banco:-783799, indices:1601213, total:7217414.32},
-  {d:'29/dez', mov:21791, banco:-762007, indices:1601213, total:7239205.78},
-  {d:'30/dez', mov:-156000, banco:-918007, indices:1601213, total:7083205.78},
-  {d:'04/jan', y:2027, mov:-9500, banco:-927507, indices:1579841, total:7052333.78},
-  {d:'05/jan', y:2027, mov:49300, banco:-878207, indices:1579841, total:7101633.78},
-  {d:'06/jan', y:2027, mov:99450, banco:-778757, indices:1549324, total:7170566.82},
-  {d:'07/jan', y:2027, mov:-551050, banco:-1329807, indices:1549324, total:6619516.82},
-  {d:'08/jan', y:2027, mov:-50050, banco:-1379857, indices:1549324, total:6569466.82},
-  {d:'11/jan', y:2027, mov:110700, banco:-1269157, indices:1549324, total:6680166.82},
-  {d:'12/jan', y:2027, mov:1311500, banco:42343, indices:1549324, total:7991666.82},
-  {d:'13/jan', y:2027, mov:-90450, banco:-48107, indices:1549324, total:7901216.82},
-  {d:'14/jan', y:2027, mov:89950, banco:41843, indices:1549324, total:7991166.82},
-  {d:'15/jan', y:2027, mov:15950, banco:57793, indices:1549324, total:8007116.82},
-  {d:'18/jan', y:2027, mov:-15050, banco:42743, indices:1741324, total:8184066.82},
-  {d:'19/jan', y:2027, mov:-15050, banco:27693, indices:1741324, total:8169016.82},
-  {d:'20/jan', y:2027, mov:-1015600, banco:-987907, indices:1695991, total:7108083.44},
-  {d:'21/jan', y:2027, mov:14950, banco:-972957, indices:1695991, total:7123033.44},
-  {d:'22/jan', y:2027, mov:4950, banco:-968007, indices:1695991, total:7127983.44},
-  {d:'25/jan', y:2027, mov:-25100, banco:-993107, indices:1690913, total:7097805.21},
-  {d:'26/jan', y:2027, mov:-23050, banco:-1016157, indices:1690913, total:7074755.21},
-  {d:'27/jan', y:2027, mov:-39250, banco:-1055407, indices:1690913, total:7035505.21},
-  {d:'28/jan', y:2027, mov:14950, banco:-1040457, indices:1690913, total:7050455.21},
-  {d:'29/jan', y:2027, mov:-26000, banco:-1066457, indices:1690913, total:7024455.21},
-  {d:'01/fev', y:2027, mov:24000, banco:-1042457, indices:1690913, total:7048455.21},
-  {d:'03/fev', y:2027, mov:19300, banco:-1023157, indices:1669541, total:7046383.21},
-  {d:'04/fev', y:2027, mov:128900, banco:-894257, indices:1669541, total:7175283.21},
-  {d:'05/fev', y:2027, mov:-235600, banco:-1129857, indices:1669541, total:6939683.21},
-  {d:'10/fev', y:2027, mov:-114700, banco:-1244557, indices:1669541, total:6824983.21},
-  {d:'11/fev', y:2027, mov:1456500, banco:211943, indices:1669541, total:8281483.21},
-  {d:'12/fev', y:2027, mov:-178750, banco:33193, indices:1669541, total:8102733.21},
-  {d:'15/fev', y:2027, mov:50950, banco:84143, indices:1669541, total:8153683.21},
-  {d:'16/fev', y:2027, mov:-20050, banco:64093, indices:1669541, total:8133633.21},
-  {d:'17/fev', y:2027, mov:-5050, banco:59043, indices:1861541, total:8320583.21},
-  {d:'18/fev', y:2027, mov:-60050, banco:-1007, indices:1861541, total:8260533.21},
-  {d:'19/fev', y:2027, mov:-1032600, banco:-1033607, indices:1816207, total:7182599.83},
-  {d:'22/fev', y:2027, mov:4950, banco:-1028657, indices:1816207, total:7187549.83},
-  {d:'23/fev', y:2027, mov:-41100, banco:-1069757, indices:1816207, total:7146449.83},
-  {d:'24/fev', y:2027, mov:-33050, banco:-1102807, indices:1816207, total:7113399.83},
-  {d:'25/fev', y:2027, mov:24950, banco:-1077857, indices:1811129, total:7133271.60},
-  {d:'26/fev', y:2027, mov:-85200, banco:-1163057, indices:1811129, total:7048071.60},
-  {d:'01/mar', y:2027, mov:26900, banco:-1136157, indices:1811129, total:7074971.60},
-  {d:'02/mar', y:2027, mov:42500, banco:-1093657, indices:1811129, total:7117471.60},
-  {d:'03/mar', y:2027, mov:99300, banco:-994357, indices:1811129, total:7216771.60},
-  {d:'04/mar', y:2027, mov:109900, banco:-884457, indices:1811129, total:7326671.60},
-  {d:'05/mar', y:2027, mov:-331600, banco:-1216057, indices:1811129, total:6995071.60},
-  {d:'08/mar', y:2027, mov:139900, banco:-1076157, indices:1811129, total:7134971.60},
-  {d:'09/mar', y:2027, mov:-17300, banco:-1093457, indices:1811129, total:7117671.60},
-  {d:'10/mar', y:2027, mov:-163500, banco:-1256957, indices:1811129, total:6954171.60},
-  {d:'11/mar', y:2027, mov:1481500, banco:224543, indices:1811129, total:8435671.60},
-  {d:'12/mar', y:2027, mov:-102250, banco:122293, indices:1811129, total:8333421.60},
-  {d:'15/mar', y:2027, mov:25900, banco:148193, indices:1811129, total:8359321.60},
-  {d:'16/mar', y:2027, mov:-35100, banco:113093, indices:1811129, total:8324221.60},
-  {d:'17/mar', y:2027, mov:-21100, banco:91993, indices:2003129, total:8495121.60},
-  {d:'18/mar', y:2027, mov:14900, banco:106893, indices:2003129, total:8510021.60},
-  {d:'19/mar', y:2027, mov:-1036600, banco:-929707, indices:2003129, total:7473421.60},
-  {d:'22/mar', y:2027, mov:-10100, banco:-939807, indices:2003129, total:7463321.60},
-  {d:'23/mar', y:2027, mov:-50100, banco:-989907, indices:2003129, total:7413221.60},
-  {d:'24/mar', y:2027, mov:-33100, banco:-1023007, indices:2003129, total:7380121.60},
-  {d:'25/mar', y:2027, mov:-173300, banco:-1196307, indices:2003129, total:7206821.60},
-  {d:'29/mar', y:2027, mov:-5100, banco:-1201407, indices:2003129, total:7201721.60},
-  {d:'30/mar', y:2027, mov:4000, banco:-1197407, indices:2003129, total:7205721.60},
-  {d:'31/mar', y:2027, mov:-5100, banco:-1202507, indices:2003129, total:7200621.60},
+  // ── RELACAO DE NECESSIDADES DE 14/12/2026 ─────────────────────────────
+  // SUBSTITUI a projecao de 04/12 de 07/dez em diante, sem duplicar datas.
+  // O historico realizado ate 04/dez acima fica INTACTO.
+  // 76 posicoes de 07/12/2026 a 31/03/2027. O encadeamento
+  // saldo(n-1) + movimento = saldo(n) fecha nas 76 linhas, sem quebra.
+  // banco + indices + limite de 6.400.000 reproduz o Total Disponivel
+  // declarado em 75 das 76 linhas, com diferenca de centavos (as colunas
+  // de banco e indices sao impressas em reais inteiros e o total carrega
+  // centavos). A UNICA excecao e 23/03/2027, onde o total declarado
+  // (7.394.492,55) fica R$ 99,55 acima da soma das colunas (7.394.393,00);
+  // as vizinhas seguem o padrao de -0,45. O valor DECLARADO foi mantido e
+  // nada foi corrigido para fazer a linha fechar.
+  {d:'07/dez', mov:150413, banco:-756113, indices:1627048, total:7270935.35},
+  {d:'08/dez', mov:189505, banco:-566608, indices:1627048, total:7460440.46},
+  {d:'09/dez', mov:82431, banco:-484177, indices:1601555, total:7517378.24},
+  {d:'10/dez', mov:9782, banco:-474395, indices:1601555, total:7527160.14},
+  {d:'11/dez', mov:948516, banco:474120, indices:1601555, total:8475675.64},
+  {d:'14/dez', mov:231422, banco:705542, indices:1601555, total:8707097.64},
+  {d:'15/dez', mov:59873, banco:765415, indices:1601555, total:8766970.64},
+  {d:'16/dez', mov:-3136, banco:762279, indices:1437045, total:8599324.44},
+  {d:'17/dez', mov:-3121, banco:759158, indices:1629045, total:8788203.54},
+  {d:'18/dez', mov:-1518578, banco:-759420, indices:1629045, total:7269625.36},
+  {d:'21/dez', mov:94431, banco:-664989, indices:1583712, total:7318722.88},
+  {d:'22/dez', mov:4899, banco:-660090, indices:1583712, total:7323621.99},
+  {d:'23/dez', mov:-88287, banco:-748377, indices:1583712, total:7235335.27},
+  {d:'24/dez', mov:1950, banco:-746427, indices:1583712, total:7237285.27},
+  {d:'28/dez', mov:-39250, banco:-785677, indices:1583712, total:7198035.27},
+  {d:'29/dez', mov:21791, banco:-763885, indices:1583712, total:7219826.73},
+  {d:'30/dez', mov:-155450, banco:-919335, indices:1583712, total:7064376.73},
+  {d:'04/jan', y:2027, mov:-9500, banco:-928835, indices:1562340, total:7033504.73},
+  {d:'05/jan', y:2027, mov:49300, banco:-879535, indices:1562340, total:7082804.73},
+  {d:'06/jan', y:2027, mov:99450, banco:-780085, indices:1531823, total:7151737.77},
+  {d:'07/jan', y:2027, mov:-551050, banco:-1331135, indices:1531823, total:6600687.77},
+  {d:'08/jan', y:2027, mov:-50050, banco:-1381185, indices:1531823, total:6550637.77},
+  {d:'11/jan', y:2027, mov:110700, banco:-1270485, indices:1531823, total:6661337.77},
+  {d:'12/jan', y:2027, mov:1311500, banco:41015, indices:1531823, total:7972837.77},
+  {d:'13/jan', y:2027, mov:-90450, banco:-49435, indices:1531823, total:7882387.77},
+  {d:'14/jan', y:2027, mov:89950, banco:40515, indices:1531823, total:7972337.77},
+  {d:'15/jan', y:2027, mov:15950, banco:56465, indices:1531823, total:7988287.77},
+  {d:'18/jan', y:2027, mov:-15050, banco:41415, indices:1723823, total:8165237.77},
+  {d:'19/jan', y:2027, mov:-15050, banco:26365, indices:1723823, total:8150187.77},
+  {d:'20/jan', y:2027, mov:-1015600, banco:-989235, indices:1678490, total:7089254.39},
+  {d:'21/jan', y:2027, mov:14950, banco:-974285, indices:1678490, total:7104204.39},
+  {d:'22/jan', y:2027, mov:4950, banco:-969335, indices:1678490, total:7109154.39},
+  {d:'25/jan', y:2027, mov:-25100, banco:-994435, indices:1673412, total:7078976.16},
+  {d:'26/jan', y:2027, mov:-23050, banco:-1017485, indices:1673412, total:7055926.16},
+  {d:'27/jan', y:2027, mov:-39250, banco:-1056735, indices:1673412, total:7016676.16},
+  {d:'28/jan', y:2027, mov:14950, banco:-1041785, indices:1673412, total:7031626.16},
+  {d:'29/jan', y:2027, mov:-26000, banco:-1067785, indices:1673412, total:7005626.16},
+  {d:'01/fev', y:2027, mov:24000, banco:-1043785, indices:1673412, total:7029626.16},
+  {d:'03/fev', y:2027, mov:19300, banco:-1024485, indices:1652040, total:7027554.16},
+  {d:'04/fev', y:2027, mov:128900, banco:-895585, indices:1652040, total:7156454.16},
+  {d:'05/fev', y:2027, mov:-235600, banco:-1131185, indices:1652040, total:6920854.16},
+  {d:'10/fev', y:2027, mov:-114700, banco:-1245885, indices:1652040, total:6806154.16},
+  {d:'11/fev', y:2027, mov:1456500, banco:210615, indices:1652040, total:8262654.16},
+  {d:'12/fev', y:2027, mov:-178750, banco:31865, indices:1652040, total:8083904.16},
+  {d:'15/fev', y:2027, mov:50950, banco:82815, indices:1652040, total:8134854.16},
+  {d:'16/fev', y:2027, mov:-20050, banco:62765, indices:1652040, total:8114804.16},
+  {d:'17/fev', y:2027, mov:-5050, banco:57715, indices:1844040, total:8301754.16},
+  {d:'18/fev', y:2027, mov:-60050, banco:-2335, indices:1844040, total:8241704.16},
+  {d:'19/fev', y:2027, mov:-1032600, banco:-1034935, indices:1798706, total:7163770.78},
+  {d:'22/fev', y:2027, mov:4950, banco:-1029985, indices:1798706, total:7168720.78},
+  {d:'23/fev', y:2027, mov:-41100, banco:-1071085, indices:1798706, total:7127620.78},
+  {d:'24/fev', y:2027, mov:-33050, banco:-1104135, indices:1798706, total:7094570.78},
+  {d:'25/fev', y:2027, mov:24950, banco:-1079185, indices:1793628, total:7114442.55},
+  {d:'26/fev', y:2027, mov:-85200, banco:-1164385, indices:1793628, total:7029242.55},
+  {d:'01/mar', y:2027, mov:26900, banco:-1137485, indices:1793628, total:7056142.55},
+  {d:'02/mar', y:2027, mov:42500, banco:-1094985, indices:1793628, total:7098642.55},
+  {d:'03/mar', y:2027, mov:99300, banco:-995685, indices:1793628, total:7197942.55},
+  {d:'04/mar', y:2027, mov:109900, banco:-885785, indices:1793628, total:7307842.55},
+  {d:'05/mar', y:2027, mov:-331600, banco:-1217385, indices:1793628, total:6976242.55},
+  {d:'08/mar', y:2027, mov:139900, banco:-1077485, indices:1793628, total:7116142.55},
+  {d:'09/mar', y:2027, mov:-17300, banco:-1094785, indices:1793628, total:7098842.55},
+  {d:'10/mar', y:2027, mov:-163500, banco:-1258285, indices:1793628, total:6935342.55},
+  {d:'11/mar', y:2027, mov:1481500, banco:223215, indices:1793628, total:8416842.55},
+  {d:'12/mar', y:2027, mov:-102250, banco:120965, indices:1793628, total:8314592.55},
+  {d:'15/mar', y:2027, mov:25900, banco:146865, indices:1793628, total:8340492.55},
+  {d:'16/mar', y:2027, mov:-35100, banco:111765, indices:1793628, total:8305392.55},
+  {d:'17/mar', y:2027, mov:-21100, banco:90665, indices:1985628, total:8476292.55},
+  {d:'18/mar', y:2027, mov:14900, banco:105565, indices:1985628, total:8491192.55},
+  {d:'19/mar', y:2027, mov:-1036600, banco:-931035, indices:1985628, total:7454592.55},
+  {d:'22/mar', y:2027, mov:-10100, banco:-941135, indices:1985628, total:7444492.55},
+  {d:'23/mar', y:2027, mov:-50100, banco:-991235, indices:1985628, total:7394492.55},
+  {d:'24/mar', y:2027, mov:-33100, banco:-1024335, indices:1985628, total:7361292.55},
+  {d:'25/mar', y:2027, mov:-173300, banco:-1197635, indices:1985628, total:7187992.55},
+  {d:'29/mar', y:2027, mov:-5100, banco:-1202735, indices:1985628, total:7182892.55},
+  {d:'30/mar', y:2027, mov:4000, banco:-1198735, indices:1985628, total:7186892.55},
+  {d:'31/mar', y:2027, mov:-5100, banco:-1203835, indices:1985628, total:7181792.55},
 ];
 const LIMITE_CREDITO_TOTAL = 6400000;
 
@@ -8141,33 +8153,41 @@ const PAGAMENTOS_MESES = {
       {nome:"ALTO RENDIME", qtd:2, total:13200.00},
     ],
   },
+  // 14/12: dezembro RECALCULADO sobre a base completa de 01 a 11/12.
+  // Os 116 lancamentos de 01-04/12 foram PRESERVADOS e os 150 de 07-11/12
+  // somados a eles: 266 lancamentos e R$ 1.688.159,00, exatamente o
+  // controle informado. Nao houve reimportacao dos 116 nem sobreposicao de
+  // datas — os dois relatorios cobrem intervalos disjuntos.
+  // Ranking, bancos e faixas de valor foram refeitos sobre os 266, nao
+  // somados faixa a faixa, para que os percentuais batam com o novo total.
+  // Acrescimos e descontos do periodo 07-11/12: R$ 0,00 nos dois.
   dez2026: {
-    label:'Dezembro/2026 (parcial · 01 a 04/12)', qtd:116, total:994406.87,
-    maiorQtd:16, maiorTotal:879870.61, menorQtd:100, menorTotal:114536.26,
-    fornecedoresDistintos:81, parcial:true,
+    label:'Dezembro/2026 (parcial · 01 a 11/12)', qtd:266, total:1688159.00,
+    maiorQtd:39, maiorTotal:1398382.81, menorQtd:227, menorTotal:289776.19,
+    fornecedoresDistintos:177, parcial:true,
     top:[
-      {nome:"Folha Pagamento", qtd:9, valor:583994.19, pct:58.73},
-      {nome:"Gba Brasil Administracao de Pessoas Ltda", qtd:1, valor:165580.67, pct:16.65},
-      {nome:"Wtec Moveis e Equipamentos Tecnicos Ltda", qtd:1, valor:30516.96, pct:3.07},
-      {nome:"3S Seguranca", qtd:1, valor:27827.64, pct:2.80},
-      {nome:"Centro de Integração Empresa Escola", qtd:1, valor:14635.18, pct:1.47},
-      {nome:"Contabilizi Consultoria Ltda", qtd:1, valor:10071.60, pct:1.01},
-      {nome:"Gf Infraestrutura Ltda", qtd:1, valor:10000.00, pct:1.01},
-      {nome:"Escola Racing Futsal Porto Alegre", qtd:1, valor:8717.22, pct:0.88},
-      {nome:"Fabricio Serviços De Divulgação De Eventos Ei", qtd:1, valor:8603.60, pct:0.87},
-      {nome:"Galbo Engenharia Ltda - Epp", qtd:1, valor:8119.30, pct:0.82},
-      {nome:"Telles Engenharia e Construcoes Ltda", qtd:1, valor:7865.87, pct:0.79},
-      {nome:"Copapel Comercio E Repres De Papel Ltda", qtd:2, valor:7745.59, pct:0.78},
-      {nome:"W.A.Z. (pessoa física)", qtd:1, valor:7500.00, pct:0.75},
-      {nome:"R.N.D.C. (pessoa física)", qtd:1, valor:7392.00, pct:0.74},
-      {nome:"Jj Mix Com.mats.constr.ltda", qtd:7, valor:5012.00, pct:0.50},
+      {nome:"Folha Pagamento", qtd:16, valor:737336.53, pct:43.68},
+      {nome:"Gba Brasil Administracao de Pessoas Ltda", qtd:1, valor:165580.67, pct:9.81},
+      {nome:"Unimed Porto Alegre Soc. Coop. de Trabalho Medico", qtd:1, valor:100277.51, pct:5.94},
+      {nome:"Capitale Energia Comercializadora Ltda.", qtd:1, valor:43311.07, pct:2.57},
+      {nome:"3S Seguranca E Vigilancia Ltda", qtd:1, valor:35125.93, pct:2.08},
+      {nome:"Wtec Moveis e Equipamentos Tecnicos Ltda", qtd:1, valor:30516.96, pct:1.81},
+      {nome:"Frimesa Cooperativa Central", qtd:1, valor:28574.00, pct:1.69},
+      {nome:"3S Seguranca", qtd:1, valor:27827.64, pct:1.65},
+      {nome:"3C Arquitetura E Urbanismo Sociedade Simples", qtd:1, valor:25730.62, pct:1.52},
+      {nome:"Centro de Integração Empresa Escola", qtd:2, valor:18186.14, pct:1.08},
+      {nome:"Comite Brasileiro de Clubes", qtd:1, valor:17842.50, pct:1.06},
+      {nome:"Assados do Zeca Ltda", qtd:1, valor:16114.00, pct:0.95},
+      {nome:"Federação de Ginástica Artistica,rit,tramp,aer", qtd:1, valor:15324.66, pct:0.91},
+      {nome:"Ae Cooler Ar Condicionados Ltda - Me", qtd:3, valor:14696.00, pct:0.87},
+      {nome:"Minuzzi Faccin e Simon Sociedade de Advogados", qtd:2, valor:13915.99, pct:0.82},
     ],
     bancos:[
-      {nome:"BANRISUL", qtd:105, total:825352.27},
+      {nome:"BANRISUL", qtd:250, total:1456848.28},
+      {nome:"ÍNDICES CONS", qtd:5, total:85371.75},
       {nome:"PROJETO OLIM", qtd:1, total:52719.35},
       {nome:"CBC EDIT 11 R", qtd:1, total:50082.48},
-      {nome:"ÍNDICES CONS", qtd:3, total:46502.13},
-      {nome:"PATROCÍNIO A", qtd:4, total:11350.64},
+      {nome:"PATROCÍNIO A", qtd:7, total:34737.14},
       {nome:"ALTO RENDIME", qtd:1, total:7500.00},
       {nome:"Caixa Sogipa", qtd:1, total:900.00},
     ],
@@ -8194,7 +8214,9 @@ const COBERTURA_PAGAMENTOS = {
   // cobertura em vez de entrar incompleto.
   nov2026: {ini:'2026-11-01', fim:'2026-11-30'},
   // Dezembro PARCIAL: "RELATORIO PAGAMENTOS 01.12 - 04.12", 116 lancamentos.
-  dez2026: {ini:'2026-12-01', fim:'2026-12-04'},
+  // 14/12: "RELATORIO PAGAMENTOS 07.12 - 11.12" estende a cobertura ate
+  // 11/12. Dezembro segue PARCIAL: 266 lancamentos, R$ 1.688.159,00.
+  dez2026: {ini:'2026-12-01', fim:'2026-12-11'},
 };
 
 // ── Filtro de período — baseado nos períodos REAIS enviados pela controladoria ──
@@ -8491,6 +8513,26 @@ const PAGAMENTOS_POR_PERIODO = {
              {nome:"PATROCÍNIO A", qtd:4, total:11350.64},
              {nome:"ALTO RENDIME", qtd:1, total:7500.00},
              {nome:"Caixa Sogipa", qtd:1, total:900.00}]},
+  '07-11dez': {label:'07 a 11/12/2026', qtd:150, total:693752.13, maiorQtd:23, maiorTotal:518512.20, menorQtd:127, menorTotal:175239.93,
+    dias:[{data:"07/12/2026",qtd:38,total:108042.71},{data:"08/12/2026",qtd:13,total:30493.95},{data:"09/12/2026",qtd:29,total:81182.90},{data:"10/12/2026",qtd:39,total:217757.64},{data:"11/12/2026",qtd:31,total:256274.93}],
+    top:[{nome:"Folha Pagamento", qtd:7, valor:153342.34, pct:22.10},
+          {nome:"Unimed Porto Alegre Soc. Coop. de Trabalho Medico", qtd:1, valor:100277.51, pct:14.45},
+          {nome:"Capitale Energia Comercializadora Ltda.", qtd:1, valor:43311.07, pct:6.24},
+          {nome:"3S Seguranca E Vigilancia Ltda", qtd:1, valor:35125.93, pct:5.06},
+          {nome:"Frimesa Cooperativa Central", qtd:1, valor:28574.00, pct:4.12},
+          {nome:"3C Arquitetura E Urbanismo Sociedade Simples", qtd:1, valor:25730.62, pct:3.71},
+          {nome:"Comite Brasileiro de Clubes", qtd:1, valor:17842.50, pct:2.57},
+          {nome:"Assados do Zeca Ltda", qtd:1, valor:16114.00, pct:2.32},
+          {nome:"Federação de Ginástica Artistica,rit,tramp,aer", qtd:1, valor:15324.66, pct:2.21},
+          {nome:"Minuzzi Faccin e Simon Sociedade de Advogados", qtd:2, valor:13915.99, pct:2.01},
+          {nome:"Eduardo Almeida Ltda", qtd:1, valor:13139.00, pct:1.89},
+          {nome:"Stv Seguranca Tecnologia E Vigilancia", qtd:1, valor:12828.74, pct:1.85},
+          {nome:"Mercadopago.com Representacoes Ltda.", qtd:7, valor:12108.12, pct:1.75},
+          {nome:"Ae Cooler Ar Condicionados Ltda - Me", qtd:1, valor:11200.00, pct:1.61},
+          {nome:"Cemel Comercio de Equipamentos Ltda", qtd:1, valor:7992.00, pct:1.15}],
+    bancos:[{nome:"BANRISUL", qtd:145, total:631496.01},
+             {nome:"ÍNDICES CONS", qtd:2, total:38869.62},
+             {nome:"PATROCÍNIO A", qtd:3, total:23386.50}]},
 };
 const PERIODOS = [
   {key:'01-05jun',     temDados:{pagamentos:true}, ini:'2026-06-01', fim:'2026-06-05'},
@@ -8558,7 +8600,10 @@ const PERIODOS = [
   {key:'30nov',        temDados:{pagamentos:true}, ini:'2026-11-30', fim:'2026-11-30'},
   // "RELATORIO PAGAMENTOS 01.12 - 04.12", aba 01.12-04.12. Dezembro e PARCIAL:
   // a base alcanca 04/12 e nao representa o mes fechado.
-  {key:'01-04dez',     temDados:{pagamentos:true}, ini:'2026-12-01', fim:'2026-12-04', atual:true},
+  {key:'01-04dez',     temDados:{pagamentos:true}, ini:'2026-12-01', fim:'2026-12-04'},
+  // "RELATORIO PAGAMENTOS 07.12 - 11.12": 150 lancamentos, R$ 693.752,13.
+  // 12/12 e sabado; a semana util fecha em 11/12.
+  {key:'07-11dez',     temDados:{pagamentos:true}, ini:'2026-12-07', fim:'2026-12-11', atual:true},
 ];
 // Janelas de cobertura para as abas que só têm fechamento mensal (Retenção, Vendas, RH, Reingresso)
 const COBERTURA_MES = {
@@ -11079,80 +11124,111 @@ const DADOS_MES = {
     ptoAtencao: '<b>Novembro fechado em 30/11/2026.</b> As colunas de tendência e de realizado coincidem — o mês não tem mais nada a correr.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">1 · COMO O MÊS FECHOU</b><br>Receita de <b>R$ 3.960,5 mil</b> contra R$ 3.735,0 mil previstos (<b>+R$ 225,5 mil</b>) e despesa de <b>R$ 3.763,7 mil</b> contra R$ 3.628,6 mil (<b>+R$ 135,1 mil</b>). O resultado operacional fechou <b style="color:var(--green);">positivo em R$ 196,8 mil</b>, R$ 90,4 mil acima do previsto — a receita subiu mais do que a despesa.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">2 · O QUE EXPLICA O RESULTADO</b><br>Do lado da receita, <b>Receitas Diversas</b> entregou R$ 851,7 mil contra R$ 609,0 mil previstos (<b>+R$ 242,7 mil</b>) e responde sozinha por mais do que todo o ganho do mês; Cartões Débito somou +R$ 13,3 mil e Patrocínios +R$ 6,4 mil, enquanto Boletos (-R$ 32,0 mil) e Cartões Crédito (-R$ 4,9 mil) ficaram abaixo. Do lado da despesa, <b>Pessoal de Apoio</b> fechou R$ 2.062,7 mil contra R$ 1.811,2 mil (<b>+R$ 251,5 mil</b>), puxado por rescisões sem previsão no orçamento do mês (R$ 188,3 mil) e por salários (+R$ 75,2 mil); Esporte (-R$ 72,5 mil), Imobilizado (-R$ 22,5 mil), Taxas e Impostos (-R$ 11,8 mil) e Contingências (-R$ 11,6 mil) devolveram parte.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">3 · RESULTADO LÍQUIDO E CAIXA</b><br>Com a movimentação da conta dos Índices Construtivos de <b>R$ 576,4 mil</b>, o resultado líquido do mês ficou <b style="color:var(--red);">negativo em R$ 379,6 mil</b>. O saldo final dos bancos em 30/11 é de <b>R$ 1.071,3 mil</b>, mas o <b>caixa próprio está negativo em R$ 620,7 mil</b>: o saldo só é positivo porque inclui R$ 1.692,0 mil da conta dos Índices, recurso vinculado às obras que não financia a operação.'},
   dez2026: {
     label: 'Dezembro/2026',
-    // ── POSICAO 04/12/2026 · "Resumo Fluxo de Caixa DEZ2026" ───────────────
-    // Mes EM ANDAMENTO (`fechado:false`): a coluna de realizado cobre so os
-    // quatro primeiros dias. Nao confundir esse parcial com a tendencia, que e
-    // a projecao de fechamento.
+    // ── POSICAO 10/12/2026 · "Resumo Fluxo de Caixa DEZ2026", recebido 14/12 ──
+    // SUBSTITUI integralmente a posicao de 04/12. Mes EM ANDAMENTO
+    // (`fechado:false`): a coluna de realizado NAO cobre o mes inteiro.
     //
-    // ESCALA CONFERIDA NOS DOIS DOCUMENTOS: o mensal declara "SALDO FINAL
-    // BANCOS 04/12/2026 = 721,2" e a Relacao de Necessidades traz, em 04/dez,
-    // banco -905.846 + indices 1.627.048 = 721.202. Valores em MILHARES.
+    // DUAS DATAS DISTINTAS, NAO CONFUNDIR:
+    //   14/12/2026 = data em que o documento foi recebido
+    //   10/12/2026 = unica data que o documento carimba, no "SALDO FINAL
+    //                BANCOS 10/12/2026 = 1.127,2"
+    // O documento NAO declara ate que dia vai a coluna de realizado. Adotamos
+    // 10/12 como data de referencia por ser a unica datada na fonte; nada foi
+    // assumido sobre o dia 14.
     //
-    // RESIDUOS DE ARREDONDAMENTO DA FONTE, conferidos e NAO compensados:
-    //   receita previsto   as 8 contas somam 3.838,0 / declarado 3.838,0 exato
-    //   receita tendencia  somam 3.829,2 / declarado 3.829,1 (+0,1)
-    //   receita realizado  somam   544,2 / declarado   544,1 (+0,1)
-    //   despesa previsto   somam 4.125,3 / declarado 4.125,2 (+0,1)
-    //   despesa tendencia  somam 4.126,4 / declarado 4.126,4 exato
-    //   despesa realizado  somam   829,2 / declarado   829,3 (-0,1)
-    //   result. oper. tend.  3.829,1-4.126,4 = -297,3 / declarado (297,3) exato
-    //   result. liquido      -297,3-90,8 = -388,1 / declarado (388,1) exato
+    // ESCALA CONFERIDA NOS DOIS DOCUMENTOS: o mensal declara saldo final de
+    // 1.127,2 em 10/12 e a Relacao de Necessidades traz, em 10/dez, banco
+    // -474.395 + indices 1.601.555 = 1.127.160. Valores em MILHARES.
     //
-    // TRACO NA COLUNA DE REALIZADO = nada correu ate 04/12, que e zero medido
-    // em um mes em andamento, diferente de dado ausente. Entra 0.
+    // FECHAMENTOS CONFERIDOS, TODOS EXATOS:
+    //   oper. previsto    3.838,0 - 4.125,2 = -287,2  declarado (287,2)
+    //   oper. tendencia   3.818,3 - 4.116,9 = -298,6  declarado (298,6)
+    //   oper. realizado   1.389,3 - 1.243,0 =  146,3  declarado  146,3
+    //   liquido tend.      -298,6 - 108,3   = -406,9  declarado (406,9)
+    //   receitas somam exato nas TRES colunas
+    //
+    // RESIDUOS DE ARREDONDAMENTO DA FONTE, NAO COMPENSADOS:
+    //   despesa previsto   as 9 contas somam 4.125,3 / declarado 4.125,2 (+0,1)
+    //   "Outros gastos c/pessoal": subcontas somam 273,6 tend e 147,1 real,
+    //        contra 273,5 e 147,0 declarados                          (+0,1)
+    //   "Despesas Fixas": subcontas somam 347,6 tend e 59,7 real,
+    //        contra 347,7 e 59,8 declarados                           (-0,1)
     //
     // NAO OPERACIONAIS DERIVADOS DA CONTA DOS INDICES: a conta caiu de
-    // 1.692.030 (30/nov) para 1.627.048 (04/dez) = 64.982, que e o (65,0)
+    // 1.692.030 (30/nov) para 1.601.555 (10/dez) = 90.475, que e o (90,5)
     // declarado como realizado.
+    //
+    // HIERARQUIA PRESERVADA: `despesas` guarda so as 9 contas de PRIMEIRO
+    // nivel, que e o que os cards e graficos somam. As subcontas do documento
+    // entram em `sub`, sem serem somadas de novo — importadas conforme pedido,
+    // sem dupla contagem.
     despesas: [
-      {nome:'Pessoal de Apoio', prev:2296.1, tend:2299.9, real:500.8},
-      {nome:'Despesas de Funcionamento', prev:1080.8, tend:1079.2, real:304.2},
-      {nome:'Despesas Fixas', prev:348.1, tend:347.9, real:2.1},
-      {nome:'Esporte', prev:117.4, tend:117.1, real:18.1},
-      {nome:'Eventos', prev:65.4, tend:64.8, real:0.1},
-      {nome:'Taxas e Impostos', prev:159.0, tend:159.0, real:0},
-      {nome:'Imobilizado', prev:36.3, tend:36.3, real:0},
-      {nome:'Tarifas e Desp. Bancárias', prev:9.3, tend:9.3, real:3.9},
-      {nome:'Contingências (Indenizações)', prev:12.9, tend:12.9, real:0},
+      {nome:'Pessoal de Apoio', prev:2296.1, tend:2309.4, real:646.2, sub:[
+        {nome:'Sálarios', prev:1111.0, tend:1109.8, real:485.1},
+        {nome:'Encargos Sociais / Impostos', prev:891.0, tend:891.0, real:0},
+        {nome:'Rescisões', prev:21.0, tend:35.1, real:14.1},
+        {nome:'Outros gastos c/pessoal de apoio', prev:273.1, tend:273.5, real:147.0, sub:[
+          {nome:'Alimentação Funcionários', prev:113.6, tend:113.6, real:28.6},
+          {nome:'Assistencia Médica', prev:101.5, tend:103.8, real:100.3},
+          {nome:'VT', prev:38.0, tend:38.0, real:0},
+          {nome:'Estagiarios', prev:20.0, tend:18.2, real:18.2},
+        ]},
+      ]},
+      {nome:'Despesas de Funcionamento', prev:1080.8, tend:1077.7, real:442.7, sub:[
+        {nome:'Serviços de limpeza e Segurança', prev:304.0, tend:303.2, real:206.2},
+        {nome:'Contratos', prev:240.8, tend:241.4, real:56.4},
+        {nome:'Fornecedores Diversos', prev:536.0, tend:533.1, real:180.1},
+      ]},
+      {nome:'Despesas Fixas', prev:348.1, tend:347.7, real:59.8, sub:[
+        {nome:'água e esgoto', prev:120.8, tend:120.8, real:0.8},
+        {nome:'Energia Eletrica', prev:134.7, tend:134.5, real:48.1},
+        {nome:'Gás', prev:80.0, tend:79.9, real:3.2},
+        {nome:'Comunicações', prev:12.6, tend:12.4, real:7.6},
+        {nome:'Combustivel do Gerador', prev:0, tend:0, real:0},
+      ]},
+      {nome:'Esporte', prev:117.4, tend:118.5, real:71.5},
+      {nome:'Eventos', prev:65.4, tend:50.9, real:1.9},
+      {nome:'Taxas e Impostos', prev:159.0, tend:157.0, real:7.0},
+      {nome:'Imobilizado', prev:36.3, tend:36.2, real:8.0},
+      {nome:'Tarifas e Desp. Bancárias', prev:9.3, tend:9.6, real:5.9},
+      {nome:'Contingências (Indenizações)', prev:12.9, tend:9.9, real:0},
     ],
     receitas: [
-      {nome:'Boletos', prev:1480.0, tend:1480.8, real:319.8},
+      {nome:'Boletos', prev:1480.0, tend:1484.2, real:691.2},
       {nome:'Débito em Conta', prev:692.0, tend:692.0, real:0},
-      {nome:'Receitas Diversas', prev:762.0, tend:758.1, real:108.1},
-      {nome:'Cartões Crédito', prev:663.0, tend:663.0, real:91.0},
-      {nome:'Cartões Débito', prev:241.0, tend:235.2, real:25.2},
+      {nome:'Receitas Diversas', prev:762.0, tend:754.4, real:338.4},
+      {nome:'Cartões Crédito', prev:663.0, tend:661.8, real:282.8},
+      {nome:'Cartões Débito', prev:241.0, tend:225.8, real:76.8},
       {nome:'Cheque pré-datados', prev:0, tend:0, real:0},
       {nome:'Rendimento Aplicação', prev:0, tend:0.1, real:0.1},
       {nome:'Patrocínios', prev:0, tend:0, real:0},
     ],
     totaisReceitaDespesa: {
       previsto:  {receita:3838.0, despesa:4125.2},
-      tendencia: {receita:3829.1, despesa:4126.4},
-      realizado: {receita:544.1, despesa:829.3},
+      tendencia: {receita:3818.3, despesa:4116.9},
+      realizado: {receita:1389.3, despesa:1243.0},
     },
     // Cronograma VIGENTE da conta dos Indices, pagina 2 da Relacao de
-    // Necessidades de 04/12: 28 lancamentos de 02/12/2026 a 20/12/2027,
-    // somando R$ 953.294,41, exatamente o TOTAL impresso na fonte. Nenhuma
-    // parcela duplicada e nada classificado como realizado: sao compromissos
-    // futuros. A programacao de novembro fica guardada naquele mes e os dois
-    // conjuntos nunca sao somados.
+    // Necessidades de 14/12: 25 lancamentos de 09/12/2026 a 20/12/2027,
+    // somando R$ 913.727,90, exatamente o TOTAL impresso na fonte.
+    // SUBSTITUI o cronograma de 04/12 (28 lancamentos, R$ 953.294,41) — nao
+    // soma. A diferenca de R$ 39.566,51 sao parcelas ja liquidadas que sairam
+    // da programacao. Nada aqui esta classificado como realizado: sao
+    // compromissos futuros, e nenhuma parcela aparece duas vezes.
     obras: [
-      {data:'02/12/2026', fornecedor:'Cesar V da Luz e Merelo Cia ltda', projeto:'Caminho Alternativo', valor:18795.00},
-      {data:'02/12/2026', fornecedor:'Telles Engenharia e Construções ltda', projeto:'Estrut. Vest. Buffet Bet.', valor:7865.87},
-      {data:'04/12/2026', fornecedor:'GALBO Parc 4', projeto:'Quadro Elétr. Piscina', valor:8119.30},
-      {data:'04/12/2026', fornecedor:'WTEC Móveis e Equip Tecnicos Parc 2/3', projeto:'Armários Inteligentes', valor:30516.96},
-      {data:'10/12/2026', fornecedor:'Cesar V da Luz e Merelo Cia ltda', projeto:'Luminária Tênis', valor:7992.00},
+      {data:'09/12/2026', fornecedor:'3c Arquitetura e Urbanismo Soc Simples', projeto:'Plano Diretor', valor:25730.62},
+      {data:'15/12/2026', fornecedor:'Cesar V da Luz e Merelo Cia ltda', projeto:'Luminária Tênis', valor:7992.00},
       {data:'16/12/2026', fornecedor:'CL Soluções em Engenharia ltda', projeto:'Salão Panorâmico', valor:145200.00},
-      {data:'16/12/2026', fornecedor:'CL Soluções em Engenharia ltda Parc 1/3', projeto:'Passarela Sl. Panorâmico', valor:7130.97},
+      {data:'16/12/2026', fornecedor:'CL Soluções em Engenharia ltda Parc 1/3', projeto:'Passarela Sl. Panorâm.', valor:7130.97},
       {data:'16/12/2026', fornecedor:'GALBO Parc 4', projeto:'Quadro Elétr. Piscina', valor:12178.95},
       {data:'21/12/2026', fornecedor:'MTX Parc 3/15', projeto:'Aparelh. Musculação', valor:45333.38},
       {data:'04/01/2027', fornecedor:'Santori Comerci de Móveis Parc 1/4', projeto:'Playground Piscina', valor:21372.00},
       {data:'06/01/2027', fornecedor:'WTEC Móveis e Equip Tecnicos Parc 3/3', projeto:'Armários Inteligentes', valor:30516.96},
       {data:'20/01/2027', fornecedor:'MTX Parc 4/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'25/01/2027', fornecedor:'CL Soluções em Engenharia ltda Parc 2/3', projeto:'Passarela Sl. Panorâmico', valor:5078.23},
+      {data:'25/01/2027', fornecedor:'CL Soluções em Engenharia ltda Parc 2/3', projeto:'Passarela Sl. Panorâm.', valor:5078.23},
       {data:'03/02/2027', fornecedor:'Santori Comerci de Móveis Parc 2/4', projeto:'Playground Piscina', valor:21372.00},
       {data:'19/02/2027', fornecedor:'MTX Parc 5/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'25/02/2027', fornecedor:'CL Soluções em Engenharia ltda Parc 3/3', projeto:'Passarela Sl. Panorâmico', valor:5078.23},
+      {data:'25/02/2027', fornecedor:'CL Soluções em Engenharia ltda Parc 3/3', projeto:'Passarela Sl. Panorâm.', valor:5078.23},
       {data:'03/03/2027', fornecedor:'Santori Comerci de Móveis Parc 3/4', projeto:'Playground Piscina', valor:21372.00},
       {data:'20/03/2027', fornecedor:'MTX Parc 6/15', projeto:'Aparelh. Musculação', valor:45333.38},
       {data:'05/04/2027', fornecedor:'Santori Comerci de Móveis Parc 4/4', projeto:'Playground Piscina', valor:21372.00},
@@ -11166,21 +11242,21 @@ const DADOS_MES = {
       {data:'20/11/2027', fornecedor:'MTX Parc 14/15', projeto:'Aparelh. Musculação', valor:45333.38},
       {data:'20/12/2027', fornecedor:'MTX Parc 15/15', projeto:'Aparelh. Musculação', valor:45333.38},
     ],
-    obrasTotal: 953294.41,
-    // 04/12: banco -905.846 + indices 1.627.048 = 721.202, o saldo final
-    // declarado. Percentuais derivados do proprio saldo: -905,8/721,2 =
-    // -125,6% e 1.627,0/721,2 = 225,6% (somam 100%).
-    caixaLivre: -905.8, fundoObras: 1627.0, resultadoOper: -285.1, saldoTotal: 721.2,
-    caixaLivrePct: -125.6, fundoObrasPct: 225.6, negativo: true,
-    receitaReal: 544.1, despesaReal: 829.3,
-    resultadoLiquido: -388.1,
-    resultadoOperTendencia: -297.3, resultadoOperPrevisto: -287.2,
-    naoOperacionais: {previsto:-91.1, tendencia:-90.8, realizado:-65.0},
-    resultadoLiquidoTendencia: -388.1,
-    saldoBancoObservacaoFonte: 'O relatório de DEZ2026 traz, na última linha, o rótulo congelado "SALDO BANCO 31/07/2026" com R$ 683,2 mil. O valor nao corresponde a julho nem a data do cabecalho (04/12, R$ 721,2 mil): equivale a posicao projetada para 30/12/2026 na Relacao de Necessidades (banco -918.007 + indices 1.601.213 = 683.206). O número fica exatamente como veio da fonte e nenhuma data nova foi atribuída a ele.',
-    dataReferencia: '04/12/2026',
+    obrasTotal: 913727.90,
+    // 10/12: banco -474.395 + indices 1.601.555 = 1.127.160, o saldo final
+    // declarado (1.127,2). Percentuais derivados do proprio saldo:
+    // -474,4/1.127,2 = -42,1% e 1.601,6/1.127,2 = 142,1% (somam 100%).
+    caixaLivre: -474.4, fundoObras: 1601.6, resultadoOper: 146.3, saldoTotal: 1127.2,
+    caixaLivrePct: -42.1, fundoObrasPct: 142.1, negativo: true,
+    receitaReal: 1389.3, despesaReal: 1243.0,
+    resultadoLiquido: -406.9,
+    resultadoOperTendencia: -298.6, resultadoOperPrevisto: -287.2,
+    naoOperacionais: {previsto:-91.1, tendencia:-108.3, realizado:-90.5},
+    resultadoLiquidoTendencia: -406.9,
+    saldoBancoObservacaoFonte: 'O relatório de DEZ2026 recebido em 14/12 traz, na última linha, o rótulo congelado "SALDO BANCO 31/07/2026" com R$ 664,4 mil. O valor não corresponde a julho nem à data do cabeçalho (10/12, R$ 1.127,2 mil): equivale à posição projetada para 30/12/2026 na Relação de Necessidades (banco -919.335 + índices 1.583.712 = 664.377). É o mesmo comportamento do relatório anterior, cujo rótulo congelado apontava para o 30/12 daquela projeção. O número fica exatamente como veio da fonte e nenhuma data nova foi atribuída a ele.',
+    dataReferencia: '10/12/2026',
     fechado: false,
-    ptoAtencao: '<b>Dezembro em andamento — posição de 04/12/2026.</b> Os números de realizado cobrem apenas os quatro primeiros dias do mês e não devem ser lidos como fechamento.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">1 · O QUE JÁ CORREU ATÉ 04/12</b><br>Receita realizada de <b>R$ 544,1 mil</b> e despesa de <b>R$ 829,3 mil</b>, com resultado operacional realizado de <b style="color:var(--red);">-R$ 285,1 mil</b>. É efeito de calendário: a despesa de início de mês corre antes da arrecadação, que se concentra nos vencimentos de boleto e débito em conta.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">2 · O QUE É TENDÊNCIA E PROJEÇÃO</b><br>A projeção de fechamento é a coluna de tendência: receita de <b>R$ 3.829,1 mil</b> e despesa de <b>R$ 4.126,4 mil</b>, levando a um <b style="color:var(--red);">resultado operacional projetado de -R$ 297,3 mil</b>, próximo dos -R$ 287,2 mil já previstos. <b>Dezembro nasce no vermelho por orçamento</b>, não por desvio: o previsto já apontava déficit operacional. A despesa de pessoal do mês (R$ 2.299,9 mil de tendência) é 11,5% maior que a de novembro, o que é esperado na competência do 13º salário. Com a conta dos Índices (R$ 90,8 mil), o <b style="color:var(--red);">resultado líquido projetado é -R$ 388,1 mil</b>.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">3 · CAIXA E LIMITE DE CRÉDITO</b><br>Em 04/12 o caixa próprio está <b style="color:var(--red);">negativo em R$ 905,8 mil</b> e o saldo total de R$ 721,2 mil só é positivo pelos R$ 1.627,0 mil da conta dos Índices Construtivos. A projeção da Controladoria mantém o caixa próprio negativo até <b>10/12</b>, vira positivo entre 11 e 17/12 com a arrecadação do meio do mês, e volta ao negativo em 18/12, quando sai a folha. O total disponível, somando caixa, conta dos Índices e o limite de R$ 6,4 milhões, <b>não cai abaixo de R$ 6,4 milhões em nenhuma posição até 31/03/2027</b> — o ponto mais apertado da série é <b>08/01/2027</b>, com R$ 6.569,5 mil.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">4 · COMPROMISSOS DAS OBRAS</b><br>O cronograma da conta dos Índices soma <b>R$ 953,3 mil</b> até 20/12/2027, com <b>R$ 283,1 mil concentrados em dezembro/2026</b> — e R$ 217,8 mil deles ainda por desembolsar a partir de 10/12. É recurso vinculado às obras: não entra no caixa operacional nem cobre despesa corrente.'},
+    ptoAtencao: '<b>Dezembro em andamento — saldo bancário posicionado em 10/12/2026, documento recebido em 14/12.</b> O relatório não declara até que dia vai a coluna de realizado; a única data carimbada é a do saldo.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">1 · O QUE JÁ CORREU</b><br>Receita realizada de <b>R$ 1.389,3 mil</b> contra despesa de <b>R$ 1.243,0 mil</b>, com <b style="color:var(--green);">resultado operacional realizado positivo em R$ 146,3 mil</b>. Na posição anterior, de 04/12, esse mesmo indicador estava negativo em R$ 285,1 mil: a virada veio da arrecadação da primeira quinzena, com <b>R$ 691,2 mil em boletos</b> e R$ 282,8 mil em cartões de crédito entrando depois que a despesa de início de mês já havia corrido.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">2 · O QUE É TENDÊNCIA</b><br>A projeção de fechamento piorou levemente: receita de <b>R$ 3.818,3 mil</b> e despesa de <b>R$ 4.116,9 mil</b>, com <b style="color:var(--red);">resultado operacional projetado de -R$ 298,6 mil</b>, contra -R$ 287,2 mil previstos. <b>Dezembro nasce no vermelho por orçamento</b>, não por desvio. A conta de pessoal projeta R$ 2.309,4 mil, a maior do ano, o que é esperado na competência do 13º salário. Com os R$ 108,3 mil da conta dos Índices, o <b style="color:var(--red);">resultado líquido projetado é -R$ 406,9 mil</b> — R$ 18,8 mil pior que a projeção de 04/12.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">3 · CAIXA E LIMITE DE CRÉDITO</b><br>Em 10/12 o caixa próprio está <b style="color:var(--red);">negativo em R$ 474,4 mil</b> e o saldo total de R$ 1.127,2 mil só é positivo pelos R$ 1.601,6 mil da conta dos Índices Construtivos. A projeção vira positiva em <b>11/12</b> e assim fica até 17/12; em <b>18/12 a folha derruba o caixa em R$ 1,52 milhão</b> e ele volta ao negativo, onde permanece até 11/01. O total disponível, somando caixa, conta dos Índices e o limite de R$ 6,4 milhões, <b>não cai abaixo de R$ 6,4 milhões em nenhuma das 76 posições até 31/03/2027</b> — o ponto mais apertado é <b>08/01/2027, com R$ 6.550,6 mil</b>, folga de R$ 150,6 mil sobre o limite.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">4 · COMPROMISSOS DAS OBRAS</b><br>O cronograma da conta dos Índices soma <b>R$ 913,7 mil</b> em 25 parcelas até 20/12/2027, com <b>R$ 243,6 mil em dezembro/2026</b> — dos quais R$ 145,2 mil são a parcela do Salão Panorâmico em 16/12. É recurso vinculado às obras: não entra no caixa operacional nem cobre despesa corrente.'},
 };
 
 // ═══════════════════════════════════════════════════════════
@@ -11311,7 +11387,16 @@ const AUDITORIAS_IMPORT = [
       //     por deducao: e realizado de posicao oficial anterior e so muda com
       //     documento que o declare. Dentro da fonte nova as 45 linhas
       //     encadeiam sem nenhuma quebra.
-      const QUEBRAS_CONHECIDAS = ['28/jul','24/set','28/ago','28/set','09/out','26/out'];
+      //   07/dez — carga de 14/12, Relacao de Necessidades posicao 14/12. A
+      //     serie anterior (posicao 04/12) encerra 04/dez em -905.846; somando
+      //     o movimento de 07/dez (+150.413) daria -755.433, mas a fonte nova
+      //     declara -756.113. Degrau de R$ 680: a Controladoria revisou o
+      //     fechamento de 04/dez (implicitamente -906.526), que esta fonte nao
+      //     reapresenta — ela comeca em 07/dez. O 04/dez NAO foi sobrescrito
+      //     por deducao: e realizado de posicao oficial anterior e so muda com
+      //     documento que o declare. Dentro da fonte nova as 76 linhas
+      //     encadeiam sem nenhuma quebra.
+      const QUEBRAS_CONHECIDAS = ['28/jul','24/set','28/ago','28/set','09/out','26/out','07/dez'];
       const MES_ORD = {jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
       const ordem = d => MES_ORD[d.split('/')[1]] || 0;
       _herdadas = [];
