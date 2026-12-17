@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v432 · 14/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v434 · 17/12/2026
      Fluxo de Caixa: novembro FECHADO em 30/11 (oper. +196,8 mil, liquido
      -379,6 mil, saldo 1.071,3 mil) e dezembro ABERTO na posicao 04/12
      (oper. tendencia -297,3 mil, liquido -388,1 mil, saldo 721,2 mil).
@@ -1747,6 +1747,7 @@
         <button class="rh-subtab-btn" id="subtabBtnSat" onclick="mudarSubAbaRet('sat')">💬 Satisfação</button>
         <button class="rh-subtab-btn" id="subtabBtnOcor" onclick="mudarSubAbaRet('ocor')">📋 Ocorrências</button>
         <button class="rh-subtab-btn" id="subtabBtnDeslig" onclick="mudarSubAbaRet('deslig')">🚪 Desligamento</button>
+        <button class="rh-subtab-btn" id="subtabBtnRev" onclick="mudarSubAbaRet('rev')">🔁 Reversibilidade</button>
       </div>
       <div id="retSubRet">
         <div id="retencaoConteudo"></div>
@@ -1775,6 +1776,9 @@
       <div id="retSubDeslig" style="display:none;">
         <div class="section-title">Desligamento<div class="line"></div></div>
         <div id="desligamentoConteudo"></div>
+      </div>
+      <div id="retSubRev" style="display:none;">
+        <div id="retSubRevConteudo"></div>
       </div>
     </div>
 
@@ -2248,78 +2252,107 @@ const PROJECAO = [
   {d:'08/dez', mov:189505, banco:-566608, indices:1627048, total:7460440.46},
   {d:'09/dez', mov:82431, banco:-484177, indices:1601555, total:7517378.24},
   {d:'10/dez', mov:9782, banco:-474395, indices:1601555, total:7527160.14},
-  {d:'11/dez', mov:948516, banco:474120, indices:1601555, total:8475675.64},
-  {d:'14/dez', mov:231422, banco:705542, indices:1601555, total:8707097.64},
-  {d:'15/dez', mov:59873, banco:765415, indices:1601555, total:8766970.64},
-  {d:'16/dez', mov:-3136, banco:762279, indices:1437045, total:8599324.44},
-  {d:'17/dez', mov:-3121, banco:759158, indices:1629045, total:8788203.54},
-  {d:'18/dez', mov:-1518578, banco:-759420, indices:1629045, total:7269625.36},
-  {d:'21/dez', mov:94431, banco:-664989, indices:1583712, total:7318722.88},
-  {d:'22/dez', mov:4899, banco:-660090, indices:1583712, total:7323621.99},
-  {d:'23/dez', mov:-88287, banco:-748377, indices:1583712, total:7235335.27},
-  {d:'24/dez', mov:1950, banco:-746427, indices:1583712, total:7237285.27},
-  {d:'28/dez', mov:-39250, banco:-785677, indices:1583712, total:7198035.27},
-  {d:'29/dez', mov:21791, banco:-763885, indices:1583712, total:7219826.73},
-  {d:'30/dez', mov:-155450, banco:-919335, indices:1583712, total:7064376.73},
-  {d:'04/jan', y:2027, mov:-9500, banco:-928835, indices:1562340, total:7033504.73},
-  {d:'05/jan', y:2027, mov:49300, banco:-879535, indices:1562340, total:7082804.73},
-  {d:'06/jan', y:2027, mov:99450, banco:-780085, indices:1531823, total:7151737.77},
-  {d:'07/jan', y:2027, mov:-551050, banco:-1331135, indices:1531823, total:6600687.77},
-  {d:'08/jan', y:2027, mov:-50050, banco:-1381185, indices:1531823, total:6550637.77},
-  {d:'11/jan', y:2027, mov:110700, banco:-1270485, indices:1531823, total:6661337.77},
-  {d:'12/jan', y:2027, mov:1311500, banco:41015, indices:1531823, total:7972837.77},
-  {d:'13/jan', y:2027, mov:-90450, banco:-49435, indices:1531823, total:7882387.77},
-  {d:'14/jan', y:2027, mov:89950, banco:40515, indices:1531823, total:7972337.77},
-  {d:'15/jan', y:2027, mov:15950, banco:56465, indices:1531823, total:7988287.77},
-  {d:'18/jan', y:2027, mov:-15050, banco:41415, indices:1723823, total:8165237.77},
-  {d:'19/jan', y:2027, mov:-15050, banco:26365, indices:1723823, total:8150187.77},
-  {d:'20/jan', y:2027, mov:-1015600, banco:-989235, indices:1678490, total:7089254.39},
-  {d:'21/jan', y:2027, mov:14950, banco:-974285, indices:1678490, total:7104204.39},
-  {d:'22/jan', y:2027, mov:4950, banco:-969335, indices:1678490, total:7109154.39},
-  {d:'25/jan', y:2027, mov:-25100, banco:-994435, indices:1673412, total:7078976.16},
-  {d:'26/jan', y:2027, mov:-23050, banco:-1017485, indices:1673412, total:7055926.16},
-  {d:'27/jan', y:2027, mov:-39250, banco:-1056735, indices:1673412, total:7016676.16},
-  {d:'28/jan', y:2027, mov:14950, banco:-1041785, indices:1673412, total:7031626.16},
-  {d:'29/jan', y:2027, mov:-26000, banco:-1067785, indices:1673412, total:7005626.16},
-  {d:'01/fev', y:2027, mov:24000, banco:-1043785, indices:1673412, total:7029626.16},
-  {d:'03/fev', y:2027, mov:19300, banco:-1024485, indices:1652040, total:7027554.16},
-  {d:'04/fev', y:2027, mov:128900, banco:-895585, indices:1652040, total:7156454.16},
-  {d:'05/fev', y:2027, mov:-235600, banco:-1131185, indices:1652040, total:6920854.16},
-  {d:'10/fev', y:2027, mov:-114700, banco:-1245885, indices:1652040, total:6806154.16},
-  {d:'11/fev', y:2027, mov:1456500, banco:210615, indices:1652040, total:8262654.16},
-  {d:'12/fev', y:2027, mov:-178750, banco:31865, indices:1652040, total:8083904.16},
-  {d:'15/fev', y:2027, mov:50950, banco:82815, indices:1652040, total:8134854.16},
-  {d:'16/fev', y:2027, mov:-20050, banco:62765, indices:1652040, total:8114804.16},
-  {d:'17/fev', y:2027, mov:-5050, banco:57715, indices:1844040, total:8301754.16},
-  {d:'18/fev', y:2027, mov:-60050, banco:-2335, indices:1844040, total:8241704.16},
-  {d:'19/fev', y:2027, mov:-1032600, banco:-1034935, indices:1798706, total:7163770.78},
-  {d:'22/fev', y:2027, mov:4950, banco:-1029985, indices:1798706, total:7168720.78},
-  {d:'23/fev', y:2027, mov:-41100, banco:-1071085, indices:1798706, total:7127620.78},
-  {d:'24/fev', y:2027, mov:-33050, banco:-1104135, indices:1798706, total:7094570.78},
-  {d:'25/fev', y:2027, mov:24950, banco:-1079185, indices:1793628, total:7114442.55},
-  {d:'26/fev', y:2027, mov:-85200, banco:-1164385, indices:1793628, total:7029242.55},
-  {d:'01/mar', y:2027, mov:26900, banco:-1137485, indices:1793628, total:7056142.55},
-  {d:'02/mar', y:2027, mov:42500, banco:-1094985, indices:1793628, total:7098642.55},
-  {d:'03/mar', y:2027, mov:99300, banco:-995685, indices:1793628, total:7197942.55},
-  {d:'04/mar', y:2027, mov:109900, banco:-885785, indices:1793628, total:7307842.55},
-  {d:'05/mar', y:2027, mov:-331600, banco:-1217385, indices:1793628, total:6976242.55},
-  {d:'08/mar', y:2027, mov:139900, banco:-1077485, indices:1793628, total:7116142.55},
-  {d:'09/mar', y:2027, mov:-17300, banco:-1094785, indices:1793628, total:7098842.55},
-  {d:'10/mar', y:2027, mov:-163500, banco:-1258285, indices:1793628, total:6935342.55},
-  {d:'11/mar', y:2027, mov:1481500, banco:223215, indices:1793628, total:8416842.55},
-  {d:'12/mar', y:2027, mov:-102250, banco:120965, indices:1793628, total:8314592.55},
-  {d:'15/mar', y:2027, mov:25900, banco:146865, indices:1793628, total:8340492.55},
-  {d:'16/mar', y:2027, mov:-35100, banco:111765, indices:1793628, total:8305392.55},
-  {d:'17/mar', y:2027, mov:-21100, banco:90665, indices:1985628, total:8476292.55},
-  {d:'18/mar', y:2027, mov:14900, banco:105565, indices:1985628, total:8491192.55},
-  {d:'19/mar', y:2027, mov:-1036600, banco:-931035, indices:1985628, total:7454592.55},
-  {d:'22/mar', y:2027, mov:-10100, banco:-941135, indices:1985628, total:7444492.55},
-  {d:'23/mar', y:2027, mov:-50100, banco:-991235, indices:1985628, total:7394492.55},
-  {d:'24/mar', y:2027, mov:-33100, banco:-1024335, indices:1985628, total:7361292.55},
-  {d:'25/mar', y:2027, mov:-173300, banco:-1197635, indices:1985628, total:7187992.55},
-  {d:'29/mar', y:2027, mov:-5100, banco:-1202735, indices:1985628, total:7182892.55},
-  {d:'30/mar', y:2027, mov:4000, banco:-1198735, indices:1985628, total:7186892.55},
-  {d:'31/mar', y:2027, mov:-5100, banco:-1203835, indices:1985628, total:7181792.55},
+  // ── RELACAO DE NECESSIDADES DE 17/12/2026 ────────────────────────────
+  // SUBSTITUI a projecao de 14/12 de 11/dez em diante. O realizado ate
+  // 10/dez acima fica INTACTO.
+  // HORIZONTE AMPLIADO: a fonte agora vai ate 30/04/2027 (antes 31/03).
+  // 93 posicoes de 11/12/2026 a 30/04/2027, encadeamento sem nenhuma
+  // quebra interna, e banco + indices + limite de 6.400.000 reproduz o
+  // Total Disponivel declarado em TODAS as 93 linhas, sem excecao — o
+  // desvio de R$ 99,55 em 23/03 da fonte anterior nao se repete aqui.
+  {d:'11/dez', mov:1084059, banco:609427, indices:1588575, total:8598001.60},
+  {d:'14/dez', mov:80359, banco:689786, indices:1588575, total:8678360.41},
+  {d:'15/dez', mov:-70247, banco:619538, indices:1588575, total:8608113.19},
+  {d:'16/dez', mov:27864, banco:647402, indices:1424065, total:8471466.99},
+  {d:'17/dez', mov:85379, banco:732781, indices:1616065, total:8748846.09},
+  {d:'18/dez', mov:-1490878, banco:-758097, indices:1616065, total:7257967.91},
+  {d:'21/dez', mov:91681, banco:-666416, indices:1570731, total:7304315.43},
+  {d:'22/dez', mov:-5051, banco:-671467, indices:1570731, total:7299264.54},
+  {d:'23/dez', mov:-88287, banco:-759754, indices:1570731, total:7210977.82},
+  {d:'24/dez', mov:1950, banco:-757804, indices:1570731, total:7212927.82},
+  {d:'28/dez', mov:-36450, banco:-794254, indices:1570731, total:7176477.82},
+  {d:'29/dez', mov:41791, banco:-752462, indices:1570731, total:7218269.28},
+  {d:'30/dez', mov:-155000, banco:-907462, indices:1570731, total:7063269.28},
+  {d:'04/jan', y:2027, mov:-37500, banco:-944962, indices:1549359, total:7004397.28},
+  {d:'05/jan', y:2027, mov:49300, banco:-895662, indices:1549359, total:7053697.28},
+  {d:'06/jan', y:2027, mov:99450, banco:-796212, indices:1518843, total:7122630.32},
+  {d:'07/jan', y:2027, mov:-551050, banco:-1347262, indices:1518843, total:6571580.32},
+  {d:'08/jan', y:2027, mov:-50050, banco:-1397312, indices:1518843, total:6521530.32},
+  {d:'11/jan', y:2027, mov:110700, banco:-1286612, indices:1518843, total:6632230.32},
+  {d:'12/jan', y:2027, mov:1311500, banco:24888, indices:1518843, total:7943730.32},
+  {d:'13/jan', y:2027, mov:-90450, banco:-65562, indices:1518843, total:7853280.32},
+  {d:'14/jan', y:2027, mov:89950, banco:24388, indices:1518843, total:7943230.32},
+  {d:'15/jan', y:2027, mov:-24750, banco:-362, indices:1518843, total:7918480.32},
+  {d:'18/jan', y:2027, mov:-15050, banco:-15412, indices:1710843, total:8095430.32},
+  {d:'19/jan', y:2027, mov:-15050, banco:-30462, indices:1710843, total:8080380.32},
+  {d:'20/jan', y:2027, mov:-1015600, banco:-1046062, indices:1665509, total:7019446.94},
+  {d:'21/jan', y:2027, mov:14950, banco:-1031112, indices:1665509, total:7034396.94},
+  {d:'22/jan', y:2027, mov:4950, banco:-1026162, indices:1665509, total:7039346.94},
+  {d:'25/jan', y:2027, mov:-25100, banco:-1051262, indices:1660431, total:7009168.71},
+  {d:'26/jan', y:2027, mov:-23050, banco:-1074312, indices:1660431, total:6986118.71},
+  {d:'27/jan', y:2027, mov:-39250, banco:-1113562, indices:1660431, total:6946868.71},
+  {d:'28/jan', y:2027, mov:14950, banco:-1098612, indices:1660431, total:6961818.71},
+  {d:'29/jan', y:2027, mov:-26000, banco:-1124612, indices:1660431, total:6935818.71},
+  {d:'01/fev', y:2027, mov:24000, banco:-1100612, indices:1660431, total:6959818.71},
+  {d:'03/fev', y:2027, mov:19300, banco:-1081312, indices:1639059, total:6957746.71},
+  {d:'04/fev', y:2027, mov:128900, banco:-952412, indices:1639059, total:7086646.71},
+  {d:'05/fev', y:2027, mov:-235600, banco:-1188012, indices:1639059, total:6851046.71},
+  {d:'10/fev', y:2027, mov:-114700, banco:-1302712, indices:1639059, total:6736346.71},
+  {d:'11/fev', y:2027, mov:1456500, banco:153788, indices:1639059, total:8192846.71},
+  {d:'12/fev', y:2027, mov:-178750, banco:-24962, indices:1639059, total:8014096.71},
+  {d:'15/fev', y:2027, mov:50950, banco:25988, indices:1639059, total:8065046.71},
+  {d:'16/fev', y:2027, mov:-20050, banco:5938, indices:1639059, total:8044996.71},
+  {d:'17/fev', y:2027, mov:-5050, banco:888, indices:1831059, total:8231946.71},
+  {d:'18/fev', y:2027, mov:-60050, banco:-59162, indices:1831059, total:8171896.71},
+  {d:'19/fev', y:2027, mov:-1032600, banco:-1091762, indices:1785726, total:7093963.33},
+  {d:'22/fev', y:2027, mov:4950, banco:-1086812, indices:1785726, total:7098913.33},
+  {d:'23/fev', y:2027, mov:-41100, banco:-1127912, indices:1785726, total:7057813.33},
+  {d:'24/fev', y:2027, mov:-33050, banco:-1160962, indices:1785726, total:7024763.33},
+  {d:'25/fev', y:2027, mov:24950, banco:-1136012, indices:1780647, total:7044635.10},
+  {d:'26/fev', y:2027, mov:-85200, banco:-1221212, indices:1780647, total:6959435.10},
+  {d:'01/mar', y:2027, mov:26900, banco:-1194312, indices:1780647, total:6986335.10},
+  {d:'02/mar', y:2027, mov:42500, banco:-1151812, indices:1780647, total:7028835.10},
+  {d:'03/mar', y:2027, mov:99300, banco:-1052512, indices:1780647, total:7128135.10},
+  {d:'04/mar', y:2027, mov:109900, banco:-942612, indices:1780647, total:7238035.10},
+  {d:'05/mar', y:2027, mov:-331600, banco:-1274212, indices:1780647, total:6906435.10},
+  {d:'08/mar', y:2027, mov:139900, banco:-1134312, indices:1780647, total:7046335.10},
+  {d:'09/mar', y:2027, mov:-17300, banco:-1151612, indices:1780647, total:7029035.10},
+  {d:'10/mar', y:2027, mov:-163500, banco:-1315112, indices:1780647, total:6865535.10},
+  {d:'11/mar', y:2027, mov:1481500, banco:166388, indices:1780647, total:8347035.10},
+  {d:'12/mar', y:2027, mov:-102250, banco:64138, indices:1780647, total:8244785.10},
+  {d:'15/mar', y:2027, mov:25900, banco:90038, indices:1780647, total:8270685.10},
+  {d:'16/mar', y:2027, mov:-35100, banco:54938, indices:1780647, total:8235585.10},
+  {d:'17/mar', y:2027, mov:-21100, banco:33838, indices:1972647, total:8406485.10},
+  {d:'18/mar', y:2027, mov:14900, banco:48738, indices:1972647, total:8421385.10},
+  {d:'19/mar', y:2027, mov:-1036600, banco:-987862, indices:1972647, total:7384785.10},
+  {d:'22/mar', y:2027, mov:-10100, banco:-997962, indices:1972647, total:7374685.10},
+  {d:'23/mar', y:2027, mov:-50100, banco:-1048062, indices:1972647, total:7324585.10},
+  {d:'24/mar', y:2027, mov:-33100, banco:-1081162, indices:1972647, total:7291485.10},
+  {d:'25/mar', y:2027, mov:-173300, banco:-1254462, indices:1972647, total:7118185.10},
+  {d:'29/mar', y:2027, mov:-5100, banco:-1259562, indices:1972647, total:7113085.10},
+  {d:'30/mar', y:2027, mov:4000, banco:-1255562, indices:1972647, total:7117085.10},
+  {d:'31/mar', y:2027, mov:-5100, banco:-1260662, indices:1972647, total:7111985.10},
+  {d:'01/abr', y:2027, mov:40500, banco:-1220162, indices:1972647, total:7152485.10},
+  {d:'02/abr', y:2027, mov:-15700, banco:-1235862, indices:1972647, total:7136785.10},
+  {d:'05/abr', y:2027, mov:-25800, banco:-1261662, indices:1951275, total:7089613.10},
+  {d:'06/abr', y:2027, mov:-365700, banco:-1627362, indices:1951275, total:6723913.10},
+  {d:'07/abr', y:2027, mov:144800, banco:-1482562, indices:1951275, total:6868713.10},
+  {d:'08/abr', y:2027, mov:84800, banco:-1397762, indices:1951275, total:6953513.10},
+  {d:'09/abr', y:2027, mov:22600, banco:-1375162, indices:1951275, total:6976113.10},
+  {d:'12/abr', y:2027, mov:47500, banco:-1327662, indices:1951275, total:7023613.10},
+  {d:'13/abr', y:2027, mov:1107250, banco:-220412, indices:1951275, total:8130863.10},
+  {d:'14/abr', y:2027, mov:199000, banco:-21412, indices:1951275, total:8329863.10},
+  {d:'15/abr', y:2027, mov:35800, banco:14388, indices:1951275, total:8365663.10},
+  {d:'16/abr', y:2027, mov:-65100, banco:-50712, indices:2143275, total:8492563.10},
+  {d:'19/abr', y:2027, mov:14900, banco:-35812, indices:2143275, total:8507463.10},
+  {d:'20/abr', y:2027, mov:-1002600, banco:-1038412, indices:2097942, total:7459529.72},
+  {d:'22/abr', y:2027, mov:-50, banco:-1038462, indices:2097942, total:7459479.72},
+  {d:'23/abr', y:2027, mov:-84100, banco:-1122562, indices:2097942, total:7375379.72},
+  {d:'26/abr', y:2027, mov:-44050, banco:-1166612, indices:2097942, total:7331329.72},
+  {d:'27/abr', y:2027, mov:-15350, banco:-1181962, indices:2097942, total:7315979.72},
+  {d:'28/abr', y:2027, mov:-50, banco:-1182012, indices:2097942, total:7315929.72},
+  {d:'29/abr', y:2027, mov:4950, banco:-1177062, indices:2097942, total:7320879.72},
+  {d:'30/abr', y:2027, mov:-16000, banco:-1193062, indices:2097942, total:7304879.72},
 ];
 const LIMITE_CREDITO_TOTAL = 6400000;
 
@@ -11163,50 +11196,50 @@ const DADOS_MES = {
     // entram em `sub`, sem serem somadas de novo — importadas conforme pedido,
     // sem dupla contagem.
     despesas: [
-      {nome:'Pessoal de Apoio', prev:2296.1, tend:2309.4, real:646.2, sub:[
-        {nome:'Sálarios', prev:1111.0, tend:1109.8, real:485.1},
-        {nome:'Encargos Sociais / Impostos', prev:891.0, tend:891.0, real:0},
+      {nome:'Pessoal de Apoio', prev:2296.1, tend:2313.4, real:853.9, sub:[
+        {nome:'Sálarios', prev:1111.0, tend:1109.7, real:639.7},
+        {nome:'Encargos Sociais / Impostos', prev:891.0, tend:891.8, real:4.8},
         {nome:'Rescisões', prev:21.0, tend:35.1, real:14.1},
-        {nome:'Outros gastos c/pessoal de apoio', prev:273.1, tend:273.5, real:147.0, sub:[
-          {nome:'Alimentação Funcionários', prev:113.6, tend:113.6, real:28.6},
+        {nome:'Outros gastos c/pessoal de apoio', prev:273.1, tend:276.8, real:195.3, sub:[
+          {nome:'Alimentação Funcionários', prev:113.6, tend:116.8, real:76.8},
           {nome:'Assistencia Médica', prev:101.5, tend:103.8, real:100.3},
           {nome:'VT', prev:38.0, tend:38.0, real:0},
           {nome:'Estagiarios', prev:20.0, tend:18.2, real:18.2},
         ]},
       ]},
-      {nome:'Despesas de Funcionamento', prev:1080.8, tend:1077.7, real:442.7, sub:[
-        {nome:'Serviços de limpeza e Segurança', prev:304.0, tend:303.2, real:206.2},
-        {nome:'Contratos', prev:240.8, tend:241.4, real:56.4},
-        {nome:'Fornecedores Diversos', prev:536.0, tend:533.1, real:180.1},
+      {nome:'Despesas de Funcionamento', prev:1080.8, tend:1074.8, real:683.8, sub:[
+        {nome:'Serviços de limpeza e Segurança', prev:304.0, tend:302.4, real:241.4},
+        {nome:'Contratos', prev:240.8, tend:236.8, real:106.8},
+        {nome:'Fornecedores Diversos', prev:536.0, tend:535.6, real:335.6},
       ]},
-      {nome:'Despesas Fixas', prev:348.1, tend:347.7, real:59.8, sub:[
-        {nome:'água e esgoto', prev:120.8, tend:120.8, real:0.8},
-        {nome:'Energia Eletrica', prev:134.7, tend:134.5, real:48.1},
+      {nome:'Despesas Fixas', prev:347.1, tend:330.2, real:133.3, sub:[
+        {nome:'água e esgoto', prev:120.8, tend:104.4, real:74.4},
+        {nome:'Energia Eletrica', prev:133.7, tend:133.5, real:48.1},
         {nome:'Gás', prev:80.0, tend:79.9, real:3.2},
         {nome:'Comunicações', prev:12.6, tend:12.4, real:7.6},
         {nome:'Combustivel do Gerador', prev:0, tend:0, real:0},
       ]},
-      {nome:'Esporte', prev:117.4, tend:118.5, real:71.5},
-      {nome:'Eventos', prev:65.4, tend:50.9, real:1.9},
+      {nome:'Esporte', prev:119.4, tend:135.3, real:135.3},
+      {nome:'Eventos', prev:65.4, tend:44.7, real:13.3},
       {nome:'Taxas e Impostos', prev:159.0, tend:157.0, real:7.0},
-      {nome:'Imobilizado', prev:36.3, tend:36.2, real:8.0},
-      {nome:'Tarifas e Desp. Bancárias', prev:9.3, tend:9.6, real:5.9},
+      {nome:'Imobilizado', prev:36.3, tend:36.2, real:9.2},
+      {nome:'Tarifas e Desp. Bancárias', prev:9.3, tend:10.1, real:9.7},
       {nome:'Contingências (Indenizações)', prev:12.9, tend:9.9, real:0},
     ],
     receitas: [
-      {nome:'Boletos', prev:1480.0, tend:1484.2, real:691.2},
-      {nome:'Débito em Conta', prev:692.0, tend:692.0, real:0},
-      {nome:'Receitas Diversas', prev:762.0, tend:754.4, real:338.4},
-      {nome:'Cartões Crédito', prev:663.0, tend:661.8, real:282.8},
-      {nome:'Cartões Débito', prev:241.0, tend:225.8, real:76.8},
+      {nome:'Boletos', prev:1480.0, tend:1519.5, real:1439.5},
+      {nome:'Débito em Conta', prev:692.0, tend:680.4, real:680.4},
+      {nome:'Receitas Diversas', prev:762.0, tend:743.7, real:463.7},
+      {nome:'Cartões Crédito', prev:663.0, tend:660.5, real:386.5},
+      {nome:'Cartões Débito', prev:241.0, tend:220.6, real:115.6},
       {nome:'Cheque pré-datados', prev:0, tend:0, real:0},
-      {nome:'Rendimento Aplicação', prev:0, tend:0.1, real:0.1},
+      {nome:'Rendimento Aplicação', prev:0, tend:0.2, real:0.2},
       {nome:'Patrocínios', prev:0, tend:0, real:0},
     ],
     totaisReceitaDespesa: {
-      previsto:  {receita:3838.0, despesa:4125.2},
-      tendencia: {receita:3818.3, despesa:4116.9},
-      realizado: {receita:1389.3, despesa:1243.0},
+      previsto:  {receita:3838.0, despesa:4126.2},
+      tendencia: {receita:3824.8, despesa:4111.5},
+      realizado: {receita:3085.8, despesa:1845.5},
     },
     // Cronograma VIGENTE da conta dos Indices, pagina 2 da Relacao de
     // Necessidades de 14/12: 25 lancamentos de 09/12/2026 a 20/12/2027,
@@ -11216,7 +11249,7 @@ const DADOS_MES = {
     // da programacao. Nada aqui esta classificado como realizado: sao
     // compromissos futuros, e nenhuma parcela aparece duas vezes.
     obras: [
-      {data:'09/12/2026', fornecedor:'3c Arquitetura e Urbanismo Soc Simples', projeto:'Plano Diretor', valor:25730.62},
+      {data:'11/12/2026', fornecedor:'Eduardo Almeida ltda Parc 2/2', projeto:'Proj. Arquit. Academia Atle.', valor:13139.00},
       {data:'15/12/2026', fornecedor:'Cesar V da Luz e Merelo Cia ltda', projeto:'Luminária Tênis', valor:7992.00},
       {data:'16/12/2026', fornecedor:'CL Soluções em Engenharia ltda', projeto:'Salão Panorâmico', valor:145200.00},
       {data:'16/12/2026', fornecedor:'CL Soluções em Engenharia ltda Parc 1/3', projeto:'Passarela Sl. Panorâm.', valor:7130.97},
@@ -11242,21 +11275,21 @@ const DADOS_MES = {
       {data:'20/11/2027', fornecedor:'MTX Parc 14/15', projeto:'Aparelh. Musculação', valor:45333.38},
       {data:'20/12/2027', fornecedor:'MTX Parc 15/15', projeto:'Aparelh. Musculação', valor:45333.38},
     ],
-    obrasTotal: 913727.90,
+    obrasTotal: 901136.28,
     // 10/12: banco -474.395 + indices 1.601.555 = 1.127.160, o saldo final
     // declarado (1.127,2). Percentuais derivados do proprio saldo:
     // -474,4/1.127,2 = -42,1% e 1.601,6/1.127,2 = 142,1% (somam 100%).
-    caixaLivre: -474.4, fundoObras: 1601.6, resultadoOper: 146.3, saldoTotal: 1127.2,
-    caixaLivrePct: -42.1, fundoObrasPct: 142.1, negativo: true,
-    receitaReal: 1389.3, despesaReal: 1243.0,
-    resultadoLiquido: -406.9,
-    resultadoOperTendencia: -298.6, resultadoOperPrevisto: -287.2,
-    naoOperacionais: {previsto:-91.1, tendencia:-108.3, realizado:-90.5},
-    resultadoLiquidoTendencia: -406.9,
-    saldoBancoObservacaoFonte: 'O relatório de DEZ2026 recebido em 14/12 traz, na última linha, o rótulo congelado "SALDO BANCO 31/07/2026" com R$ 664,4 mil. O valor não corresponde a julho nem à data do cabeçalho (10/12, R$ 1.127,2 mil): equivale à posição projetada para 30/12/2026 na Relação de Necessidades (banco -919.335 + índices 1.583.712 = 664.377). É o mesmo comportamento do relatório anterior, cujo rótulo congelado apontava para o 30/12 daquela projeção. O número fica exatamente como veio da fonte e nenhuma data nova foi atribuída a ele.',
-    dataReferencia: '10/12/2026',
+    caixaLivre: 619.5, fundoObras: 1588.6, resultadoOper: 1240.3, saldoTotal: 2208.1,
+    caixaLivrePct: 28.1, fundoObrasPct: 71.9, negativo: false,
+    receitaReal: 3085.8, despesaReal: 1845.5,
+    resultadoLiquido: -408.0,
+    resultadoOperTendencia: -286.7, resultadoOperPrevisto: -288.2,
+    naoOperacionais: {previsto:-91.1, tendencia:-121.3, realizado:-103.5},
+    resultadoLiquidoTendencia: -408.0,
+    saldoBancoObservacaoFonte: 'O relatório de DEZ2026 recebido em 17/12 mantém, na última linha, o rótulo congelado "SALDO BANCO 31/07/2026", agora com R$ 663,3 mil. O valor não corresponde a julho nem à data do cabeçalho (15/12, R$ 2.208,1 mil): equivale à posição projetada para 30/12/2026 na Relação de Necessidades (banco -907.462 + índices 1.570.731 = 663.269). É o mesmo comportamento dos dois relatórios anteriores, cujos rótulos congelados também apontavam para o 30/12 de cada projeção. O número fica exatamente como veio da fonte e nenhuma data nova foi atribuída a ele.',
+    dataReferencia: '15/12/2026',
     fechado: false,
-    ptoAtencao: '<b>Dezembro em andamento — saldo bancário posicionado em 10/12/2026, documento recebido em 14/12.</b> O relatório não declara até que dia vai a coluna de realizado; a única data carimbada é a do saldo.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">1 · O QUE JÁ CORREU</b><br>Receita realizada de <b>R$ 1.389,3 mil</b> contra despesa de <b>R$ 1.243,0 mil</b>, com <b style="color:var(--green);">resultado operacional realizado positivo em R$ 146,3 mil</b>. Na posição anterior, de 04/12, esse mesmo indicador estava negativo em R$ 285,1 mil: a virada veio da arrecadação da primeira quinzena, com <b>R$ 691,2 mil em boletos</b> e R$ 282,8 mil em cartões de crédito entrando depois que a despesa de início de mês já havia corrido.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">2 · O QUE É TENDÊNCIA</b><br>A projeção de fechamento piorou levemente: receita de <b>R$ 3.818,3 mil</b> e despesa de <b>R$ 4.116,9 mil</b>, com <b style="color:var(--red);">resultado operacional projetado de -R$ 298,6 mil</b>, contra -R$ 287,2 mil previstos. <b>Dezembro nasce no vermelho por orçamento</b>, não por desvio. A conta de pessoal projeta R$ 2.309,4 mil, a maior do ano, o que é esperado na competência do 13º salário. Com os R$ 108,3 mil da conta dos Índices, o <b style="color:var(--red);">resultado líquido projetado é -R$ 406,9 mil</b> — R$ 18,8 mil pior que a projeção de 04/12.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">3 · CAIXA E LIMITE DE CRÉDITO</b><br>Em 10/12 o caixa próprio está <b style="color:var(--red);">negativo em R$ 474,4 mil</b> e o saldo total de R$ 1.127,2 mil só é positivo pelos R$ 1.601,6 mil da conta dos Índices Construtivos. A projeção vira positiva em <b>11/12</b> e assim fica até 17/12; em <b>18/12 a folha derruba o caixa em R$ 1,52 milhão</b> e ele volta ao negativo, onde permanece até 11/01. O total disponível, somando caixa, conta dos Índices e o limite de R$ 6,4 milhões, <b>não cai abaixo de R$ 6,4 milhões em nenhuma das 76 posições até 31/03/2027</b> — o ponto mais apertado é <b>08/01/2027, com R$ 6.550,6 mil</b>, folga de R$ 150,6 mil sobre o limite.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">4 · COMPROMISSOS DAS OBRAS</b><br>O cronograma da conta dos Índices soma <b>R$ 913,7 mil</b> em 25 parcelas até 20/12/2027, com <b>R$ 243,6 mil em dezembro/2026</b> — dos quais R$ 145,2 mil são a parcela do Salão Panorâmico em 16/12. É recurso vinculado às obras: não entra no caixa operacional nem cobre despesa corrente.'},
+    ptoAtencao: '<b>Dezembro em andamento — saldo bancário posicionado em 15/12/2026, documento recebido em 17/12.</b> O relatório não declara até que dia vai a coluna de realizado; a única data carimbada é a do saldo.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">1 · O QUE JÁ CORREU</b><br>Receita realizada de <b>R$ 3.085,8 mil</b> contra despesa de <b>R$ 1.845,5 mil</b>, com <b style="color:var(--green);">resultado operacional realizado de +R$ 1.240,3 mil</b>. O salto frente à posição de 10/12 (+R$ 146,3 mil) vem da arrecadação: <b>os boletos já entregaram R$ 1.439,5 mil dos R$ 1.519,5 mil projetados para o mês</b>, 95% do previsto, e o débito em conta liquidou integralmente os R$ 680,4 mil. A despesa ainda não correu toda — encargos sociais mostram R$ 4,8 mil realizados contra R$ 891,8 mil projetados, e é essa defasagem que infla o realizado do meio do mês.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">2 · O QUE É TENDÊNCIA</b><br>A projeção de fechamento <b>melhorou</b>: receita de <b>R$ 3.824,8 mil</b> e despesa de <b>R$ 4.111,5 mil</b>, com <b style="color:var(--red);">resultado operacional projetado de -R$ 286,7 mil</b>. <b>É a primeira vez no mês em que a tendência fica melhor que o previsto</b> (-R$ 288,2 mil), revertendo os -R$ 298,6 mil da posição anterior — R$ 11,9 mil de ganho, puxado pelos boletos acima do orçado. Os não operacionais pioraram para -R$ 121,3 mil, de modo que o <b style="color:var(--red);">resultado líquido projetado fica em -R$ 408,0 mil</b>, praticamente estável.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">3 · CAIXA E LIMITE DE CRÉDITO</b><br><b style="color:var(--green);">O caixa próprio voltou ao positivo</b>: R$ 619,5 mil em 15/12, contra -R$ 474,4 mil em 10/12. Com os R$ 1.588,6 mil da conta dos Índices, o saldo total chega a R$ 2.208,1 mil. O alívio é temporário: em <b>18/12 a folha retira R$ 1,49 milhão</b> e o caixa volta a -R$ 758,1 mil, onde permanece até 11/01. O total disponível, somando caixa, conta dos Índices e o limite de R$ 6,4 milhões, <b>não cai abaixo de R$ 6,4 milhões em nenhuma das 93 posições até 30/04/2027</b> — o ponto mais apertado é <b>08/01/2027, com R$ 6.521,5 mil</b>, folga de R$ 121,5 mil sobre o limite, R$ 29,1 mil mais justo que na projeção anterior.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">4 · COMPROMISSOS DAS OBRAS</b><br>O cronograma da conta dos Índices soma <b>R$ 901,1 mil</b> em 25 parcelas até 20/12/2027, com <b>R$ 231,0 mil em dezembro/2026</b> — dos quais R$ 145,2 mil são a parcela do Salão Panorâmico em 16/12. Frente à programação de 14/12, <b>saiu a parcela de R$ 25.730,62 do Plano Diretor e entrou a de R$ 13.139,00 do projeto da Academia de Atletismo</b>, em 11/12. A parcela retirada <b>não foi tratada como liquidada</b>: saiu da programação sem comprovação de pagamento. É recurso vinculado às obras: não entra no caixa operacional nem cobre despesa corrente.'},
 };
 
 // ═══════════════════════════════════════════════════════════
@@ -11396,7 +11429,16 @@ const AUDITORIAS_IMPORT = [
       //     por deducao: e realizado de posicao oficial anterior e so muda com
       //     documento que o declare. Dentro da fonte nova as 76 linhas
       //     encadeiam sem nenhuma quebra.
-      const QUEBRAS_CONHECIDAS = ['28/jul','24/set','28/ago','28/set','09/out','26/out','07/dez'];
+      //   11/dez — carga de 17/12, Relacao de Necessidades posicao 17/12. A
+      //     serie anterior (posicao 14/12) encerra 10/dez em -474.395; somando
+      //     o movimento de 11/dez (+1.084.059) daria 609.664, mas a fonte nova
+      //     declara 609.427. Degrau de R$ 237: a Controladoria revisou o
+      //     fechamento de 10/dez (implicitamente -474.632), que esta fonte nao
+      //     reapresenta — ela comeca em 11/dez. O 10/dez NAO foi sobrescrito
+      //     por deducao: e realizado de posicao oficial anterior e so muda com
+      //     documento que o declare. Dentro da fonte nova as 93 linhas
+      //     encadeiam sem nenhuma quebra.
+      const QUEBRAS_CONHECIDAS = ['28/jul','24/set','28/ago','28/set','09/out','26/out','07/dez','11/dez'];
       const MES_ORD = {jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
       const ordem = d => MES_ORD[d.split('/')[1]] || 0;
       _herdadas = [];
@@ -11855,6 +11897,8 @@ const CRA_SUBABAS = [
   {id:'sat',  botao:'subtabBtnSat',  painel:'retSubSat'},
   {id:'ocor',   botao:'subtabBtnOcor',   painel:'retSubOcor'},
   {id:'deslig', botao:'subtabBtnDeslig', painel:'retSubDeslig'},
+  // 17/12: visao de Retencao e Reversibilidade, metodologia 2027.
+  {id:'rev',    botao:'subtabBtnRev',    painel:'retSubRev'},
 ];
 // A tag do cabeçalho da CRA vale para a sub-aba que está na tela. Antes só a
 // Retenção escrevia nela, e o aviso "Sem acordo no período — exibindo todos"
@@ -11918,6 +11962,403 @@ function noFiltroCRA(arr, cob){
   return arr.filter(x => x.mes && keys.includes(x.mes));
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// CRA · RETENÇÃO E REVERSIBILIDADE — METODOLOGIA 2027
+// ═══════════════════════════════════════════════════════════════════════════
+// Implantado em 17/12/2026, ANTES de existir planilha de 2027, para que a
+// primeira carga do novo exercício seja só preencher dados.
+//
+// O QUE MUDA EM 2027 (e só em 2027):
+//   1. licença DEIXA de contar como retenção e ganha indicador proprio;
+//   2. o total de desligamentos segue contando TODAS as categorias e motivos;
+//   3. a taxa de retencao passa a olhar os motivos de ALTA REVERSAO contra os
+//      retidos — a composicao exata do denominador PENDE DE HOMOLOGACAO da
+//      gestora, por isso NENHUMA taxa definitiva e exibida.
+//
+// 2026 NAO E TOCADO: `metodologiaCRA` devolve a regra do exercicio e os
+// indicadores historicos continuam saindo das mesmas bases, com os mesmos
+// numeros. Nada aqui recalcula mes fechado.
+// ───────────────────────────────────────────────────────────────────────────
+
+// Mapeamento CENTRAL dos motivos. Mudou a classificacao? Muda aqui, em um
+// lugar so, e todo o modulo acompanha — cards, graficos, tabelas e totais.
+const CRA_MOTIVOS_REVERSAO = {
+  alta:  ['Não utilização', 'Financeiro', 'Insatisfação'],
+  baixa: ['Desemprego', 'Mudança', 'Pessoal', 'Saúde', 'Separação', 'Troca de categoria', 'Viagem'],
+};
+
+// Motivos que a base de 2026 ja traz e que a gestora AINDA NAO classificou.
+// Ficam identificados um a um, nunca enquadrados por semelhanca: "Localização"
+// parece Mudanca e "Transferência" parece Troca de categoria, mas supor isso
+// mudaria a taxa de retencao sem decisao de quem responde pelo indicador.
+const CRA_MOTIVOS_PENDENTES = ['Transferência', 'Localização', 'Falecimento', 'Outros'];
+
+// Ausencia de motivo NAO e um motivo. Entra em bloco proprio e nunca vira zero
+// nem engrossa "baixa reversao".
+const CRA_MOTIVOS_SEM_INFO = ['Não informado', 'Sem motivo informado', 'Sem informação na fonte', ''];
+
+const CRA_METODOLOGIAS = {
+  2026: { rotulo:'Metodologia 2026', licencaContaRetencao:true,  taxaHomologada:true,
+          nota:'Licenças somam às retenções, como em todo o exercício de 2026.' },
+  2027: { rotulo:'Metodologia 2027', licencaContaRetencao:false, taxaHomologada:false,
+          nota:'Licenças saem da retenção e ganham indicador próprio. A taxa considera os motivos de alta reversão contra os retidos, com o denominador pendente de homologação.' },
+};
+function metodologiaCRA(ano){
+  const a = parseInt(ano, 10);
+  if(!isFinite(a)) return CRA_METODOLOGIAS[2026];
+  return a >= 2027 ? CRA_METODOLOGIAS[2027] : CRA_METODOLOGIAS[2026];
+}
+// Ano do recorte: sai dos filtros globais, sem numero fixo no render.
+function anoVigenteCRA(){
+  const el = document.getElementById('anoFim');
+  const a = el ? parseInt(el.value, 10) : NaN;
+  return isFinite(a) ? a : 2026;
+}
+
+const _semAcento = s => String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function normalizarMotivoCRA(m){ return _semAcento(m).trim().toLowerCase().replace(/\s+/g,' '); }
+function _emLista(m, lista){ const n = normalizarMotivoCRA(m); return lista.some(x=>normalizarMotivoCRA(x)===n); }
+
+// 'alta' | 'baixa' | 'pendente' | 'sem_info'
+function classificarMotivoCRA(motivo){
+  if(motivo == null || String(motivo).trim()==='' ) return 'sem_info';
+  if(_emLista(motivo, CRA_MOTIVOS_SEM_INFO))  return 'sem_info';
+  if(_emLista(motivo, CRA_MOTIVOS_REVERSAO.alta))  return 'alta';
+  if(_emLista(motivo, CRA_MOTIVOS_REVERSAO.baixa)) return 'baixa';
+  return 'pendente';
+}
+const CRA_CLASSES = {
+  alta:     {rotulo:'Alta reversão',        cor:'#00e5a0'},
+  baixa:    {rotulo:'Baixa reversão',       cor:'#3d7bff'},
+  pendente: {rotulo:'Aguardando classificação', cor:'#ffd32a'},
+  sem_info: {rotulo:'Sem motivo informado', cor:'#b0b0d0'},
+};
+
+// Divisao protegida: denominador zero ou ausente devolve null, nunca 0 e nunca
+// NaN. Quem exibe decide o "—".
+function pctSeguroCRA(num, den){
+  if(den == null || !isFinite(den) || den === 0) return null;
+  if(num == null || !isFinite(num)) return null;
+  return (num / den) * 100;
+}
+const _fmtPctCRA = p => (p == null ? '—' : p.toFixed(1).replace('.', ',') + '%');
+const _fmtNumCRA = n => (n == null ? '—' : String(n));
+
+// ── CAMADA REUTILIZAVEL DE TRATAMENTO ──────────────────────────────────────
+// Consome registros individuais OU quadros agregados de motivo e devolve SEMPRE
+// a mesma forma, para que cards, graficos, tabelas e consolidados leiam daqui e
+// nao de numero escrito na tela.
+//   entrada: { competencia, ano, registros:[{id?,motivo,tipo?}], motivos:[{motivo,qtd}],
+//              licencas, retencoes, desligamentosDeclarados }
+//   `tipo`: 'desligamento' | 'retencao' | 'licenca'
+function tratarCRA(entrada){
+  entrada = entrada || {};
+  const ano  = entrada.ano != null ? entrada.ano : anoVigenteCRA();
+  const met  = metodologiaCRA(ano);
+  const avisos = [], ausentes = [], duplicidades = [];
+
+  // 1. normaliza a entrada para uma contagem por motivo, venha de onde vier
+  const porMotivo = {};
+  const addMotivo = (m, q) => {
+    const chave = (m == null || String(m).trim()==='') ? 'Não informado' : String(m).trim();
+    porMotivo[chave] = (porMotivo[chave] || 0) + (q || 0);
+  };
+  let desligamentos = 0, retencoes = 0, licencas = 0;
+
+  if(Array.isArray(entrada.registros) && entrada.registros.length){
+    const vistos = new Set();
+    entrada.registros.forEach((r, i) => {
+      const id = r && (r.id != null ? String(r.id) : null);
+      if(id){
+        if(vistos.has(id)) { duplicidades.push(id); return; }   // nao conta duas vezes
+        vistos.add(id);
+      }
+      const tipo = (r && r.tipo) ? normalizarMotivoCRA(r.tipo) : 'desligamento';
+      if(tipo === 'retencao'){ retencoes++; return; }
+      if(tipo === 'licenca'){  licencas++;  return; }
+      desligamentos++;
+      if(r == null || r.motivo == null || String(r.motivo).trim()==='') ausentes.push('motivo (registro '+(id||i+1)+')');
+      addMotivo(r && r.motivo, 1);
+    });
+  } else if(Array.isArray(entrada.motivos)){
+    entrada.motivos.forEach(x => { addMotivo(x.motivo, x.qtd); desligamentos += (x.qtd||0); });
+    retencoes = entrada.retencoes != null ? entrada.retencoes : null;
+    licencas  = entrada.licencas  != null ? entrada.licencas  : null;
+  } else {
+    return null;   // sem base nenhuma: quem chama mostra "aguardando".
+  }
+  if(entrada.retencoes != null && Array.isArray(entrada.registros) && entrada.registros.length) retencoes = entrada.retencoes;
+  if(entrada.licencas  != null && Array.isArray(entrada.registros) && entrada.registros.length) licencas  = entrada.licencas;
+
+  // 2. classifica e soma por classe
+  const classes = {alta:0, baixa:0, pendente:0, sem_info:0};
+  const linhas = Object.keys(porMotivo).map(m => {
+    const classe = classificarMotivoCRA(m);
+    classes[classe] += porMotivo[m];
+    return {motivo:m, qtd:porMotivo[m], classe:classe, cor:CRA_CLASSES[classe].cor};
+  }).sort((a,b)=>b.qtd-a.qtd);
+  linhas.forEach(l => { l.pct = pctSeguroCRA(l.qtd, desligamentos); });
+
+  // 3. retidos conforme a metodologia do exercicio — e AQUI que 2026 e 2027
+  //    divergem. Em 2026 a licenca soma; em 2027, nao.
+  const retidos = (retencoes == null) ? null
+                : (met.licencaContaRetencao ? retencoes + (licencas || 0) : retencoes);
+
+  // 4. taxa de retencao. Em 2027 o denominador PENDE de homologacao: devolve
+  //    null e `taxaPendente`, para a tela nao inventar um numero.
+  let taxa = null, taxaFormula = null;
+  if(met.taxaHomologada){
+    taxa = pctSeguroCRA(retidos, (retidos || 0) + desligamentos);
+    taxaFormula = 'retidos ÷ (retidos + desligamentos)';
+  } else {
+    taxaFormula = 'alta reversão × retidos — denominador pendente de homologação';
+  }
+
+  // 5. confere o total declarado pela planilha contra os registros somados
+  let conferencia = null;
+  if(entrada.desligamentosDeclarados != null){
+    const dif = desligamentos - entrada.desligamentosDeclarados;
+    conferencia = {declarado: entrada.desligamentosDeclarados, apurado: desligamentos, dif: dif, ok: dif === 0};
+    if(dif !== 0) avisos.push('O total declarado na planilha ('+entrada.desligamentosDeclarados+') não bate com os registros individuais ('+desligamentos+').');
+  }
+  if(classes.pendente > 0) avisos.push(classes.pendente+' '+vb(classes.pendente,'desligamento','desligamentos')+' em motivo ainda não classificado pela gestora.');
+  if(classes.sem_info > 0) avisos.push(classes.sem_info+' '+vb(classes.sem_info,'desligamento','desligamentos')+' sem motivo informado na origem.');
+  if(duplicidades.length)  avisos.push(duplicidades.length+' '+vb(duplicidades.length,'registro duplicado','registros duplicados')+' descartado'+(duplicidades.length===1?'':'s')+' na importação.');
+
+  return {
+    competencia: entrada.competencia || null, ano: ano, metodologia: met,
+    desligamentos: desligamentos, retencoes: retencoes, licencas: licencas, retidos: retidos,
+    altaReversao: classes.alta, baixaReversao: classes.baixa,
+    semClassificacao: classes.pendente, semInformacao: classes.sem_info,
+    motivos: linhas,
+    taxaRetencao: taxa, taxaPendente: !met.taxaHomologada, taxaFormula: taxaFormula,
+    pctAlta: pctSeguroCRA(classes.alta, desligamentos),
+    pctBaixa: pctSeguroCRA(classes.baixa, desligamentos),
+    conferencia: conferencia, duplicidades: duplicidades,
+    camposAusentes: ausentes, avisos: avisos,
+  };
+}
+
+// Dados oficiais de 2027: AINDA NAO EXISTEM. Quando a planilha chegar, basta
+// preencher aqui no formato que `tratarCRA` ja consome — nenhum render muda.
+const CRA_DADOS_2027 = null;
+
+// Campos que a gestora precisa enviar para a carga de 2027 sair direto.
+const CRA_CAMPOS_2027 = [
+  {campo:'Competência',            obs:'mês e ano de referência do registro'},
+  {campo:'Identificador',          obs:'matrícula ou código único — é o que evita contagem dupla'},
+  {campo:'Tipo',                   obs:'desligamento, retenção ou licença, em coluna própria'},
+  {campo:'Motivo',                 obs:'texto do motivo, na mesma grafia da tabela de classificação'},
+  {campo:'Data da solicitação',    obs:'para separar residuais do próprio mês'},
+  {campo:'Data efetiva',           obs:'data da saída; vazio indica programado, não realizado'},
+  {campo:'Categoria',              obs:'para manter pagantes × isentos'},
+  {campo:'Valor da contribuição',  obs:'para o ticket médio'},
+  {campo:'Dependentes',            obs:'quantidade vinculada ao titular'},
+  {campo:'Totais do resumo',       obs:'para conferir a planilha contra os registros individuais'},
+];
+
+// Definicoes que ainda dependem da gestora — exibidas na tela, sem suposicao.
+const CRA_PENDENCIAS_2027 = [
+  'Composição exata do denominador da taxa de retenção.',
+  'Classificação dos motivos ainda sem enquadramento: ' + CRA_MOTIVOS_PENDENTES.join(', ') + '.',
+  'Tratamento dos registros sem motivo informado no cálculo da taxa.',
+  'Se a licença passa a ter meta própria a partir de 2027.',
+];
+
+// ── VISÃO EXECUTIVA · RETENÇÃO E REVERSIBILIDADE ───────────────────────────
+function _cardRevCRA(icone, cor, bg, valor, label, sub, valorCor){
+  return `<div class="kpi-icon-card">
+      <div class="kpi-icon" style="background:${bg}; color:${cor};">${icone}</div>
+      <div class="kpi-icon-info"><div class="value"${valorCor?` style="color:${valorCor};"`:''}>${valor}</div>
+      <div class="label">${label}</div><div class="delta muted">${sub}</div></div>
+    </div>`;
+}
+
+function renderReversibilidadeCRA(){
+  const el = document.getElementById('retSubRevConteudo');
+  if(!el) return;
+  const ano = anoVigenteCRA();
+  const met = metodologiaCRA(ano);
+
+  // ── 1. EXERCÍCIO 2027 · dados oficiais ───────────────────────────────────
+  const t27 = CRA_DADOS_2027 ? tratarCRA(Object.assign({}, CRA_DADOS_2027, {ano:2027})) : null;
+  const semDados = !t27;
+
+  const aviso27 = semDados ? `
+    <div class="card" style="border-left:3px solid var(--gold); background:rgba(242,183,5,.07);">
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <div style="font-size:22px; line-height:1;">🗓️</div>
+        <div>
+          <div style="font-weight:700; color:var(--gold); margin-bottom:4px;">Aguardando primeira atualização de 2027.</div>
+          <div class="card-meta">A metodologia já está implantada e os cálculos prontos. Os indicadores abaixo permanecem em
+          <b>—</b> até a primeira planilha do novo exercício chegar: <b>ausência de dado não é resultado zero</b>, e nenhum número
+          foi estimado a partir de 2026.</div>
+        </div>
+      </div>
+    </div>` : '';
+
+  const v = c => (t27 ? _fmtNumCRA(t27[c]) : '—');
+  const cards27 = [
+    _cardRevCRA('🚪','#e8192c','rgba(232,25,44,.15)', v('desligamentos'), 'Total de Desligamentos',
+      'todas as categorias e motivos', semDados?null:'#e8192c'),
+    _cardRevCRA('✅','#00e5a0','rgba(0,229,160,.15)', v('retencoes'), 'Retenções Efetivas',
+      'licenças não entram aqui em 2027', semDados?null:'#00e5a0'),
+    _cardRevCRA('📊','#f2b705','rgba(242,183,5,.15)',
+      (t27 && !t27.taxaPendente) ? _fmtPctCRA(t27.taxaRetencao) : '—', 'Taxa de Retenção',
+      'denominador pendente de homologação', '#f2b705'),
+    _cardRevCRA('🔁','#00e5a0','rgba(0,229,160,.15)', v('altaReversao'), 'Alta Reversão',
+      CRA_MOTIVOS_REVERSAO.alta.join(' · ').toLowerCase(), semDados?null:'#00e5a0'),
+    _cardRevCRA('🔒','#3d7bff','rgba(61,123,255,.15)', v('baixaReversao'), 'Baixa Reversão',
+      CRA_MOTIVOS_REVERSAO.baixa.length + ' motivos classificados', semDados?null:'#3d7bff'),
+    _cardRevCRA('📄','#a855f7','rgba(168,85,247,.15)', v('licencas'), 'Licenças',
+      'indicador independente a partir de 2027', semDados?null:'#a855f7'),
+    _cardRevCRA('❓','#ffd32a','rgba(255,211,42,.15)', v('semClassificacao'), 'Motivos sem Classificação',
+      'aguardam enquadramento da gestora', '#ffd32a'),
+  ].join('');
+
+  // ── 2. CLASSIFICAÇÃO VIGENTE (vem do mapa central, não da tela) ──────────
+  const grupo = (titulo, lista, classe) => `
+    <div style="flex:1; min-width:210px;">
+      <div style="font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:${CRA_CLASSES[classe].cor}; font-weight:700; margin-bottom:8px;">${titulo}</div>
+      ${lista.length ? lista.map(m=>`<div style="padding:5px 0; border-bottom:1px solid var(--border); font-size:13px;">${m}</div>`).join('')
+                     : '<div class="card-meta">nenhum</div>'}
+    </div>`;
+  const classificacao = `
+    <div class="card">
+      <div style="display:flex; gap:26px; flex-wrap:wrap;">
+        ${grupo('Alta reversão', CRA_MOTIVOS_REVERSAO.alta, 'alta')}
+        ${grupo('Baixa reversão', CRA_MOTIVOS_REVERSAO.baixa, 'baixa')}
+        ${grupo('Aguardando classificação', CRA_MOTIVOS_PENDENTES, 'pendente')}
+      </div>
+      <div class="card-meta" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+        O mapeamento é central: alterá-lo reclassifica cards, gráficos e totais de uma vez.
+        Motivos sem enquadramento <b>não são distribuídos por semelhança</b> — "Localização" lembra Mudança e
+        "Transferência" lembra Troca de categoria, mas supor isso mexeria na taxa de retenção sem decisão da gestora.
+      </div>
+    </div>`;
+
+  // ── 3. COMO A BASE DE 2026 SE COMPORTA SOB A CLASSIFICAÇÃO DE 2027 ───────
+  // Reclassificação de dado REAL já existente, para dimensionar o efeito da
+  // mudança antes de 2027. NÃO altera nenhum indicador de 2026 e NÃO é 2027.
+  const chaves = (typeof mesesDesligamentoAtuais === 'function') ? mesesDesligamentoAtuais() : [];
+  const agreg = {};
+  let declarado = 0;
+  chaves.forEach(k => {
+    const m = DESLIGAMENTOS_MESES[k];
+    if(!m) return;
+    declarado += (m.totalDesligamentos || 0);
+    (m.motivos || []).forEach(x => { agreg[x.motivo] = (agreg[x.motivo] || 0) + x.qtd; });
+  });
+  const listaMot = Object.keys(agreg).map(m=>({motivo:m, qtd:agreg[m]}));
+  const sim = listaMot.length ? tratarCRA({ano:2027, motivos:listaMot, competencia:'simulação', desligamentosDeclarados:declarado}) : null;
+
+  let blocoSim = `<div class="card"><div class="card-meta">Sem desligamentos no período filtrado para reclassificar.</div></div>`;
+  if(sim){
+    const linha = (rot, qtd, pct, cor) => `
+      <tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${cor};margin-right:7px;"></span>${rot}</td>
+      <td class="num">${qtd}</td><td class="num">${_fmtPctCRA(pct)}</td></tr>`;
+    blocoSim = `
+    <div class="card">
+      <div style="display:flex; gap:26px; flex-wrap:wrap; align-items:flex-start;">
+        <div style="flex:1; min-width:300px;">
+          <div class="scrollx"><table>
+            <thead><tr><th>Grupo</th><th class="num">Desligamentos</th><th class="num">% do total</th></tr></thead>
+            <tbody>
+              ${linha('Alta reversão',  sim.altaReversao,     sim.pctAlta,  CRA_CLASSES.alta.cor)}
+              ${linha('Baixa reversão', sim.baixaReversao,    sim.pctBaixa, CRA_CLASSES.baixa.cor)}
+              ${linha('Aguardando classificação', sim.semClassificacao, pctSeguroCRA(sim.semClassificacao, sim.desligamentos), CRA_CLASSES.pendente.cor)}
+              ${linha('Sem motivo informado',     sim.semInformacao,    pctSeguroCRA(sim.semInformacao, sim.desligamentos),    CRA_CLASSES.sem_info.cor)}
+            </tbody>
+            <tfoot><tr><td style="font-weight:700;">Total</td><td class="num" style="font-weight:700;">${sim.desligamentos}</td><td class="num" style="font-weight:700;">100%</td></tr></tfoot>
+          </table></div>
+        </div>
+        <div style="flex:1; min-width:280px;">
+          <div style="font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:10px;">Motivos de alta reversão — onde a CRA pode agir</div>
+          <div id="revBarsAlta"></div>
+        </div>
+      </div>
+      <div class="card-meta" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+        ${sim.conferencia && sim.conferencia.ok
+          ? `Os ${sim.desligamentos} desligamentos do recorte conferem com o total consolidado do painel.`
+          : `Atenção: os motivos somam ${sim.desligamentos} e o total consolidado do painel é ${declarado}.`}
+        Esta leitura <b>reclassifica dados reais de 2026 pela régua de 2027</b> para dimensionar o efeito da mudança —
+        <b>não é dado de 2027 e não altera nenhum indicador de 2026</b>, que seguem na metodologia do próprio exercício.
+        Retenções, licenças e taxa não aparecem aqui porque a base de 2026 não guarda a separação entre retenção e licença mês a mês.
+      </div>
+    </div>`;
+  }
+
+  // ── 4. EVOLUÇÃO MENSAL DA REVERSIBILIDADE ───────────────────────────────
+  const evo = chaves.map(k => {
+    const m = DESLIGAMENTOS_MESES[k];
+    if(!m) return null;
+    const t = tratarCRA({ano:2027, motivos:(m.motivos||[]).map(x=>({motivo:x.motivo, qtd:x.qtd}))});
+    const _ab = k.slice(0,3), _an = k.slice(-2);
+    const _rot = _ab.charAt(0).toUpperCase() + _ab.slice(1) + '/' + _an;
+    return t ? {rot:_rot, alta:t.altaReversao, baixa:t.baixaReversao,
+                outros:t.semClassificacao + t.semInformacao, tot:t.desligamentos} : null;
+  }).filter(Boolean);
+
+  const maxEvo = Math.max(1, ...evo.map(e=>e.tot));
+  const blocoEvo = evo.length ? `
+    <div class="card" style="padding:16px;">
+      <div class="scrollx"><div style="display:flex; gap:10px; align-items:flex-end; min-height:170px; padding-top:8px;">
+        ${evo.map(e=>`
+          <div style="flex:1; min-width:44px; text-align:center;">
+            <div style="font-size:10px; color:var(--muted); margin-bottom:4px;">${e.tot}</div>
+            <div style="display:flex; flex-direction:column-reverse; height:120px; justify-content:flex-start; gap:2px;">
+              <div style="height:${(e.alta/maxEvo*120).toFixed(1)}px; background:${CRA_CLASSES.alta.cor}; border-radius:3px 3px 0 0;" title="Alta reversão: ${e.alta}"></div>
+              <div style="height:${(e.baixa/maxEvo*120).toFixed(1)}px; background:${CRA_CLASSES.baixa.cor};" title="Baixa reversão: ${e.baixa}"></div>
+              <div style="height:${(e.outros/maxEvo*120).toFixed(1)}px; background:${CRA_CLASSES.sem_info.cor}; border-radius:0 0 3px 3px;" title="Sem classificação / sem motivo: ${e.outros}"></div>
+            </div>
+            <div style="font-size:10px; color:var(--muted); margin-top:6px;">${e.rot}</div>
+          </div>`).join('')}
+      </div></div>
+      <div style="display:flex; gap:18px; flex-wrap:wrap; margin-top:12px; font-size:11.5px; color:var(--muted);">
+        ${['alta','baixa','sem_info'].map(c=>`<span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${CRA_CLASSES[c].cor};margin-right:6px;"></span>${c==='sem_info'?'Sem classificação / sem motivo':CRA_CLASSES[c].rotulo}</span>`).join('')}
+      </div>
+    </div>` : '';
+
+  // ── 5. O QUE AINDA DEPENDE DA GESTORA + CAMPOS DA PRÓXIMA CARGA ─────────
+  const pendencias = `
+    <div class="card" style="border-left:3px solid var(--gold);">
+      <div style="font-weight:700; color:var(--gold); margin-bottom:8px;">Definições pendentes da gestora da CRA</div>
+      ${CRA_PENDENCIAS_2027.map(p=>`<div style="padding:5px 0; font-size:13px;">• ${p}</div>`).join('')}
+      <div style="font-weight:700; margin:16px 0 8px; color:var(--text);">Campos necessários na planilha de 2027</div>
+      <div class="scrollx"><table>
+        <thead><tr><th>Campo</th><th>Por que é necessário</th></tr></thead>
+        <tbody>${CRA_CAMPOS_2027.map(c=>`<tr><td>${c.campo}</td><td class="muted">${c.obs}</td></tr>`).join('')}</tbody>
+      </table></div>
+      <div class="card-meta" style="margin-top:12px;">
+        Os nomes e o formato das colunas da planilha de 2027 <b>não foram presumidos</b>: o mapeamento liga esses campos
+        no momento da carga, sem depender de como a origem os nomear.
+      </div>
+    </div>`;
+
+  el.innerHTML = `
+    <div class="section-title">Retenção e Reversibilidade · ${CRA_METODOLOGIAS[2027].rotulo}<div class="line"></div></div>
+    <div class="card-meta" style="margin:-6px 0 14px;">${CRA_METODOLOGIAS[2027].nota}
+      O recorte selecionado está em <b>${ano}</b>, que segue na <b>${met.rotulo}</b>${met.licencaContaRetencao?' — nela a licença ainda soma à retenção':''}.
+      Os indicadores de ${ano} não foram recalculados.</div>
+    ${aviso27}
+    <div class="kpi-grid" style="margin-top:14px;">${cards27}</div>
+    <div class="section-title" style="margin-top:26px;">Classificação dos motivos<div class="line"></div></div>
+    ${classificacao}
+    <div class="section-title" style="margin-top:26px;">Como a base de 2026 se comporta sob a régua de 2027<div class="line"></div></div>
+    ${blocoSim}
+    ${evo.length ? '<div class="section-title" style="margin-top:26px;">Evolução mensal da reversibilidade<div class="line"></div></div>'+blocoEvo : ''}
+    <div class="section-title" style="margin-top:26px;">Preparação da carga de 2027<div class="line"></div></div>
+    ${pendencias}`;
+
+  if(sim){
+    const alta = sim.motivos.filter(m=>m.classe==='alta');
+    if(alta.length) renderSimpleBars('revBarsAlta', alta.map(m=>({nome:m.motivo, valor:m.qtd,
+      display:m.qtd+' · '+_fmtPctCRA(m.pct), cor:CRA_CLASSES.alta.cor})));
+    else document.getElementById('revBarsAlta').innerHTML = '<div class="card-meta">Nenhum desligamento por motivo de alta reversão no período.</div>';
+  }
+  setTimeout(ajustarTextoKPI, 30);
+}
+
 function mudarSubAbaRet(qual){
   const existe = CRA_SUBABAS.some(x=>x.id===qual);
   const alvo = existe ? qual : CRA_SUBABAS[0].id;
@@ -11929,6 +12370,7 @@ function mudarSubAbaRet(qual){
   });
   window._subAbaRet = alvo;
   if(alvo === 'ret'){ if(typeof renderRetencaoCRA === 'function') renderRetencaoCRA(mesesRetencaoAtuais()); }
+  else if(alvo === 'rev'){ if(typeof renderReversibilidadeCRA === 'function') renderReversibilidadeCRA(); craAtualizarTag(); }
   else craAtualizarTag();
   setTimeout(ajustarTextoKPI, 30);
 }
