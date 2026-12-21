@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v437 · 21/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v439 · 21/12/2026
      Fluxo de Caixa: novembro FECHADO em 30/11 (oper. +196,8 mil, liquido
      -379,6 mil, saldo 1.071,3 mil) e dezembro ABERTO na posicao 04/12
      (oper. tendencia -297,3 mil, liquido -388,1 mil, saldo 721,2 mil).
@@ -3547,26 +3547,25 @@ const REINGRESSO_HISTORICO = [
       {nome:'Contribuinte Universitário', qtd:1, cor:'#b0b0d0'},
     ],
     alerta:'<b style="color:var(--green);">Novembro fechado — 117 reingressos e R$ 99.270,79</b>, o melhor mês de 2026 nas duas medidas: supera os 97 de setembro em quantidade e os R$ 89.169,42 de janeiro em valor. <b style="color:var(--green);">Meta de 111 atingida em 105,41%</b>, com 6 reingressos acima do objetivo. Ticket médio de <b>R$ 848,47</b> (99.270,79 ÷ 117), praticamente igual ao de outubro (R$ 843,52) — o salto veio de volume, não de débito médio maior por associado. <b>Concentração:</b> os reingressos normais respondem por <b>97 (82,91%)</b> e a Campanha de Aniversário por <b>20 (17,09%)</b>; por categoria, Contribuinte (57) e Patrimonial (39) somam <b>96 dos 117 (82,05%)</b>. Contra outubro são <b>+28 reingressos (+31,5%)</b> e <b>+R$ 24.197,35 (+32,2%)</b>. O acumulado de 2026 passa a <b>653 reingressos e R$ 506.991,68</b>. O valor é o total informado da competência e não foi lançado como receita recebida no Fluxo de Caixa.'},
-  // ── DEZEMBRO/2026 · PARCIAL · posicao de 02/12/2026, importado em 11/12 ──
-  // 36 reingressos e R$ 43.862,06, informados junto com a carga de cobranca
-  // cuja data de referencia e 02/12/2026.
-  // COMPETENCIA ADOTADA: dezembro. A fonte NAO nomeia o mes. Novembro esta
-  // FECHADO em 117 reingressos / R$ 99.270,79 desde 01/12 e nao foi tocado;
-  // 36 nao e releitura de novembro para baixo, e a posicao e de 02/12. Fica
-  // registrado que a confirmacao da competencia foi pedida a Sec. Adm.
-  // NAO SOMA a novembro e NAO entra no recuperado da inadimplencia: reingresso
-  // e universo proprio, e somar os R$ 43.862,06 aos R$ 191.724 recuperados
-  // inflaria a cobranca.
-  // TICKET calculado no render: 43.862,06 / 36 = R$ 1.218,39 — bem acima dos
-  // R$ 848,47 de novembro. Fica como ponto de atencao, nao corrigido: com 2
-  // dias de competencia a media e instavel e nao deve ser lida como tendencia.
+  // ── DEZEMBRO/2026 · PARCIAL · posicao de 21/12/2026 ─────────────────────
+  // 21/12: a Sec. Adm. enviou o acumulado atualizado do mes — 60 reingressos
+  // e R$ 62.929,09. SUBSTITUI os 36 / R$ 43.862,06 da posicao de 02/12; nao
+  // soma, porque os dois numeros sao leituras do MESMO mes em datas
+  // diferentes.
+  // COMPETENCIA: agora declarada na fonte como dezembro/2026. A duvida da
+  // carga anterior, que nao nomeava o mes, esta resolvida.
+  // NAO SOMA a novembro, que segue FECHADO em 117 / R$ 99.270,79, e NAO entra
+  // no recuperado da inadimplencia: reingresso e universo proprio, e somar os
+  // R$ 62.929,09 aos R$ 191.724 recuperados inflaria a cobranca.
+  // TICKET calculado no render: 62.929,09 / 60 = R$ 1.048,82.
   // CAMPANHAS e CATEGORIAS: null, nao zero — a fonte nao trouxe a quebra.
-  // Nenhum lancamento foi criado no Fluxo de Caixa a partir deste total.
-  {mesKey:'dez2026', periodoTag:'Dezembro/2026 (parcial · posição em 02/12)', fechado:false,
-    total:36, valor:43862.06, contatos:null,
+  // Nenhum lancamento foi criado no Fluxo de Caixa nem na DRE a partir deste
+  // total.
+  {mesKey:'dez2026', periodoTag:'Dezembro/2026 (parcial · posição em 21/12)', fechado:false,
+    total:60, valor:62929.09, contatos:null,
     campanhas:null,
     categorias:null,
-    alerta:'<b style="color:var(--gold);">Dezembro em andamento — 36 reingressos e R$ 43.862,06 na posição de 02/12/2026.</b> <b>Não é fechamento do mês.</b> Ticket médio de <b>R$ 1.218,39</b> (43.862,06 ÷ 36), bem acima dos R$ 848,47 de novembro — com apenas dois dias de competência a média é instável e não deve ser lida como tendência. Para comparação, novembro fechou em <b>117 reingressos e R$ 99.270,79</b>, o melhor mês de 2026. Com esta posição o acumulado do ano chega a <b>689 reingressos e R$ 550.853,74</b>. <b style="color:var(--gold);">Ressalvas:</b> a fonte não informou a competência destes 36 registros — dezembro foi adotado porque novembro já está fechado e a data de referência é 02/12 —, não trouxe quebra por campanha nem por categoria, e não informou meta para o mês. O valor é o total informado da competência, não foi somado ao recuperado da cobrança e não foi lançado como receita recebida no Fluxo de Caixa.'},
+    alerta:'<b style="color:var(--gold);">Dezembro em andamento — 60 reingressos e R$ 62.929,09 na posição de 21/12/2026.</b> <b>Não é fechamento do mês.</b> Ticket médio de <b>R$ 1.048,82</b> (62.929,09 ÷ 60), acima dos R$ 848,47 de novembro. Novembro fechou em <b>117 reingressos e R$ 99.270,79</b>, o melhor mês de 2026. Com esta posição o acumulado do ano chega a <b>713 reingressos e R$ 569.920,77</b>. <b style="color:var(--gold);">Ressalvas:</b> a fonte não trouxe quebra por campanha nem por categoria e não informou meta para o mês. O valor é o total informado da competência, não foi somado ao recuperado da cobrança e não foi lançado como receita recebida no Fluxo de Caixa.'},
 ];
 REINGRESSO_HISTORICO.forEach(h=>{ h.ticketMedio = (h.total && h.total > 0) ? h.valor / h.total : null; });
 const VENDAS_CAMPANHAS = [
@@ -3628,7 +3627,7 @@ const NEGOCIACOES = [
   {mes:'Nov/26', valor:420393, contatos:null},
   // Dez/26 sai da MESMA coluna RECUPERADO do quadro por faixa (posicao de
   // 02/12/2026), para que o mes nao apareca com dois numeros na mesma tela.
-  // NAO inclui os R$ 43.862,06 dos reingressos: sao universos distintos e
+  // NAO inclui os reingressos do mes: sao universos distintos e
   // somar os dois inflaria o recuperado da cobranca.
   // Contatos nao vieram no relatorio: fica null, nunca zero.
   {mes:'Dez/26', valor:191724, contatos:null},
@@ -8194,34 +8193,38 @@ const PAGAMENTOS_MESES = {
   // Ranking, bancos e faixas de valor foram refeitos sobre os 266, nao
   // somados faixa a faixa, para que os percentuais batam com o novo total.
   // Acrescimos e descontos do periodo 07-11/12: R$ 0,00 nos dois.
+  // 21/12/2026 — "RELATORIO PAGAMENTOS 14.12 - 18.12", aba 14.12 - 18.12.
+  // Os 266 lancamentos de 01 a 11/12 foram PRESERVADOS; somados aos 221 de
+  // 14 a 18/12 dao 487 lancamentos e R$ 3.930.228,28. 12 e 13/12 sao sabado
+  // e domingo: a serie util nao tem buraco. Dezembro segue PARCIAL.
   dez2026: {
-    label:'Dezembro/2026 (parcial · 01 a 11/12)', qtd:266, total:1688159.00,
-    maiorQtd:39, maiorTotal:1398382.81, menorQtd:227, menorTotal:289776.19,
-    fornecedoresDistintos:177, parcial:true,
+    label:'Dezembro/2026 (parcial · 01 a 18/12)', qtd:487, total:3930228.28,
+    maiorQtd:89, maiorTotal:3384209.92, menorQtd:398, menorTotal:546018.36,
+    fornecedoresDistintos:292, parcial:true,
     top:[
-      {nome:"Folha Pagamento", qtd:16, valor:737336.53, pct:43.68},
-      {nome:"Gba Brasil Administracao de Pessoas Ltda", qtd:1, valor:165580.67, pct:9.81},
-      {nome:"Unimed Porto Alegre Soc. Coop. de Trabalho Medico", qtd:1, valor:100277.51, pct:5.94},
-      {nome:"Capitale Energia Comercializadora Ltda.", qtd:1, valor:43311.07, pct:2.57},
-      {nome:"3S Seguranca E Vigilancia Ltda", qtd:1, valor:35125.93, pct:2.08},
-      {nome:"Wtec Moveis e Equipamentos Tecnicos Ltda", qtd:1, valor:30516.96, pct:1.81},
-      {nome:"Frimesa Cooperativa Central", qtd:1, valor:28574.00, pct:1.69},
-      {nome:"3S Seguranca", qtd:1, valor:27827.64, pct:1.65},
-      {nome:"3C Arquitetura E Urbanismo Sociedade Simples", qtd:1, valor:25730.62, pct:1.52},
-      {nome:"Centro de Integração Empresa Escola", qtd:2, valor:18186.14, pct:1.08},
-      {nome:"Comite Brasileiro de Clubes", qtd:1, valor:17842.50, pct:1.06},
-      {nome:"Assados do Zeca Ltda", qtd:1, valor:16114.00, pct:0.95},
-      {nome:"Federação de Ginástica Artistica,rit,tramp,aer", qtd:1, valor:15324.66, pct:0.91},
-      {nome:"Ae Cooler Ar Condicionados Ltda - Me", qtd:3, valor:14696.00, pct:0.87},
-      {nome:"Minuzzi Faccin e Simon Sociedade de Advogados", qtd:2, valor:13915.99, pct:0.82},
+      {nome:"Folha Pagamento", qtd:29, valor:1126057.25, pct:28.65},
+      {nome:"Secretaria da Receita Federal", qtd:2, valor:853273.85, pct:21.71},
+      {nome:"Gba Brasil Administracao de Pessoas Ltda", qtd:1, valor:165580.67, pct:4.21},
+      {nome:"Caixa Economica Federal", qtd:4, valor:159117.32, pct:4.05},
+      {nome:"Unimed Porto Alegre Soc. Coop. de Trabalho Medico", qtd:1, valor:100277.51, pct:2.55},
+      {nome:"Departamento Municipal de Agua e Esgotos", qtd:8, valor:73915.10, pct:1.88},
+      {nome:"3S Seguranca E Vigilancia Ltda", qtd:2, valor:70808.57, pct:1.80},
+      {nome:"Companhia Estadual de Distribuição de Energi", qtd:3, valor:63007.89, pct:1.60},
+      {nome:"Vitale Restaurantes Empresariais Ltda", qtd:3, valor:52779.39, pct:1.34},
+      {nome:"Cl Solucoes Em Engenharia Ltda", qtd:2, valor:51087.47, pct:1.30},
+      {nome:"Capitale Energia Comercializadora Ltda.", qtd:1, valor:43311.07, pct:1.10},
+      {nome:"Mercadopago.com Representacoes Ltda.", qtd:13, valor:31312.33, pct:0.80},
+      {nome:"R.D.C.F. (pessoa física)", qtd:1, valor:30626.43, pct:0.78},
+      {nome:"Wtec Moveis e Equipamentos Tecnicos Ltda", qtd:1, valor:30516.96, pct:0.78},
+      {nome:"Vt Solucoes Administracao E Servicos Ltda", qtd:2, valor:29680.65, pct:0.76},
     ],
     bancos:[
-      {nome:"BANRISUL", qtd:250, total:1456848.28},
-      {nome:"ÍNDICES CONS", qtd:5, total:85371.75},
-      {nome:"PROJETO OLIM", qtd:1, total:52719.35},
+      {nome:"BANRISUL", qtd:407, total:3433019.98},
+      {nome:"PROJETO OLIM", qtd:53, total:228523.01},
+      {nome:"ÍNDICES CONS", qtd:7, total:136459.22},
+      {nome:"PATROCÍNIO A", qtd:14, total:59200.39},
       {nome:"CBC EDIT 11 R", qtd:1, total:50082.48},
-      {nome:"PATROCÍNIO A", qtd:7, total:34737.14},
-      {nome:"ALTO RENDIME", qtd:1, total:7500.00},
+      {nome:"ALTO RENDIME", qtd:4, total:22043.20},
       {nome:"Caixa Sogipa", qtd:1, total:900.00},
     ],
   },
@@ -8247,9 +8250,11 @@ const COBERTURA_PAGAMENTOS = {
   // cobertura em vez de entrar incompleto.
   nov2026: {ini:'2026-11-01', fim:'2026-11-30'},
   // Dezembro PARCIAL: "RELATORIO PAGAMENTOS 01.12 - 04.12", 116 lancamentos.
-  // 14/12: "RELATORIO PAGAMENTOS 07.12 - 11.12" estende a cobertura ate
-  // 11/12. Dezembro segue PARCIAL: 266 lancamentos, R$ 1.688.159,00.
-  dez2026: {ini:'2026-12-01', fim:'2026-12-11'},
+  // 21/12: "RELATORIO PAGAMENTOS 14.12 - 18.12" estende a cobertura ate
+  // 18/12. Dezembro segue PARCIAL: 487 lancamentos, R$ 3.930.228,28.
+  // Esta data e so dos PAGAMENTOS. Fluxo de Caixa e Necessidades mantem a
+  // sua propria data de referencia (15/12), que nao se mexe por causa disto.
+  dez2026: {ini:'2026-12-01', fim:'2026-12-18'},
 };
 
 // ── Filtro de período — baseado nos períodos REAIS enviados pela controladoria ──
@@ -8546,6 +8551,33 @@ const PAGAMENTOS_POR_PERIODO = {
              {nome:"PATROCÍNIO A", qtd:4, total:11350.64},
              {nome:"ALTO RENDIME", qtd:1, total:7500.00},
              {nome:"Caixa Sogipa", qtd:1, total:900.00}]},
+  '14-18dez': {label:'14 a 18/12/2026', qtd:221, total:2242069.28, maiorQtd:50, maiorTotal:1985827.11, menorQtd:171, menorTotal:256242.17,
+    fornecedoresDistintos:167,
+    dias:[{data:"14/12/2026",qtd:37,total:185633.77},{data:"15/12/2026",qtd:87,total:309857.44},{data:"16/12/2026",qtd:9,total:14089.60},{data:"17/12/2026",qtd:27,total:248434.74},{data:"18/12/2026",qtd:61,total:1484053.73}],
+    top:[
+      {nome:"Secretaria da Receita Federal", qtd:2, valor:853273.85, pct:38.06},
+      {nome:"Folha Pagamento", qtd:13, valor:388720.72, pct:17.34},
+      {nome:"Caixa Economica Federal", qtd:1, valor:157432.80, pct:7.02},
+      {nome:"Departamento Municipal de Agua e Esgotos", qtd:6, valor:73510.30, pct:3.28},
+      {nome:"Companhia Estadual de Distribuição de Energi", qtd:2, valor:61861.66, pct:2.76},
+      {nome:"Vitale Restaurantes Empresariais Ltda", qtd:3, valor:52779.39, pct:2.35},
+      {nome:"Cl Solucoes Em Engenharia Ltda", qtd:2, valor:51087.47, pct:2.28},
+      {nome:"3S Seguranca E Vigilancia Ltda", qtd:1, valor:35682.64, pct:1.59},
+      {nome:"R.D.C.F. (pessoa física)", qtd:1, valor:30626.43, pct:1.37},
+      {nome:"Vt Solucoes Administracao E Servicos Ltda", qtd:2, valor:29680.65, pct:1.32},
+      {nome:"Drogaria Benjamin", qtd:1, valor:19606.97, pct:0.87},
+      {nome:"Lobl Cenografia Ltda", qtd:1, valor:19000.00, pct:0.85},
+      {nome:"D.B.C. (pessoa física)", qtd:2, valor:19000.00, pct:0.85},
+      {nome:"Mercadopago.com Representacoes Ltda.", qtd:5, valor:17402.00, pct:0.78},
+      {nome:"A.D.G. (pessoa física)", qtd:1, valor:16180.50, pct:0.72},
+    ],
+    bancos:[
+      {nome:"BANRISUL", qtd:157, total:1976171.70},
+      {nome:"PROJETO OLIM", qtd:52, total:175803.66},
+      {nome:"ÍNDICES CONS", qtd:2, total:51087.47},
+      {nome:"PATROCÍNIO A", qtd:7, total:24463.25},
+      {nome:"ALTO RENDIME", qtd:3, total:14543.20},
+    ]},
   '07-11dez': {label:'07 a 11/12/2026', qtd:150, total:693752.13, maiorQtd:23, maiorTotal:518512.20, menorQtd:127, menorTotal:175239.93,
     dias:[{data:"07/12/2026",qtd:38,total:108042.71},{data:"08/12/2026",qtd:13,total:30493.95},{data:"09/12/2026",qtd:29,total:81182.90},{data:"10/12/2026",qtd:39,total:217757.64},{data:"11/12/2026",qtd:31,total:256274.93}],
     top:[{nome:"Folha Pagamento", qtd:7, valor:153342.34, pct:22.10},
@@ -8636,7 +8668,10 @@ const PERIODOS = [
   {key:'01-04dez',     temDados:{pagamentos:true}, ini:'2026-12-01', fim:'2026-12-04'},
   // "RELATORIO PAGAMENTOS 07.12 - 11.12": 150 lancamentos, R$ 693.752,13.
   // 12/12 e sabado; a semana util fecha em 11/12.
-  {key:'07-11dez',     temDados:{pagamentos:true}, ini:'2026-12-07', fim:'2026-12-11', atual:true},
+  {key:'07-11dez',     temDados:{pagamentos:true}, ini:'2026-12-07', fim:'2026-12-11'},
+  // "RELATORIO PAGAMENTOS 14.12 - 18.12": 221 lancamentos, R$ 2.242.069,28.
+  // 12 e 13/12 sao fim de semana; a semana util anterior fecha em 11/12.
+  {key:'14-18dez',     temDados:{pagamentos:true}, ini:'2026-12-14', fim:'2026-12-18', atual:true},
 ];
 // Janelas de cobertura para as abas que só têm fechamento mensal (Retenção, Vendas, RH, Reingresso)
 const COBERTURA_MES = {
@@ -10020,11 +10055,11 @@ const COBERTURA_REINGRESSO = {
   // 30/11 (117 reingressos, R$ 99.270,79, meta 111). A janela passa a cobrir
   // o mês inteiro.
   nov2026: {ini:'2026-11-01', fim:'2026-11-30'},
-  // 11/12: dezembro PARCIAL — 36 reingressos e R$ 43.862,06 na posicao de
-  // 02/12/2026, que e a data de referencia da carga de cobranca. A fonte NAO
-  // nomeia a competencia; dezembro foi adotado porque novembro ja esta fechado
-  // em 117 e a posicao e de 02/12. Confirmacao pedida a Sec. Adm.
-  dez2026: {ini:'2026-12-01', fim:'2026-12-02'},
+  // 21/12: dezembro PARCIAL — 60 reingressos e R$ 62.929,09 na posicao de
+  // 21/12/2026, competencia declarada pela fonte. A janela avanca de 02/12
+  // para 21/12. Esta data e so dos REINGRESSOS: pagamentos, Fluxo de Caixa e
+  // Necessidades mantem cada um a sua propria data de referencia.
+  dez2026: {ini:'2026-12-01', fim:'2026-12-21'},
 };
 
 function parseDataISO(str){ return new Date(str+'T00:00:00'); }
