@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v439 · 21/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v440 · 21/12/2026
      Fluxo de Caixa: novembro FECHADO em 30/11 (oper. +196,8 mil, liquido
      -379,6 mil, saldo 1.071,3 mil) e dezembro ABERTO na posicao 04/12
      (oper. tendencia -297,3 mil, liquido -388,1 mil, saldo 721,2 mil).
@@ -3556,7 +3556,7 @@ const REINGRESSO_HISTORICO = [
   // carga anterior, que nao nomeava o mes, esta resolvida.
   // NAO SOMA a novembro, que segue FECHADO em 117 / R$ 99.270,79, e NAO entra
   // no recuperado da inadimplencia: reingresso e universo proprio, e somar os
-  // R$ 62.929,09 aos R$ 191.724 recuperados inflaria a cobranca.
+  // R$ 62.929,09 ao recuperado da cobranca o inflaria.
   // TICKET calculado no render: 62.929,09 / 60 = R$ 1.048,82.
   // CAMPANHAS e CATEGORIAS: null, nao zero — a fonte nao trouxe a quebra.
   // Nenhum lancamento foi criado no Fluxo de Caixa nem na DRE a partir deste
@@ -3625,12 +3625,13 @@ const NEGOCIACOES = [
   // que o mês não apareça com dois números diferentes na mesma tela.
   // Contatos não vieram no relatório: fica null, nunca zero.
   {mes:'Nov/26', valor:420393, contatos:null},
-  // Dez/26 sai da MESMA coluna RECUPERADO do quadro por faixa (posicao de
-  // 02/12/2026), para que o mes nao apareca com dois numeros na mesma tela.
+  // Dez/26 sai da MESMA coluna RECUPERADO do quadro por faixa, para que o mes
+  // nao apareca com dois numeros na mesma tela. 21/12: acompanha a nova
+  // posicao da negociacao aberta em 02/12 (191.724 -> 403.495).
   // NAO inclui os reingressos do mes: sao universos distintos e
   // somar os dois inflaria o recuperado da cobranca.
   // Contatos nao vieram no relatorio: fica null, nunca zero.
-  {mes:'Dez/26', valor:191724, contatos:null},
+  {mes:'Dez/26', valor:403495, contatos:null},
 ];
 // Mar–jun vêm da apresentação da gestora (R$ 460.277 · 1.498 contatos).
 // Jul e ago vêm das tabelas por faixa da Cobrança, coluna RECUPERADO do período:
@@ -4973,55 +4974,60 @@ const NEG_FAIXAS = [
       {fx:'FX3',   idade:'3 meses',   ref:'ago/26',     abertura:60157,  rec:47873,  ab:12284,  pctOficial:80},
       {fx:'FORA',  idade:'4+ meses',  ref:'<= jul/26',  abertura:106233, rec:45419,  ab:60815,  pctOficial:43},
     ], selo:174903500 },
-  // ── DEZEMBRO/26 · POSIÇÃO DE 02/12/2026 · importado em 11/12/2026 ────────
-  // ENTRA COMO COMPETENCIA NOVA, NAO como releitura de novembro. A REGUA
-  // AVANCOU um mes, e e isso que prova que nao e o mesmo quadro:
-  //        posicao 05/11 (Nov/26)            posicao 02/12 (Dez/26)
-  //   FX1  divida de out/26  334.833         divida de NOV/26  347.214
-  //   FX2  divida de set/26   81.788         divida de OUT/26  130.421
-  //   FX3  divida de ago/26   60.157         divida de SET/26   43.936
-  //   FORA ate jul/26        106.233         ate AGO/26         88.512
-  // As quatro aberturas mudaram de coorte: em dezembro a divida "de 1 mes" e a
-  // de novembro, nao mais a de outubro. Sobrescrever Nov/26 com estes numeros
-  // apagaria a posicao de novembro (ja relida em 07/12, recuperado 420.393) E
-  // rotularia dado de dezembro como se fosse de novembro. A convencao do painel
-  // e a mesma desde junho: a entrada do mes M tem FX1 = divida de M-1.
+  // ── DEZEMBRO/26 · NEGOCIACAO ABERTA EM 02/12/2026 · atualizado em 21/12 ───
+  // SUBSTITUI a posicao anterior de dezembro. NAO SOMA: e a MESMA negociacao,
+  // com a cobranca mais adiantada.
   //
-  // COERENCIA DA COORTE, CONFERIDA: a divida de out/26 cai de 334.833 (quando
-  // era FX1 em novembro) para 130.421 (agora FX2), e a de set/26 de 81.788
-  // (FX2 em novembro) para 43.936 (FX3). Envelhecer e encolher e exatamente o
-  // comportamento esperado de uma coorte sob cobranca.
+  // PROVA DE QUE E A MESMA BASE, e nao competencia nova: as quatro ABERTURAS
+  // ficaram IDENTICAS as de 02/12 — 347.214 · 130.421 · 43.936 · 88.512. Se a
+  // regua tivesse avancado, FX1 passaria a ser a divida de dezembro e os
+  // valores seriam de outra ordem. So o recuperado avancou.
+  //        02/12 -> 21/12        recuperado          em aberto
+  //   FX1   347.214 (igual)      142.565 -> 266.888  204.649 ->  80.326
+  //   FX2   130.421 (igual)       41.151 ->  71.050   89.271 ->  59.371
+  //   FX3    43.936 (igual)        5.638 ->  39.939   38.298 ->   3.997
+  //   FORA   88.512 (igual)        2.370 ->  25.618   86.142 ->  62.894
+  //   TOTAL 610.084 (igual)      191.724 -> 403.495  418.360 -> 206.588
+  //   taxa oficial                   31% -> 66%
+  // Recuperado +R$ 211.771 (+110,5%) e saldo em aberto -R$ 211.772. A taxa sobe
+  // 35 PONTOS PERCENTUAIS, de 31% para 66% — nao "35% de crescimento".
   //
-  // A coluna "%" da fonte vem NEGATIVA (-41 / -32 / -13 / -3 e -31 no total):
-  // e a REDUCAO DO SALDO EM ABERTO, a mesma razao que o painel mostra como taxa
-  // de recuperacao, com o sinal trocado. 142.565/347.214 = 41,06% na FX1 e
-  // 191.724/610.084 = 31,43% no total. Guardados em `pctOficial`/`taxaOficial`
-  // em valor absoluto, como nos meses anteriores; os percentuais com duas casas
-  // do detalhamento seguem derivados dos valores, sem numero digitado.
+  // DATAS: a ABERTURA da negociacao e 02/12/2026 e segue sendo a data-base. A
+  // atualizacao foi RECEBIDA em 21/12/2026, mas a fonte NAO declara data de
+  // corte da apuracao financeira; por isso o painel nao afirma que a posicao
+  // foi apurada em 21/12. `dataBase` continua 02/12; `importadoEm` e 21/12.
   //
-  // DUAS DIVERGENCIAS DE R$ 1,00 DA PROPRIA FONTE, PRESERVADAS SEM AJUSTE —
-  // registradas aqui porque a tolerancia da trava (TOL_FAIXA_NEG = 5) as
+  // DIVERGENCIA RESIDUAL DE R$ 1,00 DA PROPRIA FONTE, PRESERVADA SEM AJUSTE —
+  // registrada aqui porque a tolerancia da trava (TOL_FAIXA_NEG = 5) a
   // absorveria em silencio:
-  //   a) soma das ABERTURAS das faixas 610.083 contra 610.084 declarado  (-1)
-  //   b) FX2: 130.421 - 89.271 = 41.150, recuperado informado 41.151     (+1)
-  // O recuperado e o em aberto das faixas somam EXATAMENTE os totais
-  // declarados (191.724 e 418.360), e a linha de total e internamente coerente
-  // (610.084 - 418.360 = 191.724). Nada foi redistribuido entre faixas e nenhum
-  // total foi compensado para fazer a conta fechar.
+  //   soma das ABERTURAS das faixas 610.083 contra 610.084 declarado     (-1)
+  // O mesmo R$ 1 reaparece na conciliacao do total: 610.084 - 206.588 da
+  // 403.496, contra 403.495 declarado. O recuperado e o em aberto das faixas
+  // somam EXATAMENTE os totais declarados, e as QUATRO faixas agora fecham
+  // exatas (abertura = recuperado + em aberto) — o R$ 1 que havia na FX2 em
+  // 02/12 nao se repete. Nada foi redistribuido entre faixas.
+  //
+  // PERCENTUAIS: a fonte agora traz a coluna como RECUPERACAO, positiva
+  // (77 / 54 / 91 / 29 e 66 no total), e nao mais como reducao do saldo com
+  // sinal negativo. E a mesma razao: 266.888/347.214 = 76,87% na FX1 e
+  // 403.495/610.084 = 66,14% no total. Guardados em `pctOficial`/`taxaOficial`;
+  // os percentuais com duas casas do detalhamento seguem derivados dos valores.
   //
   // Os meses dos rotulos sao a ORIGEM da inadimplencia, nao a competencia da
-  // cobranca: a posicao toda e de 02/12/2026.
+  // cobranca. NAO entra no Fluxo de Caixa nem na DRE, e NAO soma com os
+  // reingressos do mes: sao universos distintos.
   { mes:'Dez/26', label:'Dezembro/2026', fechado:false,
-    fonte:'Relatório de cobrança — abertura 02/12/2026',
-    importadoEm:'11/12/2026', dataBase:'02/12/2026', competencia:'Dezembro/2026',
-    inicio:610084, base:610084, totRec:191724, totAb:418360,
-    taxaOficial:31,
+    fonte:'Relatório de cobrança — negociação aberta em 02/12/2026',
+    importadoEm:'21/12/2026', dataBase:'02/12/2026', competencia:'Dezembro/2026',
+    rotuloData:'negociação aberta em 02/12/2026 · atualização recebida em 21/12/2026',
+    inicio:610084, base:610084, totRec:403495, totAb:206588,
+    taxaOficial:66,
     faixas:[
-      {fx:'FX1',   idade:'1 mês',     ref:'nov/26',     abertura:347214, rec:142565, ab:204649, pctOficial:41},
-      {fx:'FX2',   idade:'2 meses',   ref:'out/26',     abertura:130421, rec:41151,  ab:89271,  pctOficial:32},
-      {fx:'FX3',   idade:'3 meses',   ref:'set/26',     abertura:43936,  rec:5638,   ab:38298,  pctOficial:13},
-      {fx:'FORA',  idade:'4+ meses',  ref:'<= ago/26',  abertura:88512,  rec:2370,   ab:86142,  pctOficial:3},
-    ], selo:183025200 },
+      {fx:'FX1',   idade:'1 mês',     ref:'nov/26',     abertura:347214, rec:266888, ab:80326, pctOficial:77},
+      {fx:'FX2',   idade:'2 meses',   ref:'out/26',     abertura:130421, rec:71050,  ab:59371, pctOficial:54},
+      {fx:'FX3',   idade:'3 meses',   ref:'set/26',     abertura:43936,  rec:39939,  ab:3997,  pctOficial:91},
+      {fx:'FORA',  idade:'4+ meses',  ref:'<= ago/26',  abertura:88512,  rec:25618,  ab:62894, pctOficial:29},
+    ], selo:183025000 },
   // ── ATUALIZAÇÃO DE 07/10 · SETEMBRO/26 (nova posição oficial de cobrança) ──
   // SUBSTITUI a posição de 05/10 (base 576.700 · recuperado 329.577 · aberto
   // 247.124 · 57,15%). Não é mês novo nem soma: é a mesma competência relida.
@@ -5559,7 +5565,11 @@ function renderNegFaixas(meses, pfx){
   // card diz "importado em", e nunca empresta a data de outra competência
   // (NEG_ATUALIZACAO, que é a data da carga mais recente).
   const _comp = p.competencia || p.label;
-  const _db   = p.dataBase ? `posição de ${p.dataBase}`
+  // `rotuloData` cobre o caso em que a abertura e a medicao sao de datas
+  // diferentes: dizer so "posicao de <abertura>" dataria a apuracao
+  // financeira no dia da abertura, que nao e o que a fonte declara.
+  const _db   = p.rotuloData ? p.rotuloData
+              : p.dataBase ? `posição de ${p.dataBase}`
               : (p.importadoEm ? `importado em ${p.importadoEm}` : 'data-base não informada');
   const _ref  = `${_comp} · ${_db}`;
 
