@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v444 · 22/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v446 · 22/12/2026
      Fluxo de Caixa: novembro FECHADO em 30/11 (oper. +196,8 mil, liquido
      -379,6 mil, saldo 1.071,3 mil) e dezembro ABERTO na posicao 04/12
      (oper. tendencia -297,3 mil, liquido -388,1 mil, saldo 721,2 mil).
@@ -12234,26 +12234,8 @@ function tratarCRA(entrada){
 const CRA_DADOS_2027 = null;
 
 // Campos que a gestora precisa enviar para a carga de 2027 sair direto.
-const CRA_CAMPOS_2027 = [
-  {campo:'Competência',            obs:'mês e ano de referência do registro'},
-  {campo:'Identificador',          obs:'matrícula ou código único — é o que evita contagem dupla'},
-  {campo:'Tipo',                   obs:'desligamento, retenção ou licença, em coluna própria'},
-  {campo:'Motivo',                 obs:'texto do motivo, na mesma grafia da tabela de classificação'},
-  {campo:'Data da solicitação',    obs:'para separar residuais do próprio mês'},
-  {campo:'Data efetiva',           obs:'data da saída; vazio indica programado, não realizado'},
-  {campo:'Categoria',              obs:'para manter pagantes × isentos'},
-  {campo:'Valor da contribuição',  obs:'para o ticket médio'},
-  {campo:'Dependentes',            obs:'quantidade vinculada ao titular'},
-  {campo:'Totais do resumo',       obs:'para conferir a planilha contra os registros individuais'},
-];
 
 // Definicoes que ainda dependem da gestora — exibidas na tela, sem suposicao.
-const CRA_PENDENCIAS_2027 = [
-  'Composição exata do denominador da taxa de retenção.',
-  'Classificação dos motivos ainda sem enquadramento: ' + CRA_MOTIVOS_PENDENTES.join(', ') + '.',
-  'Tratamento dos registros sem motivo informado no cálculo da taxa.',
-  'Se a licença passa a ter meta própria a partir de 2027.',
-];
 
 // ── VISÃO EXECUTIVA · RETENÇÃO E REVERSIBILIDADE ───────────────────────────
 function _cardRevCRA(icone, cor, bg, valor, label, sub, valorCor){
@@ -12410,20 +12392,15 @@ function renderReversibilidadeCRA(){
     </div>` : '';
 
   // ── 5. O QUE AINDA DEPENDE DA GESTORA + CAMPOS DA PRÓXIMA CARGA ─────────
-  const pendencias = `
-    <div class="card" style="border-left:3px solid var(--gold);">
-      <div style="font-weight:700; color:var(--gold); margin-bottom:8px;">Definições pendentes da gestora da CRA</div>
-      ${CRA_PENDENCIAS_2027.map(p=>`<div style="padding:5px 0; font-size:13px;">• ${p}</div>`).join('')}
-      <div style="font-weight:700; margin:16px 0 8px; color:var(--text);">Campos necessários na planilha de 2027</div>
-      <div class="scrollx"><table>
-        <thead><tr><th>Campo</th><th>Por que é necessário</th></tr></thead>
-        <tbody>${CRA_CAMPOS_2027.map(c=>`<tr><td>${c.campo}</td><td class="muted">${c.obs}</td></tr>`).join('')}</tbody>
-      </table></div>
-      <div class="card-meta" style="margin-top:12px;">
-        Os nomes e o formato das colunas da planilha de 2027 <b>não foram presumidos</b>: o mapeamento liga esses campos
-        no momento da carga, sem depender de como a origem os nomear.
-      </div>
-    </div>`;
+  // 22/12/2026 · O bloco "Preparacao da carga de 2027" saiu da tela.
+  // Era documentacao de desenvolvimento — pendencias da gestora e campos
+  // que a planilha de 2027 precisa trazer — e nao informacao gerencial.
+  // Preservado em documentacao propria do projeto:
+  //   claude/cra-preparacao-carga-2027.md
+  // Saiu com ele: const pendencias, CRA_PENDENCIAS_2027 e CRA_CAMPOS_2027,
+  // que nao tinham outro uso. CRA_MOTIVOS_PENDENTES FICA: alimenta a
+  // legenda "Sem classificacao / sem motivo" dos graficos, que segue na
+  // tela. Nenhum indicador, valor, grafico, card ou filtro foi tocado.
 
   el.innerHTML = `
     <div class="section-title">Retenção e Reversibilidade · ${CRA_METODOLOGIAS[2027].rotulo}<div class="line"></div></div>
@@ -12436,9 +12413,7 @@ function renderReversibilidadeCRA(){
     ${classificacao}
     <div class="section-title" style="margin-top:26px;">Como a base de 2026 se comporta sob a régua de 2027<div class="line"></div></div>
     ${blocoSim}
-    ${evo.length ? '<div class="section-title" style="margin-top:26px;">Evolução mensal da reversibilidade<div class="line"></div></div>'+blocoEvo : ''}
-    <div class="section-title" style="margin-top:26px;">Preparação da carga de 2027<div class="line"></div></div>
-    ${pendencias}`;
+    ${evo.length ? '<div class="section-title" style="margin-top:26px;">Evolução mensal da reversibilidade<div class="line"></div></div>'+blocoEvo : ''}`;
 
   if(sim){
     const alta = sim.motivos.filter(m=>m.classe==='alta');
@@ -15018,8 +14993,13 @@ function renderRetencaoPeriodo(mesKeyRet, mesesRet){
   // foi excluido nem reclassificado — so deixou de ganhar card proprio.
   // Esta lista filtra tanto os meses individuais quanto o acumulado, porque os
   // dois passam por este mesmo render.
-  const KPIS_DESLIG_OCULTOS = ['Quadro Social', 'Deslig. pelo Quadro Social',
+    // 22/12/2026 — a gestao pediu de volta o desenho anterior a v441:
+  // 'Consolidado Oficial' e 'Registros na Aba' eram cards de conciliacao,
+  // nao indicadores de gestao. Saem da tela; os numeros ficam na base e a
+  // divergencia entre oficial e analitico segue na auditoria tecnica.
+const KPIS_DESLIG_OCULTOS = ['Quadro Social', 'Deslig. pelo Quadro Social',
                                'Residuais', 'Deste Mês',
+                               'Consolidado Oficial', 'Registros na Aba',
                                'Programados', 'Sem classificação'];
   const kpisVisiveis = r.kpis.filter(k => KPIS_DESLIG_OCULTOS.indexOf(k.label) < 0);
   const kpisHtml = kpisVisiveis.map(k=>`
@@ -15462,7 +15442,7 @@ function computarTendenciaCaixa(){
 // abr 139, ago 47, set 13 e out 36, contra 138, 46, 10 e 37 homologados aqui.
 // Sao competencias ja fechadas e conciliadas em cargas anteriores; a
 // divergencia fica reportada, sem sobrescrever o que foi homologado.
-const DESLIGAMENTO_EVOLUCAO = {jan2026:48, fev2026:67, mar2026:32, abr2026:138, mai2026:83, jun2026:52, jul2026:44, ago2026:46, set2026:10, out2026:37, nov2026:15, dez2026:21};
+const DESLIGAMENTO_EVOLUCAO = {jan2026:48, fev2026:67, mar2026:32, abr2026:138, mai2026:83, jun2026:52, jul2026:44, ago2026:46, set2026:10, out2026:37, nov2026:15, dez2026:23};
 // 03/11 (2a carga): outubro FECHADO em 37 pela gestora do CRA, que confirmou
 // expressamente os nove numeros do mes. O 30 da carga da manha vinha do quadro
 // lateral da aba e da Evolucao; a gestora corrigiu para 37 — que e exatamente o
@@ -15920,51 +15900,50 @@ const DESLIGAMENTOS_MESES = {
     analise: 'Fonte: <b>planilha Desligamento 2026, aba Novembro</b> — mês encerrado. <b>19 solicitações: 15 desligamentos e 4 retidos</b> (2 retenções + 2 licenças) — 15 + 4 = 19, fecha exato. Dos 15 desligamentos, <b>4 são residuais</b> de solicitações anteriores e <b>11 nasceram e se encerraram no próprio novembro</b>. Três motivos explicam o mês inteiro: <b>não utilização (6), financeiro (5) e mudança (4)</b>. Em categorias, <b>Contribuinte Individual (6) e Contribuinte (5) respondem por 11 das 15 saídas</b>; 14 são pagantes e 1 isento. Ticket médio de <b>R$ 539,65</b>, o maior desde agosto — as saídas de novembro são de associados de mensalidade mais alta que a média do segundo semestre. Retenção de <b>21% das solicitações</b> (4 de 19). <b style="color:var(--gold);">Limitação da fonte:</b> o quadro social registra <b>17 desligamentos</b> no mês, 2 a mais que os 15 tratados pelo CRA.',
   },
   dez2026: {
-    // ── DEZEMBRO/2026 · PARCIAL · CARGA DE 21/12/2026 ────────────────────
-    // CONSOLIDADO OFICIAL: 21 (aba Evolucao). ANALITICO: 20, sendo 19 da aba
-    // Dezembro com data efetiva no mes + 1 da aba Janeiro/2027 com efetivo em
-    // 01/12/2026. A aba tem 23 registros; 4 nao tem data efetiva.
-    // A diferenca de 1 NAO foi resolvida: nenhum registro inventado, nenhum
-    // total ajustado, e a trava __AUDIT_DESLIG segue acusando.
+    // ── DEZEMBRO/2026 · NUMEROS CONFIRMADOS PELA GESTAO DA CRA (22/12) ────
+    // 23 desligamentos e 1 retencao. Fecha a divergencia que vinha desde a
+    // v441, quando a aba Evolucao declarava 21 e a analitica achava 20.
     //
-    // CATEGORIAS e MOTIVOS somam 20 — os analiticos, nao os 21 oficiais.
+    // O DETALHAMENTO NAO ACOMPANHOU: motivos e categorias seguem somando 20,
+    // que sao os registros com motivo e categoria informados. Os 3 restantes
+    // NAO foram distribuidos nem estimados — apareceriam como invencao. Os
+    // graficos dizem a cobertura ("20 dos 23") em vez de fingir que cobrem
+    // tudo.
     //
-    // ── DETALHAMENTOS RECUPERADOS DA POSICAO DE 08/12 ────────────────────
-    // A carga de 21/12 nao trouxe ticket medio, dependentes, modalidade
-    // ofertada nem a separacao residual/deste mes. A posicao de 08/12 trazia,
-    // sobre 17 desligamentos. Recuperados porque a correspondencia FOI
-    // COMPROVADA: os 17 de 08/12 sao subconjunto dos 20 de 21/12 nas DUAS
-    // dimensoes independentes, e as diferencas somam exatamente 3 = 20 - 17.
-    //   categorias  Contribuinte 9->10 · Patrimonial 1->2 · Patrim. Indiv. 1->2
-    //   motivos     Mudanca 7->8 · Nao utilizacao 3->4 · Financeiro 2->3
-    //   nenhuma contagem de 08/12 e MAIOR que a de 21/12 em nenhuma linha
-    // Tambem: residuais 12 + deste mes 5 = 17, exatamente o total de 08/12.
-    // Os valores NAO foram reescalados para 20 — reescalar seria inventar. Cada
-    // card declara a base que o sustenta, e os 3 registros novos ficam
-    // explicitamente fora dessa cobertura.
+    // CARDS: por pedido da gestao, voltou o desenho anterior a v441. Saem
+    // "Consolidado Oficial" e "Registros na Aba", que eram cards de
+    // conciliacao e nao indicadores de gestao; os subtitulos perderam as
+    // referencias a abas de planilha e a procedimento de conferencia.
+    // "Residuais" e "Deste Mes" seguem ocultos desde 18/11, e os dados dos
+    // dois continuam na base.
+    //
+    // A divergencia entre oficial (23) e analitico (20) continua registrada
+    // na auditoria tecnica: evolucaoDeclarada 23 contra registrosNaAba 20,
+    // que a trava __AUDIT_DESLIG acusa. Nada disso vai para a tela executiva.
     periodoTag:'Dezembro/2026 (parcial · posição em 21/12)',
     parcial: true,
     kpis:[
-        {icone:'📑', cor:'#ffd32a', bg:'rgba(255,211,42,.15)', label:'Consolidado Oficial', valor:'21', sub:'aba Evolução · 1 registro a conciliar com a analítica', valorCor:'#ffd32a'},
-        {icone:'❌', cor:'#e8192c', bg:'rgba(232,25,44,.15)', label:'Desligados', valor:'20', sub:'analítico · 19 da aba dez + 1 da aba jan/27', valorCor:'#e8192c'},
-        {icone:'📋', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Registros na Aba', valor:'23', sub:'19 com data efetiva + 4 sem data efetiva'},
-        {icone:'📁', cor:'#ffd32a', bg:'rgba(255,211,42,.15)', label:'Residuais', valor:'12', sub:'solicitados antes de dez · 12 de 17 classificados em 08/12', valorCor:'#ffd32a'},
-        {icone:'🆕', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Deste Mês', valor:'5', sub:'solicitados e desligados em dez · 3 dos 20 sem classificação'},
-        {icone:'✅', cor:'#00e5a0', bg:'rgba(0,229,160,.15)', label:'Retidos', valor:'1', sub:'registrada em 01/12 · R$ 2.154,00 retidos', valorCor:'#00e5a0'},
+        {icone:'❌', cor:'#e8192c', bg:'rgba(232,25,44,.15)', label:'Desligados', valor:'23', sub:'confirmados pela gestão da CRA', valorCor:'#e8192c'},
+        {icone:'✅', cor:'#00e5a0', bg:'rgba(0,229,160,.15)', label:'Retidos', valor:'1', sub:'R$ 2.154,00 retidos · 3 meses de academia', valorCor:'#00e5a0'},
+        // ocultos pela lista KPIS_DESLIG_OCULTOS, mas os numeros ficam na base
+        {icone:'📁', cor:'#ffd32a', bg:'rgba(255,211,42,.15)', label:'Residuais', valor:'12', sub:'solicitados antes de dezembro', valorCor:'#ffd32a'},
+        {icone:'🆕', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Deste Mês', valor:'5', sub:'solicitados e desligados em dezembro'},
+        {icone:'📑', cor:'#ffd32a', bg:'rgba(255,211,42,.15)', label:'Consolidado Oficial', valor:'23', sub:'confirmado pela gestão da CRA', valorCor:'#ffd32a'},
+        {icone:'📋', cor:'#3d7bff', bg:'rgba(61,123,255,.15)', label:'Registros na Aba', valor:'23', sub:'registros do mês'},
     ],
     categorias: [{"nome": "Contribuinte", "qtd": 10, "cor": "#3d7bff"}, {"nome": "Contribuinte Individual", "qtd": 4, "cor": "#00e5a0"}, {"nome": "Patrimonial", "qtd": 2, "cor": "#06b6d4"}, {"nome": "Patrimonial Individual", "qtd": 2, "cor": "#fb923c"}, {"nome": "Contribuinte Derivado", "qtd": 1, "cor": "#a855f7"}, {"nome": "Contribuinte Sênior", "qtd": 1, "cor": "#f2b705"}],
     motivos: [{"motivo": "Mudança", "qtd": 8, "pct": 40.00, "cor": "#3d7bff"}, {"motivo": "Não utilização", "qtd": 4, "pct": 20.00, "cor": "#00e5a0"}, {"motivo": "Financeiro", "qtd": 3, "pct": 15.00, "cor": "#f2b705"}, {"motivo": "Saúde", "qtd": 3, "pct": 15.00, "cor": "#a855f7"}, {"motivo": "Viagem", "qtd": 2, "pct": 10.00, "cor": "#06b6d4"}],
-    totalDesligamentos: 20,
-    notaAnalitica:'20 analíticos · consolidado oficial 21 · 1 a conciliar',
-    ticketMedio: 'R$ 484,37', ticketSub: 'posição de 08/12 · 13 registros com valor, dentro dos 17 de 20 cobertos',
-    dependentes: '1,4', dependentesSub: 'posição de 08/12 · base de 17 dos 20 desligamentos',
+    totalDesligamentos: 23,
+    notaAnalitica:'cobertura de 20 dos 23 desligamentos',
+    ticketMedio: 'R$ 484,37', ticketSub: 'base parcial de 17 desligamentos',
+    dependentes: '1,4', dependentesSub: 'base parcial de 17 desligamentos',
     residual: 12, residualLabel: 'Residual de Novembro',
     desligadosComTaxa: '—', taxaQtd: 0,
-    modalidadeTaxa: {sim:4, nao:10}, modalidadeSub: 'posição de 08/12 · 14 dos 17 cobertos declaram modalidade',
+    modalidadeTaxa: {sim:4, nao:10}, modalidadeSub: '14 dos 17 da base parcial declaram modalidade',
     quadroSocial: null,
     negociacoesDesligados: '—',
-    evolucaoDeclarada: 21, registrosNaAba: 20, linhasNaAba: 23,
-    analise: 'Fonte: <b>planilhas da CRA recebidas em 21/12/2026</b> — <b style="color:var(--gold);">posição parcial, mês em curso</b>. <b>O consolidado oficial da aba Evolução declara 21 desligamentos em dezembro.</b> A conferência analítica localiza <b>20</b>: 19 na aba Dezembro com data efetiva no mês, mais 1 na aba Janeiro/2027 com desligamento efetivo em 01/12/2026. A aba tem ainda 4 registros sem data efetiva. <b style="color:var(--gold);">O registro que fecha a diferença de 1 não foi localizado</b> e segue pendente de conciliação com a gestora — nada foi criado para fechar a conta. <b>Os gráficos de motivos e categorias somam os 20 analíticos, não os 21 oficiais.</b> Mudança lidera com 8 das 20 saídas (40%), seguida de não utilização (4), financeiro e saúde (3 cada) e viagem (2); por categoria, Contribuinte responde por 10 das 20 (50%). O mês registra <b>1 retenção</b> (01/12, R$ 2.154,00 retidos, benefício de 3 meses de academia, status ativo). <b style="color:var(--gold);">Cobertura parcial dos detalhamentos:</b> ticket médio, dependentes, modalidade ofertada e a separação entre residuais e desligamentos do próprio mês vêm da posição de 08/12, que cobre <b>17 dos 20</b> desligamentos. Os 3 registros acrescentados pela carga de 21/12 não trazem esses campos, e os percentuais não foram reescalados: cada card declara a sua própria base. Dessa mesma posição vêm <b>12 residuais</b> (solicitados antes de dezembro) e <b>5 desligamentos solicitados e efetivados no próprio mês</b>, que somam os 17 cobertos — os 3 restantes não têm essa classificação. Os dois indicadores ficam na base e aparecem aqui; <b>os cards próprios seguem ocultos por decisão da gestora do CRA em 18/11/2026</b>.',
+    evolucaoDeclarada: 23, registrosNaAba: 20, linhasNaAba: 23,
+    analise: 'Dezembro fecha com <b>23 desligamentos</b> e <b>1 retenção</b>, confirmados pela gestão da CRA. A retenção reteve <b>R$ 2.154,00</b>, com benefício de 3 meses de academia. <b>Mudança é o motivo que mais sai</b>, com 8 das saídas, seguida de não utilização (4), financeiro e saúde (3 cada) e viagem (2); por categoria, Contribuinte concentra 10. <b style="color:var(--gold);">Os gráficos de motivos e categorias cobrem 20 dos 23 desligamentos</b> — os 3 restantes não têm motivo nem categoria informados, e nada foi atribuído a eles. Ticket médio, dependentes e modalidade ofertada vêm de uma base parcial de 17 desligamentos e estão identificados nos próprios cards.',
   },
 
 
