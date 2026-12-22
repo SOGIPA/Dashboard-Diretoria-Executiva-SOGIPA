@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v442 · 22/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v444 · 22/12/2026
      Fluxo de Caixa: novembro FECHADO em 30/11 (oper. +196,8 mil, liquido
      -379,6 mil, saldo 1.071,3 mil) e dezembro ABERTO na posicao 04/12
      (oper. tendencia -297,3 mil, liquido -388,1 mil, saldo 721,2 mil).
@@ -1318,7 +1318,7 @@
       </div>
 
       <div class="card full" style="margin-top:16px;">
-        <div class="card-label">Composição do Fundo de Obras (Índices Construtivos) — Acumulado</div>
+        <div class="card-label">Composição dos Investimentos — Índices Construtivos<div style="font-size:11px; color:var(--muted); font-weight:600; text-transform:none; letter-spacing:0; margin-top:3px;">Regime de competência · Posição de 30/11/2026</div></div>
         <div id="vgObrasCompBar" style="display:flex; height:34px; border-radius:8px; overflow:hidden; border:1px solid var(--border); margin:10px 0 8px;"></div>
         <div id="vgObrasCompLegend"></div>
       </div>
@@ -2391,8 +2391,8 @@ const OBRAS_FUNDO = {
   // vieram identicas, e ja estavam corretas no painel. Foram CONFERIDAS, nao
   // reescritas. As identidades fecham exatas: 112.248,29 = 15.432,43 +
   // 96.815,86 e 118.156,09 = 112.248,29 + 5.907,80.
-  dataReferencia: '31/10/2026',
-  posicoesLabels: ['31/03','30/04','31/05','30/06','31/07','31/08','29/09','31/10'],
+  dataReferencia: '30/11/2026',
+  posicoesLabels: ['31/03','30/04','31/05','30/06','31/07','31/08','29/09','31/10','30/11'],
   acompanhamento: [
     {label:'31/03', investidoAcum:294665.52, saldo:297163.42, obrasAtivas:1},
     {label:'30/04', investidoAcum:362444.42, saldo:228719.00, obrasAtivas:2},
@@ -2404,7 +2404,12 @@ const OBRAS_FUNDO = {
     // 31/10: investido acumulado dos 20 projetos do demonstrativo, conferido
     // ao centavo. O saldo vem da identidade ja documentada do painel
     // (recebido - investido), NAO do card arredondado — ver saldoDisponivel.
-    {label:'31/10', investidoAcum:2391856.78, saldo:1504253.84, obrasAtivas:20}
+    {label:'31/10', investidoAcum:2391856.78, saldo:1504253.84, obrasAtivas:20},
+    // 30/11: investido oficial ao centavo; o saldo vem da Controladoria
+    // arredondado em R$ 1,69 milhao e e SALDO POR COMPETENCIA — nao o
+    // saldo bancario do fundo. Marcado como aproximado para nao virar
+    // precisao que a fonte nao deu.
+    {label:'30/11', investidoAcum:2970015.25, saldo:1690000, saldoAprox:true, obrasAtivas:22}
   ],
   // Conta Corrente Mensal, copiada da fonte. Setembro é o primeiro mês SEM
   // entrada: R$ 0,00 recebido e R$ 412.474,65 investido, o que derruba o saldo.
@@ -2471,7 +2476,7 @@ const OBRAS_FUNDO = {
   // numero NAO foi alterado: nao ha dado novo para ele.
   totalRecebido: 3896110.62,
   // Os 20 projetos do demonstrativo de outubro somam exatamente este valor.
-  totalInvestido: 2391856.78,
+  totalInvestido: 2970015.25,
   // Regime de COMPETÊNCIA. Não confundir com o saldo do fluxo de caixa:
   // a diferença são investimentos parcelados já reconhecidos, sem desembolso.
   //
@@ -2482,7 +2487,11 @@ const OBRAS_FUNDO = {
   // com centavos. Por isso vale o derivado, e o declarado fica registrado
   // abaixo. A diferenca sugere entrada no fundo em setembro/outubro que o
   // demonstrativo de outubro nao detalha — PENDENTE DE VALIDACAO.
-  saldoDisponivel: 1504253.84,
+  // 30/11: R$ 1,69 milhao, SALDO POR COMPETENCIA declarado pela
+  // Controladoria, arredondado na fonte. NAO e o Fundo de Obras de ~R$ 1,59
+  // milhao da Visao Geral, que e saldo BANCARIO de dezembro e tem outra
+  // fonte e outra data. Os dois convivem de proposito.
+  saldoDisponivel: 1690000, saldoDisponivelAprox: true, saldoRegime: 'competência',
   saldoDeclaradoFonte: 1540000,
   divergenciaSaldo: 35746.16,
   // Campos de conciliação com o CAIXA. Atualizados em 18/11 para a posição de
@@ -2501,7 +2510,11 @@ const OBRAS_FUNDO = {
   // 18/11: 2.391.856,78 / 3.896.110,62 = 61,39%. O demonstrativo de outubro
   // nao publica este percentual, entao ele e DERIVADO dos dois valores acima,
   // pela mesma formula que a fonte usava em setembro.
-  pctAplicado: 61.4,
+  // Sem percentual nesta posicao: o recebido do fundo esta apurado ate
+  // ago/26 pela serie de origens e o investido ja esta em 30/11. Dividir um
+  // pelo outro misturaria datas e regimes, e a fonte nao trouxe o recebido
+  // de novembro. Fica null, que a tela mostra como "—".
+  pctAplicado: null,
   // ── Posição patrimonial (mesma fonte, página "Área e Comercialização") ──
   areaTotal: 118156.09,
   areaComissao: 5907.80,
@@ -2518,7 +2531,7 @@ const OBRAS_FUNDO = {
   aReceber: 0.00,
   // Sem valor a receber, o saldo projetado é o próprio saldo por competência.
   // 18/11, posicao 31/10: 3.896.110,62 − 2.391.856,78 = 1.504.253,84.
-  saldoProjetado: 1504253.84,
+  saldoProjetado: 1690000, saldoProjetadoAprox: true,
   contabilizadoVendas: 13850020,
   pctEndividamento: 71.9,
   pctInvestimentos: 28.1,
@@ -2560,27 +2573,57 @@ const OBRAS_FUNDO = {
   // decompoem ao centavo em 5 obras novas (R$ 802.615,76) e 4 avancos
   // (R$ 277.261,61). As outras 11 obras nao se moveram no mes.
   projetos: [
-    {nome:'Reforma Telhado - Sede Leopoldina', valor:430419.85},
-    {nome:'Reforma Aquecedor das Piscinas', valor:341665.52},
-    {nome:'Reforma Telhado - Tênis', valor:260000.00},
-    {nome:'Reforma Salão Panorâmico', valor:177158.04},
-    {nome:'Reforma Sanitários - 3º Andar', valor:89999.70},
-    {nome:'Reforma Quadras Recreativas', valor:84447.00},
-    {nome:'Reforma Quadras Esportivas', valor:63103.35},
-    {nome:'Plano Diretor', valor:38144.48},
-    {nome:'Reforma Academia dos Atletas', valor:28704.00},
-    {nome:'Impermeabilização - Laje Infinity', valor:23000.00},
-    {nome:'Reforma Vestiários', valor:17900.00},
-    {nome:'Reforma Reservatório - Restaurante Tênis', valor:15240.00},
-    {nome:'Projeto Área de Convivência', valor:9000.00},
-    {nome:'Reforma Tubulações das Piscinas', valor:7275.00},
-    {nome:'Aquecimento Piscinas', valor:3184.08},
-    {nome:'Máquinas e Equipamentos', valor:680000.00},
-    {nome:'Taxas e Custas', valor:51000.00},
-    {nome:'Adequação Caminho Alternativo', valor:30000.00},
-    {nome:'Emolumentos', valor:24715.76},
-    {nome:'Readequação Iluminação Tênis', valor:16900.00},
+    // ── POSICAO OFICIAL DE 30/11/2026 · 22 projetos · R$ 2.970.015,25 ──────
+    // Soma conferida ao centavo contra o total declarado pela Controladoria.
+    // Frente a 31/10 (20 projetos / R$ 2.391.856,78) ha 5 movimentos, que
+    // somam EXATAMENTE R$ 578.158,47 — as aplicacoes de novembro que a fonte
+    // declara como "R$ 578 mil":
+    //   Salao Panoramico        177.158,04 -> 522.737,02   +345.578,98
+    //   Plano Diretor            38.144,48 ->  63.875,10    +25.730,62
+    //   Academia dos atletas     28.704,00 ->  56.704,00    +28.000,00
+    //   Playground recreativo          NOVO  170.983,00   +170.983,00
+    //   Pilar estrutural               NOVO    7.865,87     +7.865,87
+    // RENOMEACOES da fonte, mesmo valor, nao sao projetos novos:
+    //   "Reforma Quadras Esportivas" -> "Quadro eletrico - piscina termica"
+    //   "Taxas e Custas"             -> "ITBI"
+    //   "Maquinas e Equipamentos"    -> "Equipamentos da academia"
+    // Valor investido NAO e custo contratado nem percentual fisico de
+    // execucao: e o que foi reconhecido por competencia ate 30/11.
+    {nome:'Equipamentos da academia', valor:680000.00, cor:'#3d7bff'},
+    {nome:'Salão Panorâmico', valor:522737.02, cor:'#e8192c'},
+    {nome:'Telhado — Sede Leopoldina', valor:430419.85, cor:'#00e5a0'},
+    {nome:'Aquecedor das piscinas', valor:341665.52, cor:'#f2b705'},
+    {nome:'Telhado — Sede Tênis', valor:260000.00, cor:'#a855f7'},
+    {nome:'Playground recreativo', valor:170983.00, cor:'#06b6d4'},
+    {nome:'Sanitários — Sede Social', valor:89999.70, cor:'#fb923c'},
+    {nome:'Quadras recreativas', valor:84447.00, cor:'#3d7bff'},
+    {nome:'Plano Diretor SOGIPA 2050', valor:63875.10, cor:'#e8192c'},
+    {nome:'Quadro elétrico — piscina térmica', valor:63103.35, cor:'#00e5a0'},
+    {nome:'Academia dos atletas (CBC)', valor:56704.00, cor:'#f2b705'},
+    {nome:'ITBI', valor:51000.00, cor:'#a855f7'},
+    {nome:'Caminho alternativo', valor:30000.00, cor:'#06b6d4'},
+    {nome:'Emolumentos e registros', valor:24715.76, cor:'#fb923c'},
+    {nome:'Impermeabilização — Laje Infinity', valor:23000.00, cor:'#3d7bff'},
+    {nome:'Vestiários — Centro de Esporte', valor:17900.00, cor:'#e8192c'},
+    {nome:'Iluminação — Tênis', valor:16900.00, cor:'#00e5a0'},
+    {nome:'Reservatório — Restaurante Tênis', valor:15240.00, cor:'#f2b705'},
+    {nome:'Área de convivência — 3º andar', valor:9000.00, cor:'#a855f7'},
+    {nome:'Pilar estrutural — Sede Social', valor:7865.87, cor:'#06b6d4'},
+    {nome:'Tubulações das piscinas', valor:7275.00, cor:'#fb923c'},
+    {nome:'Aquecimento piscina baby', valor:3184.08, cor:'#3d7bff'}
   ],
+  // Composicao por conta contabil do centro de custo 5035 ate 30/11/2026,
+  // regime de COMPETENCIA. Soma ao centavo com os 2.970.015,25 dos projetos,
+  // mas e outro corte do MESMO total — nao somar as duas listas.
+  composicaoContabil: [
+    {nome:'Obras e reformas', valor:1979441.39, cor:'#3d7bff'},
+    {nome:'Bens imobilizados', valor:850983.00, cor:'#00e5a0'},
+    {nome:'Despesas vinculadas', valor:139590.86, cor:'#f2b705'}
+  ],
+  aplicacoesNovembro: 578158.47,
+  // Potencial financeiro da area DISPONIVEL (96.816 m2), arredondado pela
+  // fonte. Nao e receita, nao e recebivel contratado e nao e caixa.
+  potencialDisponivel: 82500000, potencialDisponivelAprox: true,
 };
 
 let PROJECAO_ATUAL = PROJECAO; // filtrado dinamicamente pelo período selecionado no filtro de data
@@ -18319,7 +18362,7 @@ function renderObras(){
       </div>
       <div class="kpi-icon-card" style="border-color:var(--red); background:rgba(232,25,44,.06);">
         <div class="kpi-card-top"><div class="kpi-icon-circle" style="background:rgba(232,25,44,.15); color:var(--red);">🏗️</div><div class="label">Investido em Obras</div></div>
-        <div class="kpi-icon-info"><div class="value" style="color:var(--red);">-${fmtMilReais(o.totalInvestido)}</div><div class="delta" style="color:var(--red); font-weight:700;">🔴 SAÍDA · ${pctInvestido.toFixed(1).replace('.',',')}% do recebido</div></div>
+        <div class="kpi-icon-info"><div class="value" style="color:var(--red);">-${fmtMilReais(o.totalInvestido)}</div><div class="delta" style="color:var(--red); font-weight:700;">🔴 SAÍDA · por competência até 30/11</div></div>
       </div>
       <div class="kpi-icon-card" style="border-color:var(--green); background:rgba(0,229,160,.06);">
         <div class="kpi-card-top"><div class="kpi-icon-circle" style="background:rgba(0,229,160,.15); color:var(--green);">🔒</div><div class="label">Saldo Disponível</div></div>
@@ -18351,7 +18394,7 @@ function renderObras(){
       <div class="card">
         <div class="card-label">Posição Financeira | 2026</div>
         <div id="obrasBarrasPosicao" style="margin-top:16px;"></div>
-        <div class="card-meta" style="margin-top:14px; border-top:1px solid var(--border); padding-top:10px;">Recursos aplicados em obras representam <b style="color:var(--red);">${pctInvestido.toFixed(1).replace('.',',')}%</b> do total recebido.</div>
+        <div class="card-meta" style="margin-top:14px; border-top:1px solid var(--border); padding-top:10px;">Recursos recebidos e investimentos são de regimes diferentes: o recebido é <b>caixa do fundo</b> e o investido de <b>R$ 2,97 milhões</b> é reconhecido por <b>competência</b> até 30/11. Por isso recebido menos investido não dá o saldo: a Controladoria atribui a diferença às <b>compras parceladas</b> vinculadas aos investimentos, ainda não desembolsadas. O <b>saldo por competência de R$ 1,69 milhão</b> é o número oficial de novembro.</div>
       </div>
 
       <div class="card">
@@ -21812,16 +21855,39 @@ function renderVisaoGeralObrasComp(){
   const legend = document.getElementById('vgObrasCompLegend');
   if(!bar) return;
   const o = OBRAS_FUNDO;
-  const pctInvestido = (o.totalInvestido/o.totalRecebido*100);
-  const pctDisponivel = 100 - pctInvestido;
-  bar.innerHTML = `
-    <div style="width:${pctInvestido.toFixed(1)}%; background:var(--blue); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700;">${pctInvestido.toFixed(1).replace('.',',')}%</div>
-    <div style="width:${pctDisponivel.toFixed(1)}%; background:var(--purple); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700;">${pctDisponivel.toFixed(1).replace('.',',')}%</div>`;
-  legend.innerHTML = `
-    <div class="legend-row"><span class="dot" style="background:var(--blue)"></span> Já Investido em Obras — ${fmtMilReais(o.totalInvestido)}</div>
-    <div class="legend-row"><span class="dot" style="background:var(--purple)"></span> Saldo Disponível (restrito a obras) — ${fmtMilReais(o.saldoDisponivel)}</div>
-    <div class="card-meta" style="margin-top:8px;">Sobre o total já recebido no fundo (${fmtMilReais(o.totalRecebido)}, acumulado desde fev/2026). <b>Posição em ${o.dataReferencia}</b> — fonte: Relatório de Acompanhamento dos Índices Construtivos, que tem data-base própria e pode divergir do saldo do fundo mostrado no Fluxo de Caixa. Ver detalhes na aba <b>Obras</b>.</div>`;
+  // ── 22/12/2026 · O QUE ESTE GRAFICO MOSTRA E O QUE NAO MOSTRA ───────────
+  // Mostra COMO os R$ 2.970.015,25 investidos se dividem por conta contabil,
+  // em regime de competencia, na posicao de 30/11/2026.
+  //
+  // NAO mostra utilizacao de recursos. A versao anterior punha investido
+  // (competencia) contra saldo por competencia e tirava 63,7% / 36,3% dali:
+  // somar os dois como denominador nao tem lastro contabil, e o percentual
+  // era lido como "quanto do dinheiro ja foi usado", que nao e o que a conta
+  // dizia. O denominador agora e o proprio total investido, que fecha ao
+  // centavo com as tres contas.
+  //
+  // Caixa, competencia e compromissos futuros seguem SEPARADOS e cada um no
+  // seu lugar: o saldo por competencia de novembro (R$ 1,69 milhao) e o saldo
+  // financeiro do Fundo de Obras de dezembro (~R$ 1,59 milhao, card proprio
+  // da Visao Geral) nao entram neste grafico.
+  const comp = (o.composicaoContabil || []).filter(c => c && c.valor > 0);
+  const total = comp.reduce((s,c) => s + c.valor, 0);
+  if(!comp.length || !total){
+    bar.innerHTML = '';
+    legend.innerHTML = '<div class="card-meta">Composição contábil não disponível nesta posição.</div>';
+    return;
+  }
+  // Percentuais SEMPRE derivados dos valores, nunca escritos a mao.
+  const pct = c => c.valor / total * 100;
+  const n1 = v => v.toFixed(1).replace('.', ',');
+  const n2 = v => v.toFixed(2).replace('.', ',');
+  bar.innerHTML = comp.map(c => `
+    <div style="width:${pct(c).toFixed(2)}%; background:${c.cor}; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700;" title="${c.nome} — ${fmtBRL0(c.valor)}">${pct(c) >= 7 ? n1(pct(c)) + '%' : ''}</div>`).join('');
+  legend.innerHTML = comp.map(c => `
+    <div class="legend-row"><span class="dot" style="background:${c.cor}"></span> ${c.nome} — ${fmtBRL0(c.valor)} · <b>${n2(pct(c))}%</b></div>`).join('')
+    + `<div class="card-meta" style="margin-top:8px;">Total investido ${fmtBRL0(total)} em ${o.projetos ? o.projetos.length : '—'} projetos e aplicações, por conta contábil do centro de custo 5035. <b>Valor investido não é custo contratado nem percentual físico de execução.</b> O saldo por competência de novembro (${fmtMilReais(o.saldoDisponivel)}) e o saldo financeiro do Fundo de Obras no Fluxo de Caixa são indicadores próprios e não entram neste gráfico. Ver detalhes na aba <b>Obras</b>.</div>`;
 }
+
 
 // Agrega pagamentos de vários meses (soma valores e consolida fornecedores/bancos)
 function agregarPagamentos(meses){
