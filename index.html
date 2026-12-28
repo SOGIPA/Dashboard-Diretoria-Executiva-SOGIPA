@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v446 · 22/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v452 · 28/12/2026
      Fluxo de Caixa: novembro FECHADO em 30/11 (oper. +196,8 mil, liquido
      -379,6 mil, saldo 1.071,3 mil) e dezembro ABERTO na posicao 04/12
      (oper. tendencia -297,3 mil, liquido -388,1 mil, saldo 721,2 mil).
@@ -1909,6 +1909,13 @@ let RECEITAS_CATS = [
   {nome:'Rendimento Aplicação', prev:0,    tend:0,      real:0},
   {nome:'Patrocínios',        prev:0,      tend:0,      real:0},
 ];
+// 28/12/2026 — nova serie de Necessidades, 90 posicoes de 16/12/2026 a
+// 30/04/2027. As 237 posicoes anteriores a 16/12 foram PRESERVADAS; as
+// coincidentes foram substituidas pela fonte nova, sem duplicar data.
+// DIFERENCAS DA FONTE, registradas e NAO corrigidas: duas quebras de R$ 1,00
+// no encadeamento do saldo (29/dez e 03/fev) e diferencas de composicao
+// abaixo de R$ 1,00 em todas as linhas (banco + indices + limite contra o
+// total declarado). O total declarado pela fonte prevalece, com centavos.
 const PROJECAO = [
   {d:'02/jan', mov:-72194, banco:-61936, indices:0},
   {d:'05/jan', mov:73938, banco:12001, indices:0},
@@ -2093,43 +2100,9 @@ const PROJECAO = [
   {d:'23/set', mov:-30100, banco:-590381, indices:2647254},
   {d:'24/set', mov:-44971, banco:-606995, indices:2623226},
   {d:'25/set', mov:-140850, banco:-747845, indices:2623226},
-  // ── RELAÇÃO DE NECESSIDADES · posição 30/09/2026 (Controladoria) ──────────
-  // SUBSTITUI a trajetória de 28/set em diante, que vinha da posição de 24/09.
-  // Jan a 25/set não foi tocado: são dias já realizados, fora do alcance da
-  // nova fonte, que começa justamente em 28/set.
-  // A fonte fecha com o Resumo mensal da MESMA data: em 30/set o banco é
-  // -671.294 e os índices 2.616.414, somando 1.945.120 — exatamente o SALDO
-  // BANCO 30/09 de R$ 1.945,1 mil declarado no fechamento. Duas fontes, uma
-  // posição só.
-  // O "total disponível/necessidade" da fonte NÃO é guardado: sai de
-  // banco + índices + LIMITE_CREDITO_TOTAL (R$ 6,4 milhões), que é como o
-  // painel já calcula. Em 30/dez: -1.228.742 + 1.673.240 + 6.400.000 =
-  // 6.844.498,00, igual ao declarado.
-  //
-  // DEGRAU EM 28/SET, CONHECIDO E NÃO SILENCIADO. A esteira não fecha na
-  // emenda das duas posições: 25/set encerra em -747.845 (posição de 24/09) e
-  // 28/set abre com movimento +8.210, o que daria -739.635, mas a nova fonte
-  // declara -719.286 — R$ 20.349 de diferença. A Controladoria revisou dias
-  // anteriores a 28/09 que esta fonte não traz, então não há como corrigir
-  // 25/set sem inventar número. O validador acusa o degrau na abertura, do
-  // mesmo jeito que já acusa o de 28/ago. Confirmar com a Controladoria.
   {d:'28/set', mov:8210, banco:-719286, indices:2623226},
   {d:'29/set', mov:21465, banco:-697821, indices:2623226},
   {d:'30/set', mov:26527, banco:-671294, indices:2616414},
-  // ── RELAÇÃO DE NECESSIDADES · posição 13/10/2026 (Controladoria) ──────────
-  // SUBSTITUI a trajetória de 01/out em diante, que vinha da posição de 30/09.
-  // Jan a 30/set NÃO foi tocado: são dias já realizados, fora do alcance desta
-  // fonte, que começa justamente em 01/out. Nenhuma data duplicada: as 61 linhas
-  // do documento cobrem 01/out a 30/dez e entram no lugar das antigas.
-  // `total` é a coluna "Total Disponível ou Necessidade" como a fonte DECLARA,
-  // com centavos. O painel calcula banco + índices + LIMITE_CREDITO_TOTAL e em
-  // 30/dez chega a 6.683.578,00 contra os 6.683.577,76 declarados — R$ 0,24 de
-  // resíduo, porque banco e índices vêm arredondados em reais inteiros na
-  // apresentação. Vale o declarado; nada foi ajustado para fechar.
-  // O limite de R$ 6,4 milhões é crédito, não entrada: não entra como receita
-  // nem como movimento diário, só compõe o total disponível.
-  // Os pagamentos pela conta dos Índices Construtivos JÁ estão refletidos nesta
-  // movimentação e nos saldos — não são somados de novo em lugar nenhum.
   {d:'01/out', mov:16004, banco:-655290, indices:2616414, total:8361124.48},
   {d:'02/out', mov:-273828, banco:-929118, indices:2616414, total:8087296.71},
   {d:'05/out', mov:131876, banco:-797242, indices:2600433, total:8203191.22},
@@ -2149,70 +2122,8 @@ const PROJECAO = [
   {d:'26/out', mov:-49929, banco:-744288, indices:2267302, total:7923014.01},
   {d:'27/out', mov:6079, banco:-738209, indices:2267302, total:7929093.13},
   {d:'28/out', mov:-11439, banco:-749648, indices:2267302, total:7917654.59},
-  // ── RELAÇÃO DE NECESSIDADES · posição 30/10/2026 (Controladoria) ─────────
-  // SUBSTITUI a trajetória de 29/out em diante, que vinha da posição de 28/10.
-  // 01/out a 28/out NÃO foi tocado: são dias já realizados e esta fonte começa
-  // justamente em 29/out. As 42 linhas cobrem 29/out a 30/dez, sem data repetida.
-  // EMENDA CONFERIDA: o painel fecha 28/out em -749.648; a fonte nova abre com
-  // movimento de -22.265 em 29/out, o que daria -771.913 contra os -771.912
-  // declarados. R$ 1 de arredondamento, abaixo da tolerância de R$ 2 do
-  // validador — não é degrau e não entrou em QUEBRAS_CONHECIDAS.
-  // Dentro da fonte há 6 resíduos de R$ 1 (03/nov, 05/nov, 10/nov, 24/nov,
-  // 16/dez, 29/dez): banco e índices vêm arredondados em reais inteiros,
-  // enquanto o total carrega centavos. Nenhum foi compensado.
-  // A coluna 'Não Operacionais' do documento vem vazia nas 42 linhas — os
-  // pagamentos dos Índices Construtivos aparecem na própria coluna de saldo
-  // dos Índices, que cai nas datas de pagamento. Não são somados de novo.
-  // O limite de R$ 6,4 milhões é crédito, não entrada.
   {d:'29/out', mov:-22265, banco:-771912, indices:2267302, total:7895389.86},
   {d:'30/out', mov:-45656, banco:-817568, indices:2268464, total:7850895.67},
-  // ── RELAÇÃO DE NECESSIDADES · posição 18/11/2026 (Controladoria) ─────────
-  // SUBSTITUI a trajetória de 03/nov em diante, que vinha da posição de 30/10.
-  // 01/out a 30/out NÃO foi tocado: são dias já realizados e esta fonte começa
-  // justamente em 03/nov. As 40 linhas cobrem 03/nov a 30/dez e entram no lugar
-  // das 40 antigas, data por data — mesmo conjunto de datas, nenhuma repetida,
-  // nenhuma criada, nenhuma perdida.
-  //
-  // EMENDA SEM DEGRAU, CONFERIDA: o painel fecha 30/out em -817.568 e a fonte
-  // nova abre 03/nov com movimento de -49.642, o que dá exatamente os -867.210
-  // declarados. O saldo dos Índices também continua em 2.268.464. Zero degrau
-  // na costura — nada entrou em QUEBRAS_CONHECIDAS.
-  //
-  // A CADEIA FECHA EM TODOS OS 40 DIAS: saldo(d) = saldo(d-1) + movimento(d),
-  // sem nenhuma divergência acima de R$ 1. A fórmula do total também fecha:
-  // banco + índices + LIMITE_CREDITO_TOTAL, com resíduo máximo de R$ 0,73 num
-  // único dia, porque banco e índices vêm arredondados em reais inteiros na
-  // apresentação enquanto o total carrega centavos. Nada foi compensado.
-  //
-  // A coluna 'Não Operacionais' do documento vem com traço nas 40 linhas. É
-  // AUSÊNCIA DE INFORMAÇÃO, não zero: os pagamentos dos Índices Construtivos
-  // aparecem na própria coluna de saldo dos Índices, que cai nas datas de
-  // pagamento. Não são somados de novo em lugar nenhum.
-  // O limite de R$ 6,4 milhões é crédito, não entrada: não entra como receita
-  // nem como movimento diário, só compõe o total disponível.
-  //
-  // PROJEÇÃO, NÃO REALIZADO. O documento é de 18/11 e a série começa em 03/11:
-  // só os dias até 18/11 têm posição observada; de 19/nov a 30/dez é projeção.
-  // Nenhum dia foi marcado como realizado por estar no passado do calendário.
-  //
-  // ⚠️ DIVERGÊNCIA ENTRE AS DUAS PÁGINAS DO MESMO DOCUMENTO — R$ 403.305,18.
-  // Esta série derruba o saldo dos Índices em três movimentos que o cronograma
-  // da página 2 NÃO lista:
-  //     10/dez  R$ 338.800,00 — valor idêntico ao Salão Panorâmico que a
-  //                             página 2 agora programa para 11/nov. A queda
-  //                             de 346.792 em 10/dez decompõe exatamente em
-  //                             7.992 (Luminária Tênis) + 338.800.
-  //     01/dez  R$  32.252,59 — Biccateca "Locker" parc. 01/03
-  //     30/dez  R$  32.252,59 — Biccateca "Locker" parc. 02/03
-  // As três parcelas Biccateca saíram inteiramente do cronograma novo.
-  // Conciliação fechada: queda total do saldo 03/11→30/12 R$ 1.250.185 contra
-  // R$ 847.479,89 de cronograma na mesma janela = R$ 402.705,11; os R$ 403.305,18
-  // acima menos R$ 599,89 de créditos/arredondamentos nos demais dias dão
-  // exatamente esse número.
-  // NÃO FOI CORRIGIDO. A série fica como a Controladoria declarou. Se o
-  // cronograma estiver certo, o saldo projetado dos Índices em 30/dez está
-  // SUBESTIMADO em até R$ 403.305,18, e o Total Disponível junto com ele —
-  // isto é, dezembro apareceria pior do que é. PENDENTE DE VALIDAÇÃO.
   {d:'03/nov', mov:-49642, banco:-867210, indices:2268464, total:7801253.45},
   {d:'04/nov', mov:93403, banco:-773807, indices:2268464, total:7894656.38},
   {d:'05/nov', mov:122895, banco:-650912, indices:2244019, total:7993106.79},
@@ -2236,123 +2147,103 @@ const PROJECAO = [
   {d:'02/dez', mov:153706, banco:-380810, indices:1665527, total:7684716.75},
   {d:'03/dez', mov:-76722, banco:-457532, indices:1665527, total:7607994.44},
   {d:'04/dez', mov:-448313, banco:-905846, indices:1627048, total:7121202.85},
-  // ── RELACAO DE NECESSIDADES DE 14/12/2026 ─────────────────────────────
-  // SUBSTITUI a projecao de 04/12 de 07/dez em diante, sem duplicar datas.
-  // O historico realizado ate 04/dez acima fica INTACTO.
-  // 76 posicoes de 07/12/2026 a 31/03/2027. O encadeamento
-  // saldo(n-1) + movimento = saldo(n) fecha nas 76 linhas, sem quebra.
-  // banco + indices + limite de 6.400.000 reproduz o Total Disponivel
-  // declarado em 75 das 76 linhas, com diferenca de centavos (as colunas
-  // de banco e indices sao impressas em reais inteiros e o total carrega
-  // centavos). A UNICA excecao e 23/03/2027, onde o total declarado
-  // (7.394.492,55) fica R$ 99,55 acima da soma das colunas (7.394.393,00);
-  // as vizinhas seguem o padrao de -0,45. O valor DECLARADO foi mantido e
-  // nada foi corrigido para fazer a linha fechar.
   {d:'07/dez', mov:150413, banco:-756113, indices:1627048, total:7270935.35},
   {d:'08/dez', mov:189505, banco:-566608, indices:1627048, total:7460440.46},
   {d:'09/dez', mov:82431, banco:-484177, indices:1601555, total:7517378.24},
   {d:'10/dez', mov:9782, banco:-474395, indices:1601555, total:7527160.14},
-  // ── RELACAO DE NECESSIDADES DE 17/12/2026 ────────────────────────────
-  // SUBSTITUI a projecao de 14/12 de 11/dez em diante. O realizado ate
-  // 10/dez acima fica INTACTO.
-  // HORIZONTE AMPLIADO: a fonte agora vai ate 30/04/2027 (antes 31/03).
-  // 93 posicoes de 11/12/2026 a 30/04/2027, encadeamento sem nenhuma
-  // quebra interna, e banco + indices + limite de 6.400.000 reproduz o
-  // Total Disponivel declarado em TODAS as 93 linhas, sem excecao — o
-  // desvio de R$ 99,55 em 23/03 da fonte anterior nao se repete aqui.
   {d:'11/dez', mov:1084059, banco:609427, indices:1588575, total:8598001.60},
   {d:'14/dez', mov:80359, banco:689786, indices:1588575, total:8678360.41},
   {d:'15/dez', mov:-70247, banco:619538, indices:1588575, total:8608113.19},
-  {d:'16/dez', mov:27864, banco:647402, indices:1424065, total:8471466.99},
-  {d:'17/dez', mov:85379, banco:732781, indices:1616065, total:8748846.09},
-  {d:'18/dez', mov:-1490878, banco:-758097, indices:1616065, total:7257967.91},
-  {d:'21/dez', mov:91681, banco:-666416, indices:1570731, total:7304315.43},
-  {d:'22/dez', mov:-5051, banco:-671467, indices:1570731, total:7299264.54},
-  {d:'23/dez', mov:-88287, banco:-759754, indices:1570731, total:7210977.82},
-  {d:'24/dez', mov:1950, banco:-757804, indices:1570731, total:7212927.82},
-  {d:'28/dez', mov:-36450, banco:-794254, indices:1570731, total:7176477.82},
-  {d:'29/dez', mov:41791, banco:-752462, indices:1570731, total:7218269.28},
-  {d:'30/dez', mov:-155000, banco:-907462, indices:1570731, total:7063269.28},
-  {d:'04/jan', y:2027, mov:-37500, banco:-944962, indices:1549359, total:7004397.28},
-  {d:'05/jan', y:2027, mov:49300, banco:-895662, indices:1549359, total:7053697.28},
-  {d:'06/jan', y:2027, mov:99450, banco:-796212, indices:1518843, total:7122630.32},
-  {d:'07/jan', y:2027, mov:-551050, banco:-1347262, indices:1518843, total:6571580.32},
-  {d:'08/jan', y:2027, mov:-50050, banco:-1397312, indices:1518843, total:6521530.32},
-  {d:'11/jan', y:2027, mov:110700, banco:-1286612, indices:1518843, total:6632230.32},
-  {d:'12/jan', y:2027, mov:1311500, banco:24888, indices:1518843, total:7943730.32},
-  {d:'13/jan', y:2027, mov:-90450, banco:-65562, indices:1518843, total:7853280.32},
-  {d:'14/jan', y:2027, mov:89950, banco:24388, indices:1518843, total:7943230.32},
-  {d:'15/jan', y:2027, mov:-24750, banco:-362, indices:1518843, total:7918480.32},
-  {d:'18/jan', y:2027, mov:-15050, banco:-15412, indices:1710843, total:8095430.32},
-  {d:'19/jan', y:2027, mov:-15050, banco:-30462, indices:1710843, total:8080380.32},
-  {d:'20/jan', y:2027, mov:-1015600, banco:-1046062, indices:1665509, total:7019446.94},
-  {d:'21/jan', y:2027, mov:14950, banco:-1031112, indices:1665509, total:7034396.94},
-  {d:'22/jan', y:2027, mov:4950, banco:-1026162, indices:1665509, total:7039346.94},
-  {d:'25/jan', y:2027, mov:-25100, banco:-1051262, indices:1660431, total:7009168.71},
-  {d:'26/jan', y:2027, mov:-23050, banco:-1074312, indices:1660431, total:6986118.71},
-  {d:'27/jan', y:2027, mov:-39250, banco:-1113562, indices:1660431, total:6946868.71},
-  {d:'28/jan', y:2027, mov:14950, banco:-1098612, indices:1660431, total:6961818.71},
-  {d:'29/jan', y:2027, mov:-26000, banco:-1124612, indices:1660431, total:6935818.71},
-  {d:'01/fev', y:2027, mov:24000, banco:-1100612, indices:1660431, total:6959818.71},
-  {d:'03/fev', y:2027, mov:19300, banco:-1081312, indices:1639059, total:6957746.71},
-  {d:'04/fev', y:2027, mov:128900, banco:-952412, indices:1639059, total:7086646.71},
-  {d:'05/fev', y:2027, mov:-235600, banco:-1188012, indices:1639059, total:6851046.71},
-  {d:'10/fev', y:2027, mov:-114700, banco:-1302712, indices:1639059, total:6736346.71},
-  {d:'11/fev', y:2027, mov:1456500, banco:153788, indices:1639059, total:8192846.71},
-  {d:'12/fev', y:2027, mov:-178750, banco:-24962, indices:1639059, total:8014096.71},
-  {d:'15/fev', y:2027, mov:50950, banco:25988, indices:1639059, total:8065046.71},
-  {d:'16/fev', y:2027, mov:-20050, banco:5938, indices:1639059, total:8044996.71},
-  {d:'17/fev', y:2027, mov:-5050, banco:888, indices:1831059, total:8231946.71},
-  {d:'18/fev', y:2027, mov:-60050, banco:-59162, indices:1831059, total:8171896.71},
-  {d:'19/fev', y:2027, mov:-1032600, banco:-1091762, indices:1785726, total:7093963.33},
-  {d:'22/fev', y:2027, mov:4950, banco:-1086812, indices:1785726, total:7098913.33},
-  {d:'23/fev', y:2027, mov:-41100, banco:-1127912, indices:1785726, total:7057813.33},
-  {d:'24/fev', y:2027, mov:-33050, banco:-1160962, indices:1785726, total:7024763.33},
-  {d:'25/fev', y:2027, mov:24950, banco:-1136012, indices:1780647, total:7044635.10},
-  {d:'26/fev', y:2027, mov:-85200, banco:-1221212, indices:1780647, total:6959435.10},
-  {d:'01/mar', y:2027, mov:26900, banco:-1194312, indices:1780647, total:6986335.10},
-  {d:'02/mar', y:2027, mov:42500, banco:-1151812, indices:1780647, total:7028835.10},
-  {d:'03/mar', y:2027, mov:99300, banco:-1052512, indices:1780647, total:7128135.10},
-  {d:'04/mar', y:2027, mov:109900, banco:-942612, indices:1780647, total:7238035.10},
-  {d:'05/mar', y:2027, mov:-331600, banco:-1274212, indices:1780647, total:6906435.10},
-  {d:'08/mar', y:2027, mov:139900, banco:-1134312, indices:1780647, total:7046335.10},
-  {d:'09/mar', y:2027, mov:-17300, banco:-1151612, indices:1780647, total:7029035.10},
-  {d:'10/mar', y:2027, mov:-163500, banco:-1315112, indices:1780647, total:6865535.10},
-  {d:'11/mar', y:2027, mov:1481500, banco:166388, indices:1780647, total:8347035.10},
-  {d:'12/mar', y:2027, mov:-102250, banco:64138, indices:1780647, total:8244785.10},
-  {d:'15/mar', y:2027, mov:25900, banco:90038, indices:1780647, total:8270685.10},
-  {d:'16/mar', y:2027, mov:-35100, banco:54938, indices:1780647, total:8235585.10},
-  {d:'17/mar', y:2027, mov:-21100, banco:33838, indices:1972647, total:8406485.10},
-  {d:'18/mar', y:2027, mov:14900, banco:48738, indices:1972647, total:8421385.10},
-  {d:'19/mar', y:2027, mov:-1036600, banco:-987862, indices:1972647, total:7384785.10},
-  {d:'22/mar', y:2027, mov:-10100, banco:-997962, indices:1972647, total:7374685.10},
-  {d:'23/mar', y:2027, mov:-50100, banco:-1048062, indices:1972647, total:7324585.10},
-  {d:'24/mar', y:2027, mov:-33100, banco:-1081162, indices:1972647, total:7291485.10},
-  {d:'25/mar', y:2027, mov:-173300, banco:-1254462, indices:1972647, total:7118185.10},
-  {d:'29/mar', y:2027, mov:-5100, banco:-1259562, indices:1972647, total:7113085.10},
-  {d:'30/mar', y:2027, mov:4000, banco:-1255562, indices:1972647, total:7117085.10},
-  {d:'31/mar', y:2027, mov:-5100, banco:-1260662, indices:1972647, total:7111985.10},
-  {d:'01/abr', y:2027, mov:40500, banco:-1220162, indices:1972647, total:7152485.10},
-  {d:'02/abr', y:2027, mov:-15700, banco:-1235862, indices:1972647, total:7136785.10},
-  {d:'05/abr', y:2027, mov:-25800, banco:-1261662, indices:1951275, total:7089613.10},
-  {d:'06/abr', y:2027, mov:-365700, banco:-1627362, indices:1951275, total:6723913.10},
-  {d:'07/abr', y:2027, mov:144800, banco:-1482562, indices:1951275, total:6868713.10},
-  {d:'08/abr', y:2027, mov:84800, banco:-1397762, indices:1951275, total:6953513.10},
-  {d:'09/abr', y:2027, mov:22600, banco:-1375162, indices:1951275, total:6976113.10},
-  {d:'12/abr', y:2027, mov:47500, banco:-1327662, indices:1951275, total:7023613.10},
-  {d:'13/abr', y:2027, mov:1107250, banco:-220412, indices:1951275, total:8130863.10},
-  {d:'14/abr', y:2027, mov:199000, banco:-21412, indices:1951275, total:8329863.10},
-  {d:'15/abr', y:2027, mov:35800, banco:14388, indices:1951275, total:8365663.10},
-  {d:'16/abr', y:2027, mov:-65100, banco:-50712, indices:2143275, total:8492563.10},
-  {d:'19/abr', y:2027, mov:14900, banco:-35812, indices:2143275, total:8507463.10},
-  {d:'20/abr', y:2027, mov:-1002600, banco:-1038412, indices:2097942, total:7459529.72},
-  {d:'22/abr', y:2027, mov:-50, banco:-1038462, indices:2097942, total:7459479.72},
-  {d:'23/abr', y:2027, mov:-84100, banco:-1122562, indices:2097942, total:7375379.72},
-  {d:'26/abr', y:2027, mov:-44050, banco:-1166612, indices:2097942, total:7331329.72},
-  {d:'27/abr', y:2027, mov:-15350, banco:-1181962, indices:2097942, total:7315979.72},
-  {d:'28/abr', y:2027, mov:-50, banco:-1182012, indices:2097942, total:7315929.72},
-  {d:'29/abr', y:2027, mov:4950, banco:-1177062, indices:2097942, total:7320879.72},
-  {d:'30/abr', y:2027, mov:-16000, banco:-1193062, indices:2097942, total:7304879.72},
+  {d:"16/dez",mov:60755,banco:680294,indices:1588575,total:8668868.52},
+  {d:"17/dez",mov:-164971,banco:515323,indices:1781288,total:8696610.68},
+  {d:"18/dez",mov:-1330840,banco:-815517,indices:1730200,total:7314682.99},
+  {d:"21/dez",mov:83807,banco:-731710,indices:1684857,total:7353147.39},
+  {d:"22/dez",mov:21031,banco:-710679,indices:1684857,total:7374178.57},
+  {d:"23/dez",mov:-13730,banco:-724409,indices:1539657,total:7215248.57},
+  {d:"24/dez",mov:1500,banco:-722909,indices:1527478,total:7204569.62},
+  {d:"28/dez",mov:-40100,banco:-763009,indices:1527478,total:7164469.62},
+  {d:"29/dez",mov:26841,banco:-736167,indices:1527478,total:7191311.08},
+  {d:"30/dez",mov:-86000,banco:-822167,indices:1527478,total:7105311.08},
+  {d:"04/jan",y:2027,mov:-39200,banco:-861367,indices:1506106,total:7044739.08},
+  {d:"05/jan",y:2027,mov:49300,banco:-812067,indices:1506106,total:7094039.08},
+  {d:"06/jan",y:2027,mov:99450,banco:-712617,indices:1475589,total:7162972.12},
+  {d:"07/jan",y:2027,mov:-551050,banco:-1263667,indices:1475589,total:6611922.12},
+  {d:"08/jan",y:2027,mov:-50050,banco:-1313717,indices:1475589,total:6561872.12},
+  {d:"11/jan",y:2027,mov:110700,banco:-1203017,indices:1475589,total:6672572.12},
+  {d:"12/jan",y:2027,mov:1311500,banco:108483,indices:1475589,total:7984072.12},
+  {d:"13/jan",y:2027,mov:-90450,banco:18033,indices:1475589,total:7893622.12},
+  {d:"14/jan",y:2027,mov:89950,banco:107983,indices:1475589,total:7983572.12},
+  {d:"15/jan",y:2027,mov:-24850,banco:83133,indices:1475589,total:7958722.12},
+  {d:"18/jan",y:2027,mov:-15050,banco:68083,indices:1667589,total:8135672.12},
+  {d:"19/jan",y:2027,mov:-15050,banco:53033,indices:1667589,total:8120622.12},
+  {d:"20/jan",y:2027,mov:-1015600,banco:-962567,indices:1622256,total:7059688.74},
+  {d:"21/jan",y:2027,mov:14950,banco:-947617,indices:1622256,total:7074638.74},
+  {d:"22/jan",y:2027,mov:4950,banco:-942667,indices:1622256,total:7079588.74},
+  {d:"25/jan",y:2027,mov:-25100,banco:-967767,indices:1617178,total:7049410.51},
+  {d:"26/jan",y:2027,mov:-23050,banco:-990817,indices:1617178,total:7026360.51},
+  {d:"27/jan",y:2027,mov:-39250,banco:-1030067,indices:1617178,total:6987110.51},
+  {d:"28/jan",y:2027,mov:14950,banco:-1015117,indices:1617178,total:7002060.51},
+  {d:"29/jan",y:2027,mov:-26000,banco:-1041117,indices:1617178,total:6976060.51},
+  {d:"01/fev",y:2027,mov:24000,banco:-1017117,indices:1617178,total:7000060.51},
+  {d:"03/fev",y:2027,mov:19867,banco:-997251,indices:1595806,total:6998555.18},
+  {d:"04/fev",y:2027,mov:128900,banco:-868351,indices:1595806,total:7127455.18},
+  {d:"05/fev",y:2027,mov:-235600,banco:-1103951,indices:1595806,total:6891855.18},
+  {d:"10/fev",y:2027,mov:-114700,banco:-1218651,indices:1595806,total:6777155.18},
+  {d:"11/fev",y:2027,mov:1456500,banco:237849,indices:1595806,total:8233655.18},
+  {d:"12/fev",y:2027,mov:-178750,banco:59099,indices:1595806,total:8054905.18},
+  {d:"15/fev",y:2027,mov:50950,banco:110049,indices:1595806,total:8105855.18},
+  {d:"16/fev",y:2027,mov:-20050,banco:89999,indices:1595806,total:8085805.18},
+  {d:"17/fev",y:2027,mov:-5050,banco:84949,indices:1787806,total:8272755.18},
+  {d:"18/fev",y:2027,mov:-60050,banco:24899,indices:1787806,total:8212705.18},
+  {d:"19/fev",y:2027,mov:-1032600,banco:-1007701,indices:1742472,total:7134771.80},
+  {d:"22/fev",y:2027,mov:4950,banco:-1002751,indices:1742472,total:7139721.80},
+  {d:"23/fev",y:2027,mov:-41100,banco:-1043851,indices:1742472,total:7098621.80},
+  {d:"24/fev",y:2027,mov:-33050,banco:-1076901,indices:1742472,total:7065571.80},
+  {d:"25/fev",y:2027,mov:24950,banco:-1051951,indices:1737394,total:7085443.57},
+  {d:"26/fev",y:2027,mov:-85200,banco:-1137151,indices:1737394,total:7000243.57},
+  {d:"01/mar",y:2027,mov:26900,banco:-1110251,indices:1737394,total:7027143.57},
+  {d:"02/mar",y:2027,mov:42067,banco:-1068184,indices:1737394,total:7069210.24},
+  {d:"03/mar",y:2027,mov:99300,banco:-968884,indices:1737394,total:7168510.24},
+  {d:"04/mar",y:2027,mov:109900,banco:-858984,indices:1737394,total:7278410.24},
+  {d:"05/mar",y:2027,mov:-331600,banco:-1190584,indices:1737394,total:6946810.24},
+  {d:"08/mar",y:2027,mov:139900,banco:-1050684,indices:1737394,total:7086710.24},
+  {d:"09/mar",y:2027,mov:-17300,banco:-1067984,indices:1737394,total:7069410.24},
+  {d:"10/mar",y:2027,mov:-163500,banco:-1231484,indices:1737394,total:6905910.24},
+  {d:"11/mar",y:2027,mov:1481500,banco:250016,indices:1737394,total:8387410.24},
+  {d:"12/mar",y:2027,mov:-102250,banco:147766,indices:1737394,total:8285160.24},
+  {d:"15/mar",y:2027,mov:25900,banco:173666,indices:1737394,total:8311060.24},
+  {d:"16/mar",y:2027,mov:-35100,banco:138566,indices:1737394,total:8275960.24},
+  {d:"17/mar",y:2027,mov:-21100,banco:117466,indices:1929394,total:8446860.24},
+  {d:"18/mar",y:2027,mov:14900,banco:132366,indices:1929394,total:8461760.24},
+  {d:"19/mar",y:2027,mov:-1036600,banco:-904234,indices:1929394,total:7425160.24},
+  {d:"22/mar",y:2027,mov:-10100,banco:-914334,indices:1929394,total:7415060.24},
+  {d:"23/mar",y:2027,mov:-50100,banco:-964434,indices:1929394,total:7364960.24},
+  {d:"24/mar",y:2027,mov:-33100,banco:-997534,indices:1929394,total:7331860.24},
+  {d:"25/mar",y:2027,mov:-173300,banco:-1170834,indices:1929394,total:7158560.24},
+  {d:"29/mar",y:2027,mov:-5100,banco:-1175934,indices:1929394,total:7153460.24},
+  {d:"30/mar",y:2027,mov:4000,banco:-1171934,indices:1929394,total:7157460.24},
+  {d:"31/mar",y:2027,mov:-5100,banco:-1177034,indices:1929394,total:7152360.24},
+  {d:"01/abr",y:2027,mov:40500,banco:-1136534,indices:1929394,total:7192860.24},
+  {d:"02/abr",y:2027,mov:-16133,banco:-1152667,indices:1929394,total:7176726.91},
+  {d:"05/abr",y:2027,mov:-25800,banco:-1178467,indices:1908022,total:7129554.91},
+  {d:"06/abr",y:2027,mov:-365700,banco:-1544167,indices:1908022,total:6763854.91},
+  {d:"07/abr",y:2027,mov:144800,banco:-1399367,indices:1908022,total:6908654.91},
+  {d:"08/abr",y:2027,mov:84800,banco:-1314567,indices:1908022,total:6993454.91},
+  {d:"09/abr",y:2027,mov:22600,banco:-1291967,indices:1908022,total:7016054.91},
+  {d:"12/abr",y:2027,mov:47500,banco:-1244467,indices:1908022,total:7063554.91},
+  {d:"13/abr",y:2027,mov:1107250,banco:-137217,indices:1908022,total:8170804.91},
+  {d:"14/abr",y:2027,mov:199000,banco:61783,indices:1908022,total:8369804.91},
+  {d:"15/abr",y:2027,mov:35800,banco:97583,indices:1908022,total:8405604.91},
+  {d:"16/abr",y:2027,mov:-65100,banco:32483,indices:2100022,total:8532504.91},
+  {d:"19/abr",y:2027,mov:14900,banco:47383,indices:2100022,total:8547404.91},
+  {d:"20/abr",y:2027,mov:-1002600,banco:-955217,indices:2054689,total:7499471.53},
+  {d:"22/abr",y:2027,mov:-50,banco:-955267,indices:2054689,total:7499421.53},
+  {d:"23/abr",y:2027,mov:-84100,banco:-1039367,indices:2054689,total:7415321.53},
+  {d:"26/abr",y:2027,mov:-44050,banco:-1083417,indices:2054689,total:7371271.53},
+  {d:"27/abr",y:2027,mov:-15350,banco:-1098767,indices:2054689,total:7355921.53},
+  {d:"28/abr",y:2027,mov:-50,banco:-1098817,indices:2054689,total:7355871.53},
+  {d:"29/abr",y:2027,mov:4950,banco:-1093867,indices:2054689,total:7360821.53},
+  {d:"30/abr",y:2027,mov:-16000,banco:-1109867,indices:2054689,total:7344821.53}
 ];
 const LIMITE_CREDITO_TOTAL = 6400000;
 
@@ -3604,11 +3495,11 @@ const REINGRESSO_HISTORICO = [
   // CAMPANHAS e CATEGORIAS: null, nao zero — a fonte nao trouxe a quebra.
   // Nenhum lancamento foi criado no Fluxo de Caixa nem na DRE a partir deste
   // total.
-  {mesKey:'dez2026', periodoTag:'Dezembro/2026 (parcial · posição em 21/12)', fechado:false,
-    total:60, valor:62929.09, contatos:null,
+  {mesKey:'dez2026', periodoTag:'Dezembro/2026 (parcial · posição em 28/12)', fechado:false,
+    total:77, valor:77624.84, contatos:null,
     campanhas:null,
     categorias:null,
-    alerta:'<b style="color:var(--gold);">Dezembro em andamento — 60 reingressos e R$ 62.929,09 na posição de 21/12/2026.</b> <b>Não é fechamento do mês.</b> Ticket médio de <b>R$ 1.048,82</b> (62.929,09 ÷ 60), acima dos R$ 848,47 de novembro. Novembro fechou em <b>117 reingressos e R$ 99.270,79</b>, o melhor mês de 2026. Com esta posição o acumulado do ano chega a <b>713 reingressos e R$ 569.920,77</b>. <b style="color:var(--gold);">Ressalvas:</b> a fonte não trouxe quebra por campanha nem por categoria e não informou meta para o mês. O valor é o total informado da competência, não foi somado ao recuperado da cobrança e não foi lançado como receita recebida no Fluxo de Caixa.'},
+    alerta:'<b style="color:var(--gold);">Dezembro em andamento — 77 reingressos e R$ 77.624,84 na posição de 28/12/2026.</b> <b>Não é fechamento do mês.</b> Ticket médio de <b>R$ 1.008,11</b> (77.624,84 ÷ 77), acima dos R$ 848,47 de novembro. Novembro fechou em <b>117 reingressos e R$ 99.270,79</b>, o melhor mês de 2026. Com esta posição o acumulado do ano chega a <b>730 reingressos e R$ 584.616,52</b>. <b style="color:var(--gold);">Ressalvas:</b> a fonte não trouxe quebra por campanha nem por categoria e não informou meta para o mês. O valor é o total informado da competência, não foi somado ao recuperado da cobrança e não foi lançado como receita recebida no Fluxo de Caixa.'},
 ];
 REINGRESSO_HISTORICO.forEach(h=>{ h.ticketMedio = (h.total && h.total > 0) ? h.valor / h.total : null; });
 const VENDAS_CAMPANHAS = [
@@ -8802,7 +8693,7 @@ const COBERTURA_RETENCAO = {
   // Dezembro PARCIAL — carga de 21/12/2026. Esta janela e SO do
   // DESLIGAMENTO; Ocorrencias e Satisfacao tem as suas, e nenhuma delas
   // avanca so porque outra planilha chegou.
-  dez2026: {ini:'2026-12-01', fim:'2026-12-21'},
+  dez2026: {ini:'2026-12-01', fim:'2026-12-26'},
 };
 function mesKeyParaRetencao(de, ate){
   for(const mesKey in COBERTURA_RETENCAO){
@@ -9843,15 +9734,30 @@ const VENDAS_EXTRA_MESES = {
     },
   },
   dez2026: {
-    // ── DEZEMBRO/2026 · PARCIAL ate 08/12 · carga de 10/12/2026 ────────────
-    // Fonte: "ENTRADAS REALIZADAS V6.4.9.4", aba "Dezembro - 2026".
-    // 12 vendas de 02 a 08/12, todas com nome, data, valor, consultor,
-    // categoria e canal. Soma R$ 4.707,75, que bate NO CENTAVO com o total
-    // declarado no topo da aba e com o REAL de 12.
-    // As linhas numeradas de 13 em diante estao inteiramente vazias e NAO
-    // foram contadas — numero de linha nao e prova de venda.
-    // REINGRESSOS de dezembro NAO constam na aba: ficam null, nao zero.
-    periodoTag:'Dezembro/2026 (parcial · 01 a 08/12)',
+    // ── DEZEMBRO/2026 · PARCIAL ate 24/12 · carga de 28/12/2026 ────────────
+    // Fonte: "ENTRADAS REALIZADAS", aba "Dezembro - 2026".
+    // 50 registros declarados pela fonte. Os 12 primeiros (02 a 08/12) sao os
+    // ja homologados na carga de 10/12 — conferidos um a um na nova planilha e
+    // PRESERVADOS; os outros 38 entraram UMA UNICA VEZ nesta carga.
+    // Soma R$ 23.131,25 (4.707,75 dos 12 + 18.423,50 dos 38), que bate NO
+    // CENTAVO com o total declarado no topo da aba.
+    // QUALIDADE DA FONTE, REGISTRADA E NAO COMPENSADA:
+    // (1) linha 28 (F.V.V.) nao traz matricula, data, categoria nem valor. Os
+    //     campos ficam null, nao zero, e a linha NAO foi distribuida em
+    //     nenhum dia ou semana. Logo 50 registros, 49 com data e valor: o
+    //     ticket declarado de R$ 462,63 divide por 50, nao por 49 (R$ 472,07).
+    // (2) linhas 41 e 42 trazem a mesma matricula para pessoas distintas na
+    //     fonte.
+    // (3) linhas 51 e 52 trazem a mesma matricula e a mesma pessoa, mesmo
+    //     valor, datas diferentes (21 e 22/12).
+    // Os 50 ficam como posicao parcial sujeita a conferencia da Central de
+    // Vendas. Nenhuma linha foi eliminada sem confirmacao.
+    // COLUNA G: a planilha a chama "mensalidade" e o resumo do topo usa "Taxa
+    // de Adesao". O valor entrou UMA vez, como contribuicao — criterio do
+    // painel — e nao como ingresso efetivo de caixa.
+    // REINGRESSOS de dezembro NAO constam na aba: ficam null, nao zero. Os 77
+    // reingressos do mes vem de REINGRESSO_HISTORICO, que nao foi tocado.
+    periodoTag:'Dezembro/2026 (parcial · 01 a 24/12)',
     parcial: true,
     registros:[
       {"nome": "I.O.G.C.", "data": "2026-12-03", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Visita", "valor": 266, "adesao": null},
@@ -9865,27 +9771,73 @@ const VENDAS_EXTRA_MESES = {
       {"nome": "R.S.M.D.S.", "data": "2026-12-08", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
       {"nome": "C.P.", "data": "2026-12-08", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "WhatsApp", "valor": 499, "adesao": null},
       {"nome": "M.L.E.", "data": "2026-12-08", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Visita", "valor": 375.75, "adesao": null},
+      {"nome": "C.E.D.O.A.", "data": "2026-12-08", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Visita", "valor": 501, "adesao": null},
+      {"nome": "O.C.K.", "data": "2026-12-09", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "Visita", "valor": 266, "adesao": null},
+      {"nome": "A.C.D.A.W.", "data": "2026-12-09", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "N.F.O.", "data": "2026-12-09", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Visita", "valor": 699, "adesao": null},
+      {"nome": "C.W.S.", "data": "2026-12-09", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "S.S.D.F.", "data": "2026-12-09", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "C.D.D.S.", "data": "2026-12-09", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Individual", "canal": "WhatsApp", "valor": 359, "adesao": null},
+      {"nome": "M.A.B.", "data": "2026-12-10", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "F.V.V.", "data": null, "cons": "EQUIPE DE VENDAS", "cat": null, "canal": "Visita", "valor": null, "adesao": null},
+      {"nome": "N.G.D.S.", "data": "2026-12-15", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Individual", "canal": "WhatsApp", "valor": 359, "adesao": null},
+      {"nome": "M.D.A.P.D.T.", "data": "2026-12-15", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Visita", "valor": 699, "adesao": null},
+      {"nome": "V.M.M.", "data": "2026-12-15", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Individual", "canal": "Visita", "valor": 359, "adesao": null},
+      {"nome": "A.S.", "data": "2026-12-15", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "S.L.", "data": "2026-12-15", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "Visita", "valor": 501, "adesao": null},
+      {"nome": "M.N.R.", "data": "2026-12-15", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "WhatsApp", "valor": 499, "adesao": null},
+      {"nome": "D.D.M.M.", "data": "2026-12-15", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "D.H.M.T.", "data": "2026-12-16", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "T.C.", "data": "2026-12-16", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "WhatsApp", "valor": 699, "adesao": null},
+      {"nome": "F.A.D.F.", "data": "2026-12-16", "cons": "EQUIPE DE VENDAS", "cat": "Convênio OAB", "canal": "Visita", "valor": 375.75, "adesao": null},
+      {"nome": "L.M.G.", "data": "2026-12-16", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "WhatsApp", "valor": 699, "adesao": null},
+      {"nome": "R.C.L.", "data": "2026-12-16", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Individual", "canal": "WhatsApp", "valor": 359, "adesao": null},
+      {"nome": "R.C.E.", "data": "2026-12-18", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "Y.A.K.Y.", "data": "2026-12-18", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "L.M.D.O.", "data": "2026-12-18", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "WhatsApp", "valor": 499, "adesao": null},
+      {"nome": "C.K.B.R.", "data": "2026-12-18", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "Visita", "valor": 699, "adesao": null},
+      {"nome": "G.D.S.B.", "data": "2026-12-21", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "R.L.D.S.", "data": "2026-12-21", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "L.S.S.", "data": "2026-12-21", "cons": "EQUIPE DE VENDAS", "cat": "Combo Família", "canal": "WhatsApp", "valor": 999, "adesao": null},
+      {"nome": "T.D.R.G.", "data": "2026-12-21", "cons": "EQUIPE DE VENDAS", "cat": "Convênio OAB", "canal": "WhatsApp", "valor": 375.75, "adesao": null},
+      {"nome": "J.L.K.B.", "data": "2026-12-21", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "S.M.D.S.", "data": "2026-12-21", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "WhatsApp", "valor": 699, "adesao": null},
+      {"nome": "A.H.S.", "data": "2026-12-21", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "A.H.S.", "data": "2026-12-22", "cons": "EQUIPE DE VENDAS", "cat": "Teen", "canal": "WhatsApp", "valor": 266, "adesao": null},
+      {"nome": "A.H.A.D.S.", "data": "2026-12-22", "cons": "EQUIPE DE VENDAS", "cat": "Sênior", "canal": "Pré-Réveillon", "valor": 266, "adesao": null},
+      {"nome": "J.A.G.D.A.", "data": "2026-12-23", "cons": "EQUIPE DE VENDAS", "cat": "Duo", "canal": "WhatsApp", "valor": 699, "adesao": null},
+      {"nome": "M.F.S.", "data": "2026-12-23", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "T.B.B.", "data": "2026-12-23", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
+      {"nome": "R.P.G.J.", "data": "2026-12-24", "cons": "EQUIPE DE VENDAS", "cat": "Contribuinte Familiar", "canal": "WhatsApp", "valor": 501, "adesao": null},
       {"nome": "P.D.S.N.", "data": "2026-12-08", "cons": "EQUIPE DE VENDAS", "cat": "Plano Single", "canal": "Visita", "valor": 499, "adesao": null},
     ],
     campanhas:[
-      {nome:'Visita', qtd:10, cor:'#3d7bff'},
-      {nome:'WhatsApp', qtd:2, cor:'#00e5a0'},
+      {nome:'WhatsApp', qtd:30, cor:'#00e5a0'},
+      {nome:'Visita', qtd:19, cor:'#3d7bff'},
+      {nome:'Pré-Réveillon', qtd:1, cor:'#a855f7'},
     ],
     categorias:[
-      {nome:'Teen', qtd:5},
-      {nome:'Contribuinte Familiar', qtd:5},
-      {nome:'Plano Single', qtd:2},
+      {nome:'Contribuinte Familiar', qtd:21},
+      {nome:'Teen', qtd:9},
+      {nome:'Duo', qtd:7},
+      {nome:'Plano Single', qtd:4},
+      {nome:'Contribuinte Individual', qtd:4},
+      {nome:'Convênio OAB', qtd:2},
+      {nome:'Combo Família', qtd:1},
+      {nome:'Sênior', qtd:1},
+      // A linha sem categoria na fonte entra identificada, nao redistribuida.
+      {nome:'Sem informação na fonte', qtd:1},
     ],
-    associacoesNovas:'12', valorArrecadado:'R$ 4.707,75', ticketMedio:'R$ 392,31',
+    associacoesNovas:'50', valorArrecadado:'R$ 23.131,25', ticketMedio:'R$ 462,63',
     consultores:[
-      {nome:'EQUIPE DE VENDAS', qtd:12, valor:4707.75},
+      {nome:'EQUIPE DE VENDAS', qtd:50, valor:23131.25},
     ],
-    alerta: '<b style="color:var(--gold);">Dezembro em andamento — posição de 08/12.</b> <b>12 associações novas</b> somando <b>R$ 4.707,75</b>, ticket médio de <b>R$ 392,31</b>. <b>Não é fechamento do mês.</b> Frente à meta de <b>149</b>, o atingimento está em <b>8,1%</b>, com 137 vendas a fazer, e 153 para o desafio de 165. <b>Ritmo:</b> em 5 dias úteis entraram 12 vendas, ritmo levemente acima do início de novembro (11 vendas até o dia 8), mês que fechou em 116. <b>Visita responde por 10 das 12</b> — a campanha de WhatsApp, que trouxe 72% de novembro, ainda não apareceu em dezembro. O ticket caiu 21% ante novembro porque metade das entradas é Teen (5) e não há nenhuma Duo. <b style="color:var(--gold);">Nomenclatura:</b> a coluna financeira da aba de dezembro chama-se "mensalidade" — em novembro era "Contribuição" e em outubro havia duas colunas. O valor entrou como contribuição, que é o critério do painel; adesão não existe na fonte.',
+    alerta: '<b style="color:var(--gold);">Dezembro em andamento — última venda registrada em 24/12.</b> <b>50 associações novas</b> somando <b>R$ 23.131,25</b>, ticket médio de <b>R$ 462,63</b>. <b>Não é fechamento do mês.</b> Frente à meta de <b>149</b>, o atingimento está em <b>33,6%</b>, com 99 vendas a fazer, e 115 para o desafio de 165. <b style="color:var(--gold);">Virada de canal:</b> o WhatsApp respondeu por <b>30 das 50</b> entradas, contra 2 das 12 na posição anterior do mês — a campanha entrou em dezembro e passou a puxar o volume, com a Visita em 19 e uma entrada pelo Pré-Réveillon. <b>Perfil:</b> Contribuinte Familiar concentra 21 das 50 e o Teen, 9; as 7 Duo e o Combo Família sustentam parte do ticket, que ficou 5,8% abaixo do fechamento de novembro (R$ 490,88). As 50 vendas equivalem a 43% das 116 de novembro — leitura parcial do mês, não projeção de fechamento. <b style="color:var(--gold);">Leitura do valor:</b> a coluna financeira da aba chama-se "mensalidade" e o resumo do topo usa "Taxa de Adesão"; o valor entrou uma única vez, como contribuição, que é o critério do painel, e não como ingresso efetivo de caixa. <b>Uma das 50 linhas não traz data, categoria nem valor</b> — permanece na contagem declarada pela fonte, identificada como "Sem informação na fonte", de modo que o valor do mês vem de 49 registros.',
     metas:{
-      vendas:{orcado:149, real:12}, reingressos:{orcado:null, real:null},
-      totalVR:{orcado:149, real:12}, desafioVenda:165, desafioReingresso:null,
-      total:{orcado:165, real:12, gap:-153},
-      taxaAdesao:4707.75, taxaReingresso:null, taxaTotal:4707.75,
+      vendas:{orcado:149, real:50}, reingressos:{orcado:null, real:null},
+      totalVR:{orcado:149, real:50}, desafioVenda:165, desafioReingresso:null,
+      total:{orcado:165, real:50, gap:-115},
+      taxaAdesao:23131.25, taxaReingresso:null, taxaTotal:23131.25,
     },
   },
 
@@ -10075,10 +10027,10 @@ const COBERTURA_VENDAS = {
   // o detalhamento nome a nome das 116 vendas, substituindo a posicao de
   // 25/11 (51 vendas, so os dois totais). A janela cobre o mes inteiro.
   nov2026: {ini:'2026-11-01', fim:'2026-11-30'},
-  // Dezembro PARCIAL: 12 vendas de 02 a 08/12, detalhadas uma a uma. As linhas
-  // numeradas de 13 em diante seguem com todos os campos vazios e NAO foram
-  // contadas — numero de linha nao e prova de venda.
-  dez2026: {ini:'2026-12-01', fim:'2026-12-08'},
+  // 28/12: dezembro PARCIAL com 50 registros declarados, 49 com data. A
+  // janela vai ate 24/12, ultima data de venda registrada na aba. Nao usar
+  // 31/12 — o mes nao fechou. A linha sem data nao move a janela.
+  dez2026: {ini:'2026-12-01', fim:'2026-12-24'},
 };
 // Jan-Mai vêm de VENDAS_EXTRA_MESES; Jun/Jul continuam dentro de DADOS_MES
 function getVendasMes(key){
@@ -10114,7 +10066,7 @@ const COBERTURA_REINGRESSO = {
   // 21/12/2026, competencia declarada pela fonte. A janela avanca de 02/12
   // para 21/12. Esta data e so dos REINGRESSOS: pagamentos, Fluxo de Caixa e
   // Necessidades mantem cada um a sua propria data de referencia.
-  dez2026: {ini:'2026-12-01', fim:'2026-12-21'},
+  dez2026: {ini:'2026-12-01', fim:'2026-12-28'},
 };
 
 function parseDataISO(str){ return new Date(str+'T00:00:00'); }
@@ -11246,140 +11198,126 @@ const DADOS_MES = {
     fechado: true,
     ptoAtencao: '<b>Novembro fechado em 30/11/2026.</b> As colunas de tendência e de realizado coincidem — o mês não tem mais nada a correr.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">1 · COMO O MÊS FECHOU</b><br>Receita de <b>R$ 3.960,5 mil</b> contra R$ 3.735,0 mil previstos (<b>+R$ 225,5 mil</b>) e despesa de <b>R$ 3.763,7 mil</b> contra R$ 3.628,6 mil (<b>+R$ 135,1 mil</b>). O resultado operacional fechou <b style="color:var(--green);">positivo em R$ 196,8 mil</b>, R$ 90,4 mil acima do previsto — a receita subiu mais do que a despesa.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">2 · O QUE EXPLICA O RESULTADO</b><br>Do lado da receita, <b>Receitas Diversas</b> entregou R$ 851,7 mil contra R$ 609,0 mil previstos (<b>+R$ 242,7 mil</b>) e responde sozinha por mais do que todo o ganho do mês; Cartões Débito somou +R$ 13,3 mil e Patrocínios +R$ 6,4 mil, enquanto Boletos (-R$ 32,0 mil) e Cartões Crédito (-R$ 4,9 mil) ficaram abaixo. Do lado da despesa, <b>Pessoal de Apoio</b> fechou R$ 2.062,7 mil contra R$ 1.811,2 mil (<b>+R$ 251,5 mil</b>), puxado por rescisões sem previsão no orçamento do mês (R$ 188,3 mil) e por salários (+R$ 75,2 mil); Esporte (-R$ 72,5 mil), Imobilizado (-R$ 22,5 mil), Taxas e Impostos (-R$ 11,8 mil) e Contingências (-R$ 11,6 mil) devolveram parte.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">3 · RESULTADO LÍQUIDO E CAIXA</b><br>Com a movimentação da conta dos Índices Construtivos de <b>R$ 576,4 mil</b>, o resultado líquido do mês ficou <b style="color:var(--red);">negativo em R$ 379,6 mil</b>. O saldo final dos bancos em 30/11 é de <b>R$ 1.071,3 mil</b>, mas o <b>caixa próprio está negativo em R$ 620,7 mil</b>: o saldo só é positivo porque inclui R$ 1.692,0 mil da conta dos Índices, recurso vinculado às obras que não financia a operação.'},
   dez2026: {
+    // ── POSICAO DE 22/12/2026 · documento recebido em 28/12 ───────────────
+    // SUBSTITUI a posicao de 15/12. O relatorio nao declara ate que dia vai a
+    // coluna de REALIZADO; a unica data carimbada e a do saldo bancario.
+    //
+    // DIFERENCAS DE R$ 0,1 mil DA PROPRIA FONTE, preservadas sem ajuste — sao
+    // de precisao de apresentacao das rubricas em milhares, nao erro:
+    //   receitas  realizado  rubricas 3.517,1 contra 3.517,0 do total  (+0,1)
+    //   receitas  tendencia  rubricas 3.849,1 contra 3.849,0           (+0,1)
+    //   despesas  realizado  rubricas 3.606,9 contra 3.607,0           (-0,1)
+    //   despesas  previsto   rubricas 4.126,3 contra 4.126,2           (+0,1)
+    // Os TOTAIS oficiais prevalecem; nenhuma rubrica foi mexida para fechar.
+    //
+    // "-" na fonte vira 0 nas linhas de fluxo (Patrocinios, Cheque pre-datados,
+    // Combustivel do Gerador e o realizado de Contingencias): em fluxo de
+    // caixa a coluna "ja realizado" sem valor significa que nada saiu ate
+    // aqui, e e assim que o painel sempre tratou essas linhas.
+    //
+    // CAIXA LIVRE NEGATIVO: -R$ 710,7 mil. O saldo total so e positivo por
+    // causa dos Indices Construtivos, que sao restritos a obras.
     label: 'Dezembro/2026',
-    // ── POSICAO 10/12/2026 · "Resumo Fluxo de Caixa DEZ2026", recebido 14/12 ──
-    // SUBSTITUI integralmente a posicao de 04/12. Mes EM ANDAMENTO
-    // (`fechado:false`): a coluna de realizado NAO cobre o mes inteiro.
-    //
-    // DUAS DATAS DISTINTAS, NAO CONFUNDIR:
-    //   14/12/2026 = data em que o documento foi recebido
-    //   10/12/2026 = unica data que o documento carimba, no "SALDO FINAL
-    //                BANCOS 10/12/2026 = 1.127,2"
-    // O documento NAO declara ate que dia vai a coluna de realizado. Adotamos
-    // 10/12 como data de referencia por ser a unica datada na fonte; nada foi
-    // assumido sobre o dia 14.
-    //
-    // ESCALA CONFERIDA NOS DOIS DOCUMENTOS: o mensal declara saldo final de
-    // 1.127,2 em 10/12 e a Relacao de Necessidades traz, em 10/dez, banco
-    // -474.395 + indices 1.601.555 = 1.127.160. Valores em MILHARES.
-    //
-    // FECHAMENTOS CONFERIDOS, TODOS EXATOS:
-    //   oper. previsto    3.838,0 - 4.125,2 = -287,2  declarado (287,2)
-    //   oper. tendencia   3.818,3 - 4.116,9 = -298,6  declarado (298,6)
-    //   oper. realizado   1.389,3 - 1.243,0 =  146,3  declarado  146,3
-    //   liquido tend.      -298,6 - 108,3   = -406,9  declarado (406,9)
-    //   receitas somam exato nas TRES colunas
-    //
-    // RESIDUOS DE ARREDONDAMENTO DA FONTE, NAO COMPENSADOS:
-    //   despesa previsto   as 9 contas somam 4.125,3 / declarado 4.125,2 (+0,1)
-    //   "Outros gastos c/pessoal": subcontas somam 273,6 tend e 147,1 real,
-    //        contra 273,5 e 147,0 declarados                          (+0,1)
-    //   "Despesas Fixas": subcontas somam 347,6 tend e 59,7 real,
-    //        contra 347,7 e 59,8 declarados                           (-0,1)
-    //
-    // NAO OPERACIONAIS DERIVADOS DA CONTA DOS INDICES: a conta caiu de
-    // 1.692.030 (30/nov) para 1.601.555 (10/dez) = 90.475, que e o (90,5)
-    // declarado como realizado.
-    //
-    // HIERARQUIA PRESERVADA: `despesas` guarda so as 9 contas de PRIMEIRO
-    // nivel, que e o que os cards e graficos somam. As subcontas do documento
-    // entram em `sub`, sem serem somadas de novo — importadas conforme pedido,
-    // sem dupla contagem.
+    receitas: [
+      {nome:'Rendimento Aplicação', prev:0, tend:0.2, real:0.2},
+      {nome:'Receitas Diversas', prev:762.0, tend:761.5, real:686.5},
+      {nome:'Patrocínios', prev:0, tend:0, real:0},
+      {nome:'Cheque pré-datados', prev:0, tend:0, real:0},
+      {nome:'Cartões Crédito', prev:663.0, tend:659.1, real:457.1},
+      {nome:'Cartões Débito', prev:241.0, tend:203.7, real:173.7},
+      {nome:'Boletos', prev:1480.0, tend:1544.2, real:1519.2},
+      {nome:'Débito em Conta', prev:692.0, tend:680.4, real:680.4},
+    ],
     despesas: [
-      {nome:'Pessoal de Apoio', prev:2296.1, tend:2313.4, real:853.9, sub:[
-        {nome:'Sálarios', prev:1111.0, tend:1109.7, real:639.7},
-        {nome:'Encargos Sociais / Impostos', prev:891.0, tend:891.8, real:4.8},
-        {nome:'Rescisões', prev:21.0, tend:35.1, real:14.1},
-        {nome:'Outros gastos c/pessoal de apoio', prev:273.1, tend:276.8, real:195.3, sub:[
+      {nome:'Pessoal de Apoio', prev:2296.1, tend:2358.9, real:2157.4, sub:[
+        {nome:'Sálarios', prev:1111.0, tend:1136.5, real:993.5},
+        {nome:'Encargos Sociais / Impostos', prev:891.0, tend:918.5, real:918.5},
+        {nome:'Rescisões', prev:21.0, tend:35.5, real:20.5},
+        {nome:'Outros gastos c/pessoal de apoio', prev:273.1, tend:268.4, real:224.9, sub:[
           {nome:'Alimentação Funcionários', prev:113.6, tend:116.8, real:76.8},
           {nome:'Assistencia Médica', prev:101.5, tend:103.8, real:100.3},
-          {nome:'VT', prev:38.0, tend:38.0, real:0},
+          {nome:'VT', prev:38.0, tend:29.7, real:29.7},
           {nome:'Estagiarios', prev:20.0, tend:18.2, real:18.2},
         ]},
       ]},
-      {nome:'Despesas de Funcionamento', prev:1080.8, tend:1074.8, real:683.8, sub:[
-        {nome:'Serviços de limpeza e Segurança', prev:304.0, tend:302.4, real:241.4},
-        {nome:'Contratos', prev:240.8, tend:236.8, real:106.8},
-        {nome:'Fornecedores Diversos', prev:536.0, tend:535.6, real:335.6},
+      {nome:'Despesas de Funcionamento', prev:1080.8, tend:1070.5, real:939.5, sub:[
+        {nome:'Serviços de limpeza e Segurança', prev:304.0, tend:301.1, real:275.1},
+        {nome:'Contratos', prev:240.8, tend:237.5, real:237.5},
+        {nome:'Fornecedores Diversos', prev:536.0, tend:531.9, real:426.9},
       ]},
-      {nome:'Despesas Fixas', prev:347.1, tend:330.2, real:133.3, sub:[
-        {nome:'água e esgoto', prev:120.8, tend:104.4, real:74.4},
-        {nome:'Energia Eletrica', prev:133.7, tend:133.5, real:48.1},
+      {nome:'Despesas Fixas', prev:347.1, tend:293.2, real:216.5, sub:[
+        {nome:'água e esgoto', prev:120.8, tend:74.4, real:74.4},
+        {nome:'Energia Eletrica', prev:133.7, tend:114.9, real:114.9},
         {nome:'Gás', prev:80.0, tend:79.9, real:3.2},
-        {nome:'Comunicações', prev:12.6, tend:12.4, real:7.6},
+        {nome:'Comunicações', prev:12.6, tend:24.0, real:24.0},
         {nome:'Combustivel do Gerador', prev:0, tend:0, real:0},
       ]},
-      {nome:'Esporte', prev:119.4, tend:135.3, real:135.3},
-      {nome:'Eventos', prev:65.4, tend:44.7, real:13.3},
-      {nome:'Taxas e Impostos', prev:159.0, tend:157.0, real:7.0},
-      {nome:'Imobilizado', prev:36.3, tend:36.2, real:9.2},
-      {nome:'Tarifas e Desp. Bancárias', prev:9.3, tend:10.1, real:9.7},
-      {nome:'Contingências (Indenizações)', prev:12.9, tend:9.9, real:0},
-    ],
-    receitas: [
-      {nome:'Boletos', prev:1480.0, tend:1519.5, real:1439.5},
-      {nome:'Débito em Conta', prev:692.0, tend:680.4, real:680.4},
-      {nome:'Receitas Diversas', prev:762.0, tend:743.7, real:463.7},
-      {nome:'Cartões Crédito', prev:663.0, tend:660.5, real:386.5},
-      {nome:'Cartões Débito', prev:241.0, tend:220.6, real:115.6},
-      {nome:'Cheque pré-datados', prev:0, tend:0, real:0},
-      {nome:'Rendimento Aplicação', prev:0, tend:0.2, real:0.2},
-      {nome:'Patrocínios', prev:0, tend:0, real:0},
+      {nome:'Imobilizado', prev:36.3, tend:29.2, real:9.2},
+      {nome:'Esporte', prev:119.4, tend:145.3, real:145.3},
+      {nome:'Eventos', prev:65.4, tend:30.4, real:22.2},
+      {nome:'Taxas e Impostos', prev:159.0, tend:106.6, real:106.6},
+      {nome:'Tarifas e Despesas Bancárias', prev:9.3, tend:10.3, real:10.2},
+      {nome:'Contigencias (Indenizações)', prev:12.9, tend:6.1, real:0},
     ],
     totaisReceitaDespesa: {
       previsto:  {receita:3838.0, despesa:4126.2},
-      tendencia: {receita:3824.8, despesa:4111.5},
-      realizado: {receita:3085.8, despesa:1845.5},
+      tendencia: {receita:3849.0, despesa:4050.5},
+      realizado: {receita:3517.0, despesa:3607.0},
     },
-    // Cronograma VIGENTE da conta dos Indices, pagina 2 da Relacao de
-    // Necessidades de 14/12: 25 lancamentos de 09/12/2026 a 20/12/2027,
-    // somando R$ 913.727,90, exatamente o TOTAL impresso na fonte.
-    // SUBSTITUI o cronograma de 04/12 (28 lancamentos, R$ 953.294,41) — nao
-    // soma. A diferenca de R$ 39.566,51 sao parcelas ja liquidadas que sairam
-    // da programacao. Nada aqui esta classificado como realizado: sao
-    // compromissos futuros, e nenhuma parcela aparece duas vezes.
-    obras: [
-      {data:'11/12/2026', fornecedor:'Eduardo Almeida ltda Parc 2/2', projeto:'Proj. Arquit. Academia Atle.', valor:13139.00},
-      {data:'15/12/2026', fornecedor:'Cesar V da Luz e Merelo Cia ltda', projeto:'Luminária Tênis', valor:7992.00},
-      {data:'16/12/2026', fornecedor:'CL Soluções em Engenharia ltda', projeto:'Salão Panorâmico', valor:145200.00},
-      {data:'16/12/2026', fornecedor:'CL Soluções em Engenharia ltda Parc 1/3', projeto:'Passarela Sl. Panorâm.', valor:7130.97},
-      {data:'16/12/2026', fornecedor:'GALBO Parc 4', projeto:'Quadro Elétr. Piscina', valor:12178.95},
-      {data:'21/12/2026', fornecedor:'MTX Parc 3/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'04/01/2027', fornecedor:'Santori Comerci de Móveis Parc 1/4', projeto:'Playground Piscina', valor:21372.00},
-      {data:'06/01/2027', fornecedor:'WTEC Móveis e Equip Tecnicos Parc 3/3', projeto:'Armários Inteligentes', valor:30516.96},
-      {data:'20/01/2027', fornecedor:'MTX Parc 4/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'25/01/2027', fornecedor:'CL Soluções em Engenharia ltda Parc 2/3', projeto:'Passarela Sl. Panorâm.', valor:5078.23},
-      {data:'03/02/2027', fornecedor:'Santori Comerci de Móveis Parc 2/4', projeto:'Playground Piscina', valor:21372.00},
-      {data:'19/02/2027', fornecedor:'MTX Parc 5/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'25/02/2027', fornecedor:'CL Soluções em Engenharia ltda Parc 3/3', projeto:'Passarela Sl. Panorâm.', valor:5078.23},
-      {data:'03/03/2027', fornecedor:'Santori Comerci de Móveis Parc 3/4', projeto:'Playground Piscina', valor:21372.00},
-      {data:'20/03/2027', fornecedor:'MTX Parc 6/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'05/04/2027', fornecedor:'Santori Comerci de Móveis Parc 4/4', projeto:'Playground Piscina', valor:21372.00},
-      {data:'20/04/2027', fornecedor:'MTX Parc 7/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'20/05/2027', fornecedor:'MTX Parc 8/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'20/06/2027', fornecedor:'MTX Parc 9/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'20/07/2027', fornecedor:'MTX Parc 10/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'20/08/2027', fornecedor:'MTX Parc 11/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'20/09/2027', fornecedor:'MTX Parc 12/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'20/10/2027', fornecedor:'MTX Parc 13/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'20/11/2027', fornecedor:'MTX Parc 14/15', projeto:'Aparelh. Musculação', valor:45333.38},
-      {data:'20/12/2027', fornecedor:'MTX Parc 15/15', projeto:'Aparelh. Musculação', valor:45333.38},
-    ],
-    obrasTotal: 901136.28,
-    // 10/12: banco -474.395 + indices 1.601.555 = 1.127.160, o saldo final
-    // declarado (1.127,2). Percentuais derivados do proprio saldo:
-    // -474,4/1.127,2 = -42,1% e 1.601,6/1.127,2 = 142,1% (somam 100%).
-    caixaLivre: 619.5, fundoObras: 1588.6, resultadoOper: 1240.3, saldoTotal: 2208.1,
-    caixaLivrePct: 28.1, fundoObrasPct: 71.9, negativo: false,
-    receitaReal: 3085.8, despesaReal: 1845.5,
-    resultadoLiquido: -408.0,
-    resultadoOperTendencia: -286.7, resultadoOperPrevisto: -288.2,
-    naoOperacionais: {previsto:-91.1, tendencia:-121.3, realizado:-103.5},
-    resultadoLiquidoTendencia: -408.0,
-    saldoBancoObservacaoFonte: 'O relatório de DEZ2026 recebido em 17/12 mantém, na última linha, o rótulo congelado "SALDO BANCO 31/07/2026", agora com R$ 663,3 mil. O valor não corresponde a julho nem à data do cabeçalho (15/12, R$ 2.208,1 mil): equivale à posição projetada para 30/12/2026 na Relação de Necessidades (banco -907.462 + índices 1.570.731 = 663.269). É o mesmo comportamento dos dois relatórios anteriores, cujos rótulos congelados também apontavam para o 30/12 de cada projeção. O número fica exatamente como veio da fonte e nenhuma data nova foi atribuída a ele.',
-    dataReferencia: '15/12/2026',
+    receitaReal: 3517.0, despesaReal: 3607.0,
+    resultadoOper: -90.0,
+    resultadoOperTendencia: -201.4,
+    resultadoOperPrevisto: -288.2,
+    naoOperacionais: {prev:-91.1, tend:-164.6, real:-7.2},
+    resultadoLiquido: -366.0,
+    resultadoLiquidoTendencia: -366.0,
+    caixaLivre: -710.7,
+    fundoObras: 1684.9,
+    saldoTotal: 974.2,
+    // Os dois percentuais seguem alimentados e somando 100, como a trava
+    // __AUDIT_IMPORT exige: -72,95% + 172,95%. A LEITURA e que nao faz
+    // sentido executivo com o caixa livre negativo, e por isso o card exibe
+    // "negativo no periodo" em vez do percentual. O numero fica na base para
+    // a conferencia; a tela nao o mostra.
+    caixaLivrePct: -73.0,
+    fundoObrasPct: 173.0,
+    negativo: true,
+    dataReferencia: '22/12/2026',
     fechado: false,
-    ptoAtencao: '<b>Dezembro em andamento — saldo bancário posicionado em 15/12/2026, documento recebido em 17/12.</b> O relatório não declara até que dia vai a coluna de realizado; a única data carimbada é a do saldo.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">1 · O QUE JÁ CORREU</b><br>Receita realizada de <b>R$ 3.085,8 mil</b> contra despesa de <b>R$ 1.845,5 mil</b>, com <b style="color:var(--green);">resultado operacional realizado de +R$ 1.240,3 mil</b> — <b>parcial do mês, não resultado de fechamento</b>. O salto frente à posição de 10/12 (+R$ 146,3 mil) vem da arrecadação: os boletos entregaram <b>R$ 1.439,5 mil</b>, 94,7% da tendência de R$ 1.519,5 mil e 97,3% do previsto de R$ 1.480,0 mil; o débito em conta liquidou integralmente os R$ 680,4 mil da tendência. A despesa ainda não correu toda — encargos sociais mostram R$ 4,8 mil realizados contra R$ 891,8 mil de tendência, e é essa defasagem que infla o realizado do meio do mês.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">2 · O QUE É TENDÊNCIA</b><br>Receita de <b>R$ 3.824,8 mil</b> e despesa de <b>R$ 4.111,5 mil</b>, com <b style="color:var(--red);">resultado operacional projetado de -R$ 286,7 mil</b> — R$ 1,5 mil melhor que o previsto de -R$ 288,2 mil e R$ 11,9 mil melhor que os -R$ 298,6 mil da posição de 10/12. Os não operacionais ficam em -R$ 121,3 mil, contra -R$ 91,1 mil previstos, e o <b style="color:var(--red);">resultado líquido projetado fecha em -R$ 408,0 mil</b>.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">3 · CAIXA E LIMITE DE CRÉDITO</b><br><b style="color:var(--red);">Projeção de encerramento: saldo bancário de -R$ 907,5 mil em 30/12.</b> O caixa próprio está positivo em R$ 619,5 mil em 15/12, contra -R$ 474,4 mil em 10/12; com os R$ 1.588,6 mil da conta dos Índices, o saldo total chega a R$ 2.208,1 mil. O alívio é temporário: em <b>18/12 sai R$ 1,49 milhão</b> — o Resumo de Necessidades traz o movimento do dia, sem discriminar sua composição — e o caixa cai para -R$ 758,1 mil. Daí em diante permanece negativo até 11/01, chegando ao fundo de <b>-R$ 1.397,3 mil em 08/01/2027</b>. A disponibilidade total, somando caixa, conta dos Índices e o limite de R$ 6,4 milhões, <b>não cai abaixo de R$ 6,4 milhões em nenhuma das 93 posições de 11/12/2026 a 30/04/2027</b> — o ponto mais apertado é <b>08/01/2027, com R$ 6.521,5 mil</b>. <b>Os R$ 121,5 mil acima do limite nesse dia não são folga operacional:</b> são o caixa próprio de -R$ 1.397,3 mil somado aos R$ 1.518,8 mil da conta dos Índices, recurso restrito a obras. Na prática, 08/01 consome R$ 1,40 milhão do limite de crédito.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">4 · COMPROMISSOS DAS OBRAS</b><br>O cronograma da conta dos Índices soma <b>R$ 901,1 mil</b> em 25 parcelas até 20/12/2027, com <b>R$ 231,0 mil em dezembro/2026</b> — dos quais R$ 145,2 mil são a parcela do Salão Panorâmico em 16/12. Frente à programação de 14/12, <b>saiu a parcela de R$ 25.730,62 do Plano Diretor e entrou a de R$ 13.139,00 do projeto da Academia de Atletismo</b>, em 11/12. A parcela retirada <b>não foi tratada como liquidada</b>: saiu da programação sem comprovação de pagamento. É recurso vinculado às obras: não entra no caixa operacional nem cobre despesa corrente.'},
+    // O rodape do relatorio traz 705,3 sob o rotulo antigo "SALDO BANCO
+    // 31/07/2026". NAO e competencia de julho: coincide com a soma projetada
+    // de banco (-822.167) e Indices (1.527.478) em 30/12. Nao vira caixa livre
+    // e nao entra como data nova.
+    saldoBancoObservacaoFonte: 'Rótulo antigo de 31/07/2026 no rodapé da fonte; o valor de R$ 705,3 mil é a soma projetada de banco e Índices em 30/12/2026.',
+    obrasTotal: 923971.23,
+    obras: [
+      {data:'18/12/2026', fornecedor:'CL Soluções em Engenharia ltda', projeto:'ESTRUT CENTRO ESPO', valor:43956.50},
+      {data:'18/12/2026', fornecedor:'CL Soluções em Engenharia ltda Parc 1/3', projeto:'PASSARELA SL PANORÂM', valor:7130.97},
+      {data:'21/12/2026', fornecedor:'MTX Parc 3/15', projeto:'APARELH MUSCULAÇÃO', valor:45342.83},
+      {data:'23/12/2026', fornecedor:'CL Soluções em Engenharia ltda', projeto:'SALÃO PANORÂMICO', valor:145200.00},
+      {data:'24/12/2026', fornecedor:'GALBO Parc 4', projeto:'QUADRO ELETR PISCINA', valor:12178.95},
+      {data:'04/01/2027', fornecedor:'Santori Comerc de Móveis Parc 1/4', projeto:'PLAYGROUND PISCINA', valor:21372.00},
+      {data:'06/01/2027', fornecedor:'WTEC Móveis e Equip Tecnicos Parc 3/3', projeto:'ARMARIOS INTELIGENTES', valor:30516.96},
+      {data:'20/01/2027', fornecedor:'MTX Parc 4/15', projeto:'APARELH MUSCULAÇÃO', valor:45333.38},
+      {data:'25/01/2027', fornecedor:'CL Soluções em Engenharia ltda Parc 2/3', projeto:'PASSARELA SL PANORÂM', valor:5078.23},
+      {data:'03/02/2027', fornecedor:'Santori Comerc de Móveis Parc 2/4', projeto:'PLAYGROUND PISCINA', valor:21372.00},
+      {data:'19/02/2027', fornecedor:'MTX Parc 5/15', projeto:'APARELH MUSCULAÇÃO', valor:45333.38},
+      {data:'25/02/2027', fornecedor:'CL Soluções em Engenharia ltda Parc 3/3', projeto:'PASSARELA SL PANORÂM', valor:5078.23},
+      {data:'03/03/2027', fornecedor:'Santori Comerc de Móveis Parc 3/4', projeto:'PLAYGROUND PISCINA', valor:21372.00},
+      {data:'20/03/2027', fornecedor:'MTX Parc 6/15', projeto:'APARELH MUSCULAÇÃO', valor:45333.38},
+      {data:'05/04/2027', fornecedor:'Santori Comerc de Móveis Parc 4/4', projeto:'PLAYGROUND PISCINA', valor:21372.00},
+      {data:'20/04/2027', fornecedor:'MTX Parc 7/15', projeto:'APARELH MUSCULAÇÃO', valor:45333.38},
+      {data:'20/05/2027', fornecedor:'MTX Parc 8/15', projeto:'APARELH MUSCULAÇÃO', valor:45333.38},
+      {data:'20/06/2027', fornecedor:'MTX Parc 9/15', projeto:'APARELH MUSCULAÇÃO', valor:45333.38},
+      {data:'20/07/2027', fornecedor:'MTX Parc 10/15', projeto:'APARELH MUSCULAÇÃO', valor:45333.38},
+      {data:'20/08/2027', fornecedor:'MTX Parc 11/15', projeto:'APARELH MUSCULAÇÃO', valor:45333.38},
+      {data:'20/09/2027', fornecedor:'MTX Parc 12/15', projeto:'APARELH MUSCULAÇÃO', valor:45333.38},
+      {data:'20/10/2027', fornecedor:'MTX Parc 13/15', projeto:'APARELH MUSCULAÇÃO', valor:45333.38},
+      {data:'20/11/2027', fornecedor:'MTX Parc 14/15', projeto:'APARELH MUSCULAÇÃO', valor:45333.38},
+      {data:'20/12/2027', fornecedor:'MTX Parc 15/15', projeto:'APARELH MUSCULAÇÃO', valor:45333.38},
+    ],
+    ptoAtencao: '<b>Dezembro em andamento — saldo bancário posicionado em 22/12/2026, documento recebido em 28/12.</b> O relatório não declara até que dia vai a coluna de realizado; a única data carimbada é a do saldo.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">1 · O QUE JÁ CORREU</b><br>Receita realizada de <b>R$ 3.517,0 mil</b> contra despesa de <b>R$ 3.607,0 mil</b>, com <b style="color:var(--red);">resultado operacional realizado de -R$ 90,0 mil</b> — <b>parcial do mês, não resultado de fechamento</b>. Os boletos entregaram <b>R$ 1.519,2 mil</b>, 98,4% da tendência de R$ 1.544,2 mil e 102,6% do previsto de R$ 1.480,0 mil, e o débito em conta liquidou integralmente os R$ 680,4 mil da tendência. Do lado da despesa, pessoal de apoio já consumiu <b>R$ 2.157,4 mil</b> dos R$ 2.358,9 mil projetados.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">2 · O QUE É TENDÊNCIA</b><br>Receita de <b>R$ 3.849,0 mil</b> e despesa de <b>R$ 4.050,5 mil</b>, com <b style="color:var(--red);">resultado operacional projetado de -R$ 201,4 mil</b> — R$ 86,8 mil melhor que o previsto de -R$ 288,2 mil. Os não operacionais pioram para -R$ 164,6 mil, contra -R$ 91,1 mil previstos, e o <b style="color:var(--red);">resultado líquido projetado fecha em -R$ 366,0 mil</b>.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">3 · CAIXA E LIMITE DE CRÉDITO</b><br><b style="color:var(--red);">Projeção de encerramento: saldo bancário de -R$ 822,2 mil em 30/12.</b> O caixa próprio está <b style="color:var(--red);">negativo em R$ 710,7 mil</b> na posição de 22/12; com os R$ 1.684,9 mil da conta dos Índices, a soma chega a R$ 974,2 mil. O caixa próprio <b>não volta ao positivo em nenhum dia de dezembro</b> e segue negativo até 11/01, com fundo de <b>-R$ 1.544,2 mil em 06/04/2027</b>. A disponibilidade total, somando caixa, conta dos Índices e o limite de R$ 6,4 milhões, <b>não cai abaixo de R$ 6,4 milhões em nenhuma das 90 posições de 16/12/2026 a 30/04/2027</b> — o ponto mais apertado é <b>08/01/2027, com R$ 6.561,9 mil</b>. <b>Os R$ 161,9 mil acima do limite nesse dia não são folga operacional:</b> são o caixa próprio de -R$ 1.313,7 mil somado aos R$ 1.475,6 mil da conta dos Índices, recurso restrito a obras. Na prática, 08/01 consome R$ 1,31 milhão do limite de crédito.<br><br><b style="color:var(--blue); letter-spacing:.04em; font-size:11.5px;">4 · COMPROMISSOS DAS OBRAS</b><br>O cronograma da conta dos Índices soma <b>R$ 923,97 mil</b> em 24 parcelas até 20/12/2027, com <b>R$ 253,8 mil em dezembro/2026</b> e R$ 670,2 mil em 2027 — dos quais R$ 145,2 mil são a parcela do Salão Panorâmico em 23/12. O compromisso mais longo é o dos aparelhos de musculação, com <b>13 parcelas de R$ 45,3 mil</b> correndo até dezembro de 2027. É recurso vinculado às obras: não entra no caixa operacional nem cobre despesa corrente, e <b>parcela programada não é parcela liquidada</b>.'},
+
 };
 
 // ═══════════════════════════════════════════════════════════
@@ -11528,7 +11466,7 @@ const AUDITORIAS_IMPORT = [
       //     por deducao: e realizado de posicao oficial anterior e so muda com
       //     documento que o declare. Dentro da fonte nova as 93 linhas
       //     encadeiam sem nenhuma quebra.
-      const QUEBRAS_CONHECIDAS = ['28/jul','24/set','28/ago','28/set','09/out','26/out','07/dez','11/dez'];
+      const QUEBRAS_CONHECIDAS = ['28/jul','24/set','28/ago','28/set','09/out','26/out','07/dez','11/dez','16/dez'];
       const MES_ORD = {jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
       const ordem = d => MES_ORD[d.split('/')[1]] || 0;
       _herdadas = [];
@@ -15920,7 +15858,7 @@ const DESLIGAMENTOS_MESES = {
     // A divergencia entre oficial (23) e analitico (20) continua registrada
     // na auditoria tecnica: evolucaoDeclarada 23 contra registrosNaAba 20,
     // que a trava __AUDIT_DESLIG acusa. Nada disso vai para a tela executiva.
-    periodoTag:'Dezembro/2026 (parcial · posição em 21/12)',
+    periodoTag:'Dezembro/2026 (parcial · posição em 26/12)',
     parcial: true,
     kpis:[
         {icone:'❌', cor:'#e8192c', bg:'rgba(232,25,44,.15)', label:'Desligados', valor:'23', sub:'confirmados pela gestão da CRA', valorCor:'#e8192c'},
@@ -15942,8 +15880,36 @@ const DESLIGAMENTOS_MESES = {
     modalidadeTaxa: {sim:4, nao:10}, modalidadeSub: '14 dos 17 da base parcial declaram modalidade',
     quadroSocial: null,
     negociacoesDesligados: '—',
-    evolucaoDeclarada: 23, registrosNaAba: 20, linhasNaAba: 23,
-    analise: 'Dezembro fecha com <b>23 desligamentos</b> e <b>1 retenção</b>, confirmados pela gestão da CRA. A retenção reteve <b>R$ 2.154,00</b>, com benefício de 3 meses de academia. <b>Mudança é o motivo que mais sai</b>, com 8 das saídas, seguida de não utilização (4), financeiro e saúde (3 cada) e viagem (2); por categoria, Contribuinte concentra 10. <b style="color:var(--gold);">Os gráficos de motivos e categorias cobrem 20 dos 23 desligamentos</b> — os 3 restantes não têm motivo nem categoria informados, e nada foi atribuído a eles. Ticket médio, dependentes e modalidade ofertada vêm de uma base parcial de 17 desligamentos e estão identificados nos próprios cards.',
+    // ── CARGA DOCUMENTAL DE 26/12/2026 ───────────────────────────────────
+    // A aba Dezembro passou de 23 para 24 registros. O 24o foi SOLICITADO em
+    // 22/12, categoria Patrimonial, motivo Financeiro, e NAO TEM data efetiva
+    // de desligamento. Por isso:
+    //   - nao entra nos graficos de motivos e categorias, que contam apenas
+    //     os registros com saida consumada;
+    //   - nao soma aos 23 desligamentos confirmados nem a 1 retencao;
+    //   - linhasNaAba vai a 24 e solicitacoesTotais fica em 24.
+    //
+    // registrosNaAba segue 20: sao os registros COM data efetiva em dezembro
+    // (19 da aba Dezembro + 1 da aba Janeiro/2027). A diferenca para os 23
+    // confirmados e de cobertura analitica, nao de total.
+    //
+    // DIVERGENCIA MANTIDA NO REGISTRO TECNICO: a aba Evolucao ainda declara
+    // 21 para dezembro. Prevalece o total de 23 confirmado pela gestora e
+    // registrado no resumo da propria aba Dezembro. Nada disso vai para a
+    // tela executiva; a trava __AUDIT_DESLIG e que guarda a diferenca.
+    evolucaoDeclarada: 23, evolucaoAbaDeclara: 21,
+    registrosNaAba: 20, linhasNaAba: 24, solicitacoesTotais: 24,
+    referenciaDocumental: '26/12/2026',
+    // ── ABA JANEIRO/2027 · so documentacao, nada entra em indicador ──────
+    // 13 registros identificaveis: 12 com desligamento PREVISTO para janeiro
+    // de 2027 e 1 com data efetiva em dezembro de 2026, ja contado nos 20.
+    // Entre os previstos, o mais recente foi solicitado em 26/12/2026 com
+    // desligamento programado para 01/01/2027, categoria Contribuinte
+    // Individual, motivo Financeiro, ticket R$ 454,00, sem dependentes.
+    // PROGRAMADO NAO E REALIZADO: nenhum deles entra em 2026, e a
+    // metodologia de 2027 segue inativa ate a primeira carga do ano.
+    janeiro2027Programados: {registros:13, previstosJan2027:12, efetivosDez2026:1},
+    analise: 'Dezembro segue <b style="color:var(--gold);">em andamento</b>, com posição documental de 26/12/2026: <b>24 solicitações</b>, <b>23 desligamentos</b> confirmados pela gestão da CRA e <b>1 retenção</b>. A retenção reteve <b>R$ 2.154,00</b>, com benefício de 3 meses de academia. <b>Mudança é o motivo que mais sai</b>, com 8 das saídas, seguida de não utilização (4), financeiro e saúde (3 cada) e viagem (2); por categoria, Contribuinte concentra 10. <b style="color:var(--gold);">Os gráficos de motivos e categorias cobrem 20 dos 23 desligamentos</b> — os demais ainda não estão conciliados por data efetiva, e nada foi atribuído a eles. A solicitação mais recente, de 22/12, também não entra nos gráficos: ainda não tem saída consumada. Ticket médio, dependentes e modalidade ofertada vêm de uma base parcial de 17 desligamentos e estão identificados nos próprios cards.',
   },
 
 
@@ -16810,7 +16776,7 @@ function renderDiagnosticoMeses(mesesFlx, mesesRet, mesesVen){
   if(C.parciais.length){
     avisos += `<div class="alert-box" style="border-color:var(--red);"><span>⚠️</span><div>
       <b>Atenção — período ainda em andamento (${C.parciais.join(', ')}).</b>
-      O <b>Resultado Operacional</b> abaixo considera apenas os dias já lançados, não o mês inteiro.
+      O número abaixo é o <b>Resultado Operacional Realizado — Parcial</b>: considera apenas os lançamentos já efetuados, não o mês inteiro.
       Um mês parcial tende a parecer <i>melhor</i> no resultado, porque as receitas de mensalidade entram no início do mês, enquanto boa parte das despesas se concentra depois.
       <b>Para comparar desempenho, use meses fechados.</b></div></div>`;
   }
@@ -21069,25 +21035,33 @@ const FLUXO_ANALISE = {
   // deixaram de valer: o relatorio oficial de dezembro ja existe.
   dez2026: {
     resultadoOper: {
-      oficial:true, projecao:true, titulo:'Dezembro nasce no vermelho por orçamento',
-      principal:'Relatório de 04/12: a tendência fecha dezembro com <b>resultado operacional '
-              + 'negativo em R$ 297,3 mil</b>, bem perto dos -R$ 287,2 mil já previstos. Não é desvio '
-              + 'de execução — o próprio orçamento do mês já nascia deficitário.',
-      fatores:[{txt:'Pessoal de Apoio', v:2299.9, sobe:true, nota:'11,5% acima de novembro, competência do 13º'},
-               {txt:'Despesas Fixas', v:347.9, sobe:true, nota:'R$ 57,3 mil acima de novembro'},
-               {txt:'Taxas e Impostos', v:159.0, sobe:true, nota:'R$ 61,3 mil acima de novembro'},
-               {txt:'Esporte', v:117.1, sobe:false, nota:'R$ 51,7 mil abaixo de novembro'}],
-      contexto:'Realizado de -R$ 285,1 mil cobre apenas os quatro primeiros dias do mês e é efeito de calendário: a despesa corre antes da arrecadação.',
-      atencao:'Com a conta dos Índices (R$ 90,8 mil), o resultado líquido projetado é -R$ 388,1 mil.'},
+      oficial:true, projecao:true, parcial:true,
+      titulo:'Dezembro nasce no vermelho por orçamento',
+      principal:'O mês já era deficitário no próprio orçamento: <b>previsto em -R$ 288,2 mil</b>. '
+              + 'A tendência da Controladoria melhora o fechamento para <b>-R$ 201,4 mil</b>. '
+              + 'Não é desvio de execução — o orçamento do mês nasceu negativo.',
+      fatores:[{txt:'Pessoal de Apoio', v:296.2, sobe:true,
+                nota:'tendência de R$ 2.358,9 mil contra R$ 2.062,7 mil no fechamento de novembro (+14,4%) — competência do 13º'},
+               {txt:'Esporte', v:-23.5, sobe:false,
+                nota:'tendência de R$ 145,3 mil contra R$ 168,8 mil em novembro'},
+               {txt:'Demais sete rubricas, somadas', v:14.0, ctx:true,
+                nota:'variação líquida pequena: toda a diferença de despesa contra novembro está concentrada em Pessoal de Apoio'}],
+      contexto:'O realizado parcial de -R$ 90,0 mil (receita de R$ 3.517,0 mil contra despesa de R$ 3.607,0 mil) não cobre o mês inteiro e não é comparável aos fechamentos anteriores. O relatório não declara até que dia vai a coluna de realizado: a única data carimbada é a do saldo bancário, em 22/12.',
+      atencao:'Com os não operacionais da tendência (-R$ 164,6 mil), o resultado líquido projetado do mês é -R$ 366,0 mil.'},
     caixaLivre: {
-      oficial:true, projecao:true, titulo:'Caixa próprio negativo, limite preservado',
-      principal:'Em 04/12 o caixa próprio está <b>negativo em R$ 905,8 mil</b> e o saldo total de '
-              + 'R$ 721,2 mil só é positivo pelos R$ 1.627,0 mil da conta dos Índices Construtivos.',
-      fatores:[{txt:'Caixa próprio em 04/12', v:-905.8, sobe:false, nota:'posição do relatório'},
-               {txt:'Conta dos Índices Construtivos', v:1627.0, sobe:true, nota:'vinculada às obras'},
-               {txt:'Compromissos de obras em dez/26', v:283.1, sobe:false, nota:'R$ 217,8 mil ainda a desembolsar'}],
-      contexto:'A projeção leva o caixa próprio a positivo entre 11 e 17/12, com a arrecadação do meio do mês, e de volta ao negativo em 18/12, quando sai a folha.',
-      atencao:'O total disponível não cai abaixo de R$ 6,4 milhões em nenhuma posição até 31/03/2027; o ponto mais apertado é 08/01/2027, com R$ 6.569,5 mil.'},
+      oficial:true, projecao:true, parcial:true,
+      titulo:'Caixa próprio negativo, Índices preservados',
+      principal:'Em <b>22/12</b> o caixa próprio está <b>negativo em R$ 710,7 mil</b>. O saldo total de '
+              + 'R$ 974,2 mil só é positivo pelos R$ 1.684,9 mil da conta dos Índices Construtivos, '
+              + 'que é recurso vinculado às obras e não caixa livre.',
+      fatores:[{txt:'Caixa próprio em 22/12', v:-90.0, sobe:false,
+                nota:'-R$ 710,7 mil, contra -R$ 620,7 mil no fechamento de novembro'},
+               {txt:'Conta dos Índices Construtivos', v:-7.1, ctx:true,
+                nota:'R$ 1.684,9 mil em 22/12, vinculada às obras'},
+               {txt:'Compromissos de obras em dez/26', v:null, ctx:true,
+                nota:'R$ 924,0 mil em 24 lançamentos registrados no painel'}],
+      contexto:'A projeção leva o caixa próprio a positivo entre 11 e 17/12, com a arrecadação do meio do mês, e de volta ao negativo em 18/12, quando sai a folha. Em 30/12 a projeção fecha o mês em <b>-R$ 822,2 mil</b> no banco.',
+      atencao:'A projeção segue oscilando até 30/04/2027, com apenas 22 dias positivos: o ponto mais apertado é 06/04/2027, com -R$ 1.544,2 mil, e em janeiro 08/01/2027, com -R$ 1.313,7 mil. Limites bancários e recursos dos Índices não são caixa livre.'},
   },
 };
 // Contexto estrutural do fluxo, da Controladoria. Aparece uma única vez, no
@@ -21586,7 +21560,10 @@ function flxStatusTag(m){
   if(!temDado) return T('#88889922', '#b0b0d0', 'Aguardando dados');
   const dr = String(m.dataReferencia || '');
   const dm = dr.match(/^(\d{2}\/\d{2})\/\d{4}$/);
-  return T('#ffd32a22', '#ffd32a', dm ? `Em andamento · posição ${dm[1]}` : 'Em andamento');
+  // A data de referencia e a do SALDO BANCARIO. O relatorio nao declara ate
+  // que dia vai a coluna de realizado, entao o selo nao pode sugerir que o
+  // realizado esta apurado ate ela.
+  return T('#ffd32a22', '#ffd32a', dm ? `Em andamento · saldo em ${dm[1]}` : 'Em andamento');
 }
 
 function renderHistoricoFechamentos(){
@@ -21764,7 +21741,7 @@ function renderFluxoCaixaPeriodo(mesKey, de, ate, mesesFlx){
   document.getElementById('alertaPontoAtencaoFC').innerHTML = _seloEscopo + m.ptoAtencao;
   document.getElementById('alertaFechamentoFC').innerHTML = m.fechado
     ? `<b>Mês fechado:</b> ${m.label} encerrado em <b>${m.dataReferencia}</b>, com saldo em banco de <b>${fmtMil(m.saldoTotal)}</b> e resultado líquido de <b>${fmtMil(m.resultadoLiquido!=null?m.resultadoLiquido:0)}</b>. Valores conforme o relatório "Fluxo Caixa SOGIPA" da Controladoria.`
-    : `<b>Fechamento em andamento:</b> dados de <b>${m.label}</b> atualizados pela Controladoria até <b>${m.dataReferencia}</b>. Os valores de "Tendência" e "Realizado" seguem sendo ajustados conforme novos lançamentos chegam.`;
+    : `<b>Fechamento em andamento:</b> ${m.label}, com <b>saldo bancário posicionado em ${m.dataReferencia}</b>. O relatório não declara até que dia vai a coluna de "Realizado": a única data carimbada é a do saldo. Os valores de "Tendência" e "Realizado" seguem sendo ajustados conforme novos lançamentos chegam.`;
 
   // KPIs (aba Fluxo de Caixa)
   document.getElementById('fcVal1').textContent = (m.caixaLivre<0?'-':'') + 'R$ ' + Math.abs(m.caixaLivre).toLocaleString('pt-BR',{minimumFractionDigits:1, maximumFractionDigits:1}) + ' mil';
@@ -21777,7 +21754,12 @@ function renderFluxoCaixaPeriodo(mesKey, de, ate, mesesFlx){
     : `Receita ${fmtMil(aggReceita)} − Despesa ${fmtMil(aggDespesa)}`;
   // Rótulo do card muda para deixar claro que é soma do período
   const fcLabel4 = document.getElementById('fcLabel4');
-  if(fcLabel4) fcLabel4.textContent = mesesComResultado>1 ? `Resultado Operacional (soma de ${mesesComResultado} meses)` : 'Resultado Operacional';
+  // 28/12: num mes ainda aberto o numero e REALIZADO PARCIAL, e o rotulo diz
+  // isso. Mes fechado e soma de varios meses seguem como estavam.
+  const _parcial4 = mesesComResultado===1 && m && m.fechado===false;
+  if(fcLabel4) fcLabel4.textContent = mesesComResultado>1
+    ? `Resultado Operacional (soma de ${mesesComResultado} meses)`
+    : (_parcial4 ? 'Resultado Operacional Realizado — Parcial' : 'Resultado Operacional');
 
   // Composição do saldo — mesma função alimenta Fluxo de Caixa e Visão Geral
   pintarComposicaoSaldo('fc', m);
@@ -23045,120 +23027,6 @@ header {
 .strat-code.p { color:#efd873; border-color:rgba(239,216,115,.60); }
 .strat-code.a { color:#e5b451; border-color:rgba(229,180,81,.60); }
 .strat-code:hover { filter:brightness(1.25); }
-
-/* ═══════════════════════════════════════════════════════════════
-   v140 — AJUSTES DE RESPONSIVIDADE MOBILE (ate 600px)
-   Somente apresentacao. Nenhum dado, formula, indicador, filtro
-   ou funcionalidade e alterado. Acima de 600px (tablet/desktop)
-   nada aqui se aplica.
-   ═══════════════════════════════════════════════════════════════ */
-@media (max-width: 600px){
-
-  /* 1 ── ROLAGEM HORIZONTAL ──────────────────────────────────
-     Causa: "grid-template-columns:1fr" equivale a minmax(auto,1fr),
-     e o minimo "auto" impede a trilha de encolher abaixo do
-     min-content do filho — a trilha ficava com 389px numa tela
-     de 320px. minmax(0,1fr) + min-width:0 liberam o encolhimento. */
-  .kpi-row, .kpi-row-4, .chart-row-2, .chart-row-n{
-    grid-template-columns: minmax(0,1fr) !important;
-  }
-  .kpi-row > *, .kpi-row-4 > *, .chart-row-2 > *, .chart-row-n > *{
-    min-width: 0 !important;
-  }
-  .chart-section, .section-block, .kpi-card, .chart-body{ min-width:0 !important; }
-  .qs-solo-legend, .pizza-legend{ min-width:0 !important; max-width:100% !important; }
-  html, body{ overflow-x: hidden; }
-
-  /* 2 ── CABECALHO COMPACTO ──────────────────────────────────
-     Ocupava 250px de altura (30% da tela util num celular). */
-  header{ padding:8px 12px !important; gap:8px !important; }
-  .logo-area{ gap:10px !important; align-items:center !important; }
-  .logo-img{ width:34px !important; }
-  .logo-text h1{ font-size:12px !important; letter-spacing:.5px !important; line-height:1.2 !important; }
-  .logo-text p{ font-size:9.5px !important; margin-top:1px !important; }
-  .header-right{ gap:8px !important; align-items:center !important; width:100% !important; }
-  .date-info{ font-size:11px !important; text-align:left !important; line-height:1.35 !important; }
-  .date-info span{ display:block; }
-
-  /* 3 ── BOTOES DIAGNOSTICO / MAPA LADO A LADO ───────────────
-     Estavam empilhados em coluna, somando altura. Alvo de toque
-     mantido em 42px (acima do minimo recomendado de 40px). */
-  .header-right > div:has(> #btnDiagnostico){
-    flex-direction: row !important; gap:8px !important; width:100% !important;
-  }
-  #btnDiagnostico, #btnMapa{
-    flex:1 1 0 !important; min-width:0 !important;
-    padding:10px 6px !important; font-size:11px !important;
-    min-height:42px !important; letter-spacing:.2px !important;
-    white-space:nowrap !important; overflow:hidden !important;
-  }
-  .header-right > div:has(> #livePill){
-    flex-direction: row !important; align-items:center !important;
-    justify-content:space-between !important; width:100% !important; gap:8px !important;
-  }
-  .live-pill{ font-size:10.5px !important; padding:5px 10px !important; }
-
-  /* 4 ── GRAFICOS DE ROSCA ───────────────────────────────────
-     Nunca estouram a largura disponivel e mantem a proporcao. */
-  .chart-body{ gap:10px !important; }
-  .chart-body canvas, .pizza-wrap canvas, canvas[id^="pizzaCanvas"]{
-    max-width:100% !important; height:auto !important; display:block; margin:0 auto;
-  }
-
-  /* 5 ── LEITURA E ESPACAMENTO ───────────────────────────────*/
-  main{ padding:10px 10px !important; }
-  .section-block{ padding:12px 10px !important; margin-bottom:12px !important; }
-  .chart-section{ padding:12px 10px !important; }
-  .chart-title{ font-size:12px !important; line-height:1.3 !important; }
-  .chart-subtitle{ font-size:10.5px !important; line-height:1.35 !important; }
-  .kpi-row, .kpi-row-4{ gap:12px !important; }
-  .kpi-card-title{ font-size:10.5px !important; line-height:1.3 !important; }
-  .kpi-card-value{ font-size:30px !important; line-height:1.1 !important; }
-
-  /* 6 ── NADA PODE VAZAR PARA FORA DA TELA ───────────────────*/
-  .desl-rank-row, .desl-rank-info, .desl-rank-summary{ min-width:0 !important; }
-  .desl-rank-info, .leg-info, .leg-name{ overflow-wrap:anywhere; min-width:0 !important; }
-  #versionBadge{ bottom:8px !important; right:8px !important; font-size:9px !important; }
-
-  /* 7 ── CONTROLES DO FILTRO CONFORTAVEIS AO TOQUE ───────────*/
-  .period-group select{ min-height:42px !important; }
-  .btn-apply{ min-height:44px !important; }
-}
-
-/* ═══ v140 — complemento: linhas rotulo/valor em flex ═══
-   Linhas "space-between" (rotulo a esquerda, valor a direita) nao
-   encolhiam: o rotulo mantinha seu min-content e empurrava o valor
-   para fora da tela. Passam a quebrar linha quando nao couberem.   */
-@media (max-width: 600px){
-  main div[style*="space-between"]{ flex-wrap: wrap !important; gap:2px 10px !important; }
-  main div[style*="space-between"] > *{ min-width:0 !important; }
-  .leg-detail-item{ white-space: normal !important; }
-  .qs-rank-val{ white-space: normal !important; }
-  .freq-solo-media{ flex-wrap: wrap !important; }
-}
-
-
-/* ═══ v140 — faixa 601–900px (tablet, e o iframe dentro do Gerente
-   Geral, que fica mais estreito que a janela). Somente as regras
-   estruturais que impedem estouro horizontal; nenhum restilo. ═══ */
-@media (min-width:601px) and (max-width:900px){
-  .kpi-row, .kpi-row-4, .chart-row-2, .chart-row-n{
-    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-  }
-  .kpi-row > *, .kpi-row-4 > *, .chart-row-2 > *, .chart-row-n > *{ min-width:0; }
-  .chart-section, .section-block, .kpi-card, .chart-body{ min-width:0; }
-  .qs-solo-legend, .pizza-legend{ min-width:0; max-width:100%; }
-  .chart-body canvas, canvas[id^="pizzaCanvas"]{ max-width:100%; height:auto; }
-  header{ gap:10px; padding:12px 16px; }
-  .header-right{ min-width:0; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
-  .logo-text h1{ font-size:17px; }
-  .date-info{ font-size:11.5px; }
-  .leg-detail-item, .qs-rank-val{ white-space:normal; }
-  .leg-info, .leg-name, .pizza-legend > *{ min-width:0; overflow-wrap:anywhere; }
-  main div[style*="space-between"]{ flex-wrap:wrap; }
-  html, body{ overflow-x:hidden; }
-}
-
 </style>
 </head>
 <body>
@@ -23204,7 +23072,7 @@ header {
     </div>
     <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
       <div class="live-pill" id="livePill">DADOS ATUALIZADOS</div>
-      <div style="font-size:11px; color:rgba(255,255,255,0.55); letter-spacing:1.2px; font-weight:700;">01 · v141</div>
+      <div style="font-size:11px; color:rgba(255,255,255,0.55); letter-spacing:1.2px; font-weight:700;">01 · v148</div>
     </div>
   </div>
 </header>
@@ -23215,7 +23083,7 @@ header {
   font-size:10px; font-weight:700; letter-spacing:1.5px;
   color:rgba(255,255,255,0.45); pointer-events:none;
   font-family:'Inter',sans-serif;
-">SOGIPA · PAINEL 01 · v141</div>
+">SOGIPA · PAINEL 01 · v148</div>
 
 <main>
 
@@ -23332,6 +23200,124 @@ header {
 
   </div>
 
+  <!-- ═══════ INDICADORES GERENCIAIS POR ASSOCIADO (fechamento oficial) ═══════ -->
+  <div class="section-block">
+    <div class="section-title">Indicadores Gerenciais por Associado</div>
+    <div class="chart-subtitle" style="margin:-6px 0 12px;">Fechamento oficial da Controladoria — Novembro/2026 e média mensal Jan–Nov/2026 (posição oficial fixa, independe do filtro de período). Não confundir com o ticket médio da CPE (indicadores distintos).</div>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:stretch;">
+      <div style="flex:2; min-width:300px; overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:13px;">
+          <thead>
+            <tr style="color:var(--muted); text-align:right; font-size:11px; text-transform:uppercase; letter-spacing:.06em;">
+              <th style="text-align:left; padding:6px 8px; font-weight:700;">Indicador</th>
+              <th style="padding:6px 8px; font-weight:700;">Novembro</th>
+              <th style="padding:6px 8px; font-weight:700;">Média Jan–Nov</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-top:1px solid var(--border);"><td style="text-align:left; padding:7px 8px; color:var(--text);">Receita média por associado</td><td style="text-align:right; padding:7px 8px; color:var(--green); font-weight:800;">R$ 1.015</td><td style="text-align:right; padding:7px 8px; color:var(--text);">R$ 912</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="text-align:left; padding:7px 8px; color:var(--text);">Custo médio por associado</td><td style="text-align:right; padding:7px 8px; color:var(--red); font-weight:800;">R$ 841</td><td style="text-align:right; padding:7px 8px; color:var(--text);">R$ 902</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="text-align:left; padding:7px 8px; color:var(--text);">Resultado médio por associado</td><td style="text-align:right; padding:7px 8px; color:var(--green); font-weight:800;">R$ 174</td><td style="text-align:right; padding:7px 8px; color:var(--text);">R$ 11</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="text-align:left; padding:7px 8px; color:var(--text);">Margem operacional</td><td style="text-align:right; padding:7px 8px; color:var(--text); font-weight:700;">17,1%</td><td style="text-align:right; padding:7px 8px; color:var(--text);">1,19%</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="text-align:left; padding:7px 8px; color:var(--text);">Pessoal sobre receita líquida</td><td style="text-align:right; padding:7px 8px; color:var(--text); font-weight:700;">45,79%</td><td style="text-align:right; padding:7px 8px; color:var(--text);">50,08%</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="text-align:left; padding:7px 8px; color:var(--text);">Base de associados</td><td style="text-align:right; padding:7px 8px; color:var(--text); font-weight:700;">3.984</td><td style="text-align:right; padding:7px 8px; color:var(--muted);">3.736 (média)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex:1; min-width:230px; display:flex; flex-direction:column; justify-content:center; border-left:1px solid var(--border); padding-left:16px;">
+        <div style="font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;">Receita × Custo por associado (R$)</div>
+        <svg width="100%" height="150" viewBox="0 0 240 150" style="display:block; max-width:260px;">
+          <!-- escala máx ~1100 -->
+          <line x1="40" y1="10" x2="40" y2="118" stroke="var(--border)"/>
+          <line x1="40" y1="118" x2="235" y2="118" stroke="var(--border)"/>
+          <!-- escala máx 1.100 → 108px. Novembro: receita 1015 (h100), custo 841 (h83) -->
+          <rect x="60"  y="18" width="26" height="100" fill="#00d68f" rx="3"/>
+          <rect x="90"  y="35" width="26" height="83"  fill="#e8192c" rx="3"/>
+          <text x="86" y="134" font-size="10" fill="#8888aa" text-anchor="middle" font-family="Inter">Novembro</text>
+          <text x="73" y="14" font-size="9" fill="#00d68f" text-anchor="middle" font-family="Inter" font-weight="800">1.015</text>
+          <text x="103" y="31" font-size="9" fill="#e8192c" text-anchor="middle" font-family="Inter" font-weight="800">841</text>
+          <!-- Média Jan-Nov: receita 912 (h90), custo 902 (h89) -->
+          <rect x="150" y="28" width="26" height="90" fill="#00d68f" rx="3"/>
+          <rect x="180" y="29" width="26" height="89" fill="#e8192c" rx="3"/>
+          <text x="176" y="134" font-size="10" fill="#8888aa" text-anchor="middle" font-family="Inter">Média J–N</text>
+          <text x="163" y="24" font-size="9" fill="#00d68f" text-anchor="middle" font-family="Inter" font-weight="800">912</text>
+          <text x="196" y="24" font-size="9" fill="#e8192c" text-anchor="middle" font-family="Inter" font-weight="800">902</text>
+        </svg>
+        <div style="display:flex; gap:12px; font-size:10px; color:var(--muted); margin-top:4px;">
+          <span><span style="display:inline-block;width:9px;height:9px;background:#00d68f;border-radius:2px;"></span> Receita</span>
+          <span><span style="display:inline-block;width:9px;height:9px;background:#e8192c;border-radius:2px;"></span> Custo</span>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:11px; color:var(--muted); margin-top:10px; line-height:1.5;">Resultado líquido gerencial (após juros da dívida): <strong style="color:var(--text);">+R$ 694 mil</strong> em novembro e <strong style="color:var(--text);">+R$ 412 mil</strong> no acumulado Jan–Nov (juros Jan–Nov R$ 33 mil). Resultado operacional, resultado líquido gerencial e fluxo de caixa são conceitos distintos.</div>
+  </div>
+
+  <!-- ═══════ ÍNDICES CONSTRUTIVOS (posição 30/11/2026) ═══════ -->
+  <div class="section-block">
+    <div class="section-title">Índices Construtivos</div>
+    <div class="chart-subtitle" style="margin:-6px 0 12px;">Controladoria — posição de 30/11/2026. Valores de investimento não representam desembolsos de caixa, percentual físico de execução nem saldo livre.</div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px;">
+      <div style="background:var(--card2,rgba(255,255,255,.03)); border:1px solid var(--border); border-radius:8px; padding:10px 12px;"><div style="font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em;">Área bruta</div><div style="font-size:18px; font-weight:800; color:var(--text);">≈ 118.156 m²</div></div>
+      <div style="background:var(--card2,rgba(255,255,255,.03)); border:1px solid var(--border); border-radius:8px; padding:10px 12px;"><div style="font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em;">Área líquida</div><div style="font-size:18px; font-weight:800; color:var(--text);">≈ 112.248 m²</div></div>
+      <div style="background:var(--card2,rgba(255,255,255,.03)); border:1px solid var(--border); border-radius:8px; padding:10px 12px;"><div style="font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em;">Área vendida</div><div style="font-size:18px; font-weight:800; color:var(--text);">≈ 15.432 m²</div></div>
+      <div style="background:var(--card2,rgba(255,255,255,.03)); border:1px solid var(--border); border-radius:8px; padding:10px 12px;"><div style="font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em;">Área disponível</div><div style="font-size:18px; font-weight:800; color:var(--green);">≈ 96.816 m²</div><div style="font-size:10px; color:var(--muted);">valor estimado ≈ R$ 82,5 mi</div></div>
+    </div>
+
+    <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start;">
+      <div style="flex:1; min-width:240px;">
+        <div style="font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px;">Posição financeira dos índices</div>
+        <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+          <tr style="border-top:1px solid var(--border);"><td style="padding:6px 8px; color:var(--text);">Total recebido</td><td style="padding:6px 8px; text-align:right; color:var(--text); font-weight:700;">R$ 13,85 mi</td></tr>
+          <tr style="border-top:1px solid var(--border);"><td style="padding:6px 8px; color:var(--text);">Pago em endividamento</td><td style="padding:6px 8px; text-align:right; color:var(--red); font-weight:700;">R$ 9,95 mi</td></tr>
+          <tr style="border-top:1px solid var(--border);"><td style="padding:6px 8px; color:var(--text);">Total investido</td><td style="padding:6px 8px; text-align:right; color:var(--text); font-weight:700;">R$ 2.970.015,25</td></tr>
+          <tr style="border-top:1px solid var(--border);"><td style="padding:6px 8px; color:var(--text);">Saldo por competência informado</td><td style="padding:6px 8px; text-align:right; color:var(--text); font-weight:700;">R$ 1,69 mi</td></tr>
+          <tr style="border-top:1px solid var(--border);"><td style="padding:6px 8px; color:var(--text);">Aplicações de novembro</td><td style="padding:6px 8px; text-align:right; color:var(--text); font-weight:700;">R$ 578 mil</td></tr>
+        </table>
+        <div style="font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin:14px 0 8px;">Complementos da DRE (R$ mil)</div>
+        <table style="width:100%; border-collapse:collapse; font-size:12px;">
+          <thead><tr style="color:var(--muted); font-size:10px; text-transform:uppercase;"><th style="text-align:left; padding:4px 8px;">Indicador</th><th style="text-align:right; padding:4px 8px;">Real.</th><th style="text-align:right; padding:4px 8px;">Orç.</th><th style="text-align:right; padding:4px 8px;">Ano ant.</th></tr></thead>
+          <tbody>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:5px 8px; color:var(--text);">Índices recebidos Jan–Nov</td><td style="padding:5px 8px; text-align:right; color:var(--text);">5.584</td><td style="padding:5px 8px; text-align:right; color:var(--muted);">2.279</td><td style="padding:5px 8px; text-align:right; color:var(--muted);">6.445</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:5px 8px; color:var(--text);">Imobilizado+Índices utiliz. Jan–Nov</td><td style="padding:5px 8px; text-align:right; color:var(--text);">2.768</td><td style="padding:5px 8px; text-align:right; color:var(--muted);">2.899</td><td style="padding:5px 8px; text-align:right; color:var(--muted);">996</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:5px 8px; color:var(--text);">Imobilizado+Índices utiliz. novembro</td><td style="padding:5px 8px; text-align:right; color:var(--text);">589</td><td style="padding:5px 8px; text-align:right; color:var(--muted);">600</td><td style="padding:5px 8px; text-align:right; color:var(--muted);">86</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:10px; color:var(--muted); margin-top:8px; line-height:1.5;">Totais da DRE não são somados nem misturados ao estoque histórico de investimentos.</div>
+      </div>
+      <div style="flex:1; min-width:260px;">
+        <div style="font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px;">Projetos e aplicações — 22 aplicações · total R$ 2.970.015,25</div>
+        <table style="width:100%; border-collapse:collapse; font-size:12px;">
+          <tbody>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Equipamentos da academia</td><td style="padding:4px 8px; text-align:right; color:var(--text);">680.000,00</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Salão Panorâmico</td><td style="padding:4px 8px; text-align:right; color:var(--text);">522.737,02</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Telhado – Sede Leopoldina</td><td style="padding:4px 8px; text-align:right; color:var(--text);">430.419,85</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Aquecedor das piscinas</td><td style="padding:4px 8px; text-align:right; color:var(--text);">341.665,52</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Telhado – Sede Tênis</td><td style="padding:4px 8px; text-align:right; color:var(--text);">260.000,00</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Playground recreativo</td><td style="padding:4px 8px; text-align:right; color:var(--text);">170.983,00</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Sanitários – Sede Social</td><td style="padding:4px 8px; text-align:right; color:var(--text);">89.999,70</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Quadras recreativas</td><td style="padding:4px 8px; text-align:right; color:var(--text);">84.447,00</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Plano Diretor SOGIPA 2050</td><td style="padding:4px 8px; text-align:right; color:var(--text);">63.875,10</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Quadro elétrico – piscina térmica</td><td style="padding:4px 8px; text-align:right; color:var(--text);">63.103,35</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Academia dos atletas (CBC)</td><td style="padding:4px 8px; text-align:right; color:var(--text);">56.704,00</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">ITBI</td><td style="padding:4px 8px; text-align:right; color:var(--text);">51.000,00</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Caminho alternativo</td><td style="padding:4px 8px; text-align:right; color:var(--text);">30.000,00</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Emolumentos e registros</td><td style="padding:4px 8px; text-align:right; color:var(--text);">24.715,76</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Impermeabilização – Laje Infinity</td><td style="padding:4px 8px; text-align:right; color:var(--text);">23.000,00</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Vestiários – Centro de Esporte</td><td style="padding:4px 8px; text-align:right; color:var(--text);">17.900,00</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Iluminação – Tênis</td><td style="padding:4px 8px; text-align:right; color:var(--text);">16.900,00</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Reservatório – Restaurante Tênis</td><td style="padding:4px 8px; text-align:right; color:var(--text);">15.240,00</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Área de convivência – 3º andar</td><td style="padding:4px 8px; text-align:right; color:var(--text);">9.000,00</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Pilar estrutural – Sede Social</td><td style="padding:4px 8px; text-align:right; color:var(--text);">7.865,87</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Tubulações das piscinas</td><td style="padding:4px 8px; text-align:right; color:var(--text);">7.275,00</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:4px 8px; color:var(--text);">Aquecimento piscina baby</td><td style="padding:4px 8px; text-align:right; color:var(--text);">3.184,08</td></tr>
+            <tr style="border-top:2px solid var(--border);"><td style="padding:6px 8px; color:var(--text); font-weight:800;">Total (22 aplicações)</td><td style="padding:6px 8px; text-align:right; color:var(--green); font-weight:800;">2.970.015,25</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <div class="section-block">
     <div class="section-title">Quadro Social</div>
 
@@ -23356,6 +23342,10 @@ header {
         <div class="kpi-card-title">Sócios Ativos - Titular<span class="strat-code v" title="V3 · Satisfazer e Reter">V3</span></div>
         <div class="kpi-card-value" id="valSocios">—</div>
         <div class="kpi-arrows" id="arrSocios"></div>
+        <div class="mini-stat-row" id="metaAnualRow" style="display:none;">
+          <div class="mini-stat"><div class="mini-stat-label">Meta anual</div><div class="mini-stat-value" id="valMetaAnual">—</div></div>
+          <div class="mini-stat"><div class="mini-stat-label">Faltam p/ meta</div><div class="mini-stat-value" id="valDistMeta">—</div></div>
+        </div>
       </div>
       <div class="kpi-card qs-socios" id="cardSociosIsentos" style="cursor:default;">
         <div class="kpi-card-title">Sócios Ativos + Isentos<span class="strat-code v" title="V3 · Satisfazer e Reter">V3</span></div>
@@ -23642,24 +23632,24 @@ const TEMPLATE_DIAGNOSTICO = `<!DOCTYPE html>
       <div class="status-trend {{RESULTADO_TRENDCLASS}}">{{RESULTADO_TREND}}</div>
     </div>
 
-    <div class="status-card green">
+    <div class="status-card {{TICKET_CLASS}}">
       <div class="glow"></div>
       <div class="status-icon">🎟</div>
       <div class="status-label">Ticket Médio Geral</div>
       <div class="status-value">{{TICKET_VALOR}}</div>
       <div class="status-meta">{{TICKET_META}}</div>
-      <div class="status-desc">Receita por sócio acima da meta. Reajustes e mix de categorias contribuíram.</div>
-      <div class="status-trend trend-up-good">▲ +7,8% vs meta anual</div>
+      <div class="status-desc">{{TICKET_DESC}}</div>
+      <div class="status-trend {{TICKET_TRENDCLASS}}">{{TICKET_TREND}}</div>
     </div>
 
-    <div class="status-card green">
+    <div class="status-card {{ACESSOS_CLASS}}">
       <div class="glow"></div>
       <div class="status-icon">🏊</div>
       <div class="status-label">Total de Acessos ao Clube</div>
       <div class="status-value">{{ACESSOS_VALOR}}</div>
       <div class="status-meta">{{ACESSOS_META}}</div>
-      <div class="status-desc">Frequência robusta — quem é sócio usa o clube com regularidade.</div>
-      <div class="status-trend trend-up-good">▲ Engajamento saudável</div>
+      <div class="status-desc">{{ACESSOS_DESC}}</div>
+      <div class="status-trend {{ACESSOS_TRENDCLASS}}">{{ACESSOS_TREND}}</div>
     </div>
 
     <div class="status-card {{SALDO_CLASS}}">
@@ -23672,24 +23662,24 @@ const TEMPLATE_DIAGNOSTICO = `<!DOCTYPE html>
       <div class="status-trend {{SALDO_TRENDCLASS}}">{{SALDO_TREND}}</div>
     </div>
 
-    <div class="status-card yellow">
+    <div class="status-card {{RETENCAO_CLASS}}">
       <div class="glow"></div>
       <div class="status-icon">🔄</div>
       <div class="status-label">Retenção Acumulada</div>
       <div class="status-value">{{RETENCAO_VALOR}}</div>
       <div class="status-meta">{{RETENCAO_META}}</div>
-      <div class="status-desc">Abaixo da meta 2026, porém melhor que 2025. Estamos evoluindo, mas ainda há gap a fechar.</div>
-      <div class="status-trend trend-neutral">▲ +0,6% vs 2025 | ▼ −3,1% vs meta</div>
+      <div class="status-desc">{{RETENCAO_DESC}}</div>
+      <div class="status-trend {{RETENCAO_TRENDCLASS}}">{{RETENCAO_TREND}}</div>
     </div>
 
-    <div class="status-card red">
+    <div class="status-card {{INADIM_CLASS}}">
       <div class="glow"></div>
       <div class="status-icon">⚠️</div>
       <div class="status-label">Inadimplência ({{INADIM_MES}})</div>
       <div class="status-value">{{INADIM_VALOR}}</div>
       <div class="status-meta">{{INADIM_META}}</div>
-      <div class="status-desc">Permanece em nível de atenção e segue como principal fator gerador de exclusões do quadro social.</div>
-      <div class="status-trend trend-up-bad">▲ Acima da meta histórica do período</div>
+      <div class="status-desc">{{INADIM_DESC}}</div>
+      <div class="status-trend {{INADIM_TRENDCLASS}}">{{INADIM_TREND}}</div>
     </div>
 
   </div>
@@ -23700,101 +23690,46 @@ const TEMPLATE_DIAGNOSTICO = `<!DOCTYPE html>
 
     <div class="diag-card">
       <h3 class="green">✅ O que está bem</h3>
-
-      <div class="diag-item">
-        <div class="diag-dot green"></div>
-        <div class="diag-text">
-          <strong>Recuperação do quadro social em setembro</strong>
-          <span>Setembro fechou com saldo de movimentação positivo (entradas superando saídas), sinal de recuperação após meses de saldo negativo. Manter o ritmo de captação é essencial para reduzir a perda acumulada do ano.</span>
-        </div>
-      </div>
-      <div class="diag-item">
-        <div class="diag-dot green"></div>
-        <div class="diag-text">
-          <strong>Ticket médio acima da meta</strong>
-          <span>R$ 226 vs meta de R$ 210. O valor por sócio cresceu 7,8% acima do planejado — sinal de reajuste bem absorvido pelo quadro.</span>
-        </div>
-      </div>
-      <div class="diag-item">
-        <div class="diag-dot green"></div>
-        <div class="diag-text">
-          <strong>Alta frequência ao clube</strong>
-          <span>285 mil acessos em 5 meses. Média de 3,5 visitas/mês por frequentador — os sócios que ficam usam o clube com regularidade.</span>
-        </div>
-      </div>
-      <div class="diag-item">
-        <div class="diag-dot green"></div>
-        <div class="diag-text">
-          <strong>Retenção melhor que 2025</strong>
-          <span>83,5% vs 82,9% no mesmo período do ano anterior. Pequena mas real evolução — as ações de retenção estão surtindo efeito.</span>
-        </div>
-      </div>
+      {{BEM_ITEMS}}
     </div>
 
     <div class="diag-card">
       <h3 class="yellow">⚠️ O que precisa de atenção</h3>
-
-      <div class="diag-item">
-        <div class="diag-dot red"></div>
-        <div class="diag-text">
-          <strong>Inadimplência em nível de atenção</strong>
-          <span>Segue acima da meta histórica e é o principal gerador de exclusões — prioridade de gestão. Acompanhe a evolução mês a mês no indicador de inadimplência.</span>
-        </div>
-      </div>
-      <div class="diag-item">
-        <div class="diag-dot yellow"></div>
-        <div class="diag-text">
-          <strong>Saldo social acumulado ainda negativo</strong>
-          <span>No acumulado do ano as saídas superam as entradas; setembro trouxe recuperação (saldo mensal positivo). A inadimplência amplifica o problema via exclusões — sustentar a captação é essencial para reverter.</span>
-        </div>
-      </div>
-      <div class="diag-item">
-        <div class="diag-dot yellow"></div>
-        <div class="diag-text">
-          <strong>Desligamentos por não utilização (46%)</strong>
-          <span>Principal motivo de saída voluntária. Sócios que não frequentam tendem a cancelar. Ação: programa de reativação e comunicação de benefícios.</span>
-        </div>
-      </div>
-      <div class="diag-item">
-        <div class="diag-dot yellow"></div>
-        <div class="diag-text">
-          <strong>Retenção abaixo da meta (−3,1 p.p.)</strong>
-          <span>83,5% vs meta de 86,6%. Embora melhor que 2025, ainda há gap. A equipe de relacionamento tem oportunidade de fechar esse espaço no 2° semestre.</span>
-        </div>
-      </div>
+      {{ATENCAO_ITEMS}}
     </div>
 
   </div>
 
   <!-- COMPARATIVO DE MOTIVOS -->
-  <div class="section-title">Motivos de desligamento — Mai+Jun/2026</div>
+  <div class="section-title">Motivos de desligamento — Mai+Jun/2026 (referência)</div>
+  <div class="chart-subtitle" style="margin:-10px 0 14px; color:var(--muted); font-size:12px;">Composição fixa da competência Mai+Jun/2026 — referência histórica, independe do filtro de período selecionado.</div>
 
   <div class="mini-chart">
     <div class="mini-chart-row">
       <span class="mini-chart-label">Não utilização</span>
       <div class="mini-chart-bar-wrap">
-        <div class="mini-chart-bar" style="width:46.4%;background:#e8192c;">46,4%</div>
+        <div class="mini-chart-bar" style="width:46.4%;background:#e8192c;">46.4%</div>
       </div>
       <span class="mini-chart-value" style="color:#e8192c;">32 saídas</span>
     </div>
     <div class="mini-chart-row">
       <span class="mini-chart-label">Financeiro</span>
       <div class="mini-chart-bar-wrap">
-        <div class="mini-chart-bar" style="width:30.4%;background:#3d7bff;">30,4%</div>
+        <div class="mini-chart-bar" style="width:30.4%;background:#3d7bff;">30.4%</div>
       </div>
       <span class="mini-chart-value" style="color:#3d7bff;">21 saídas</span>
     </div>
     <div class="mini-chart-row">
       <span class="mini-chart-label">Mudança</span>
       <div class="mini-chart-bar-wrap">
-        <div class="mini-chart-bar" style="width:14.5%;background:#ffd32a;">14,5%</div>
+        <div class="mini-chart-bar" style="width:14.5%;background:#ffd32a;">14.5%</div>
       </div>
       <span class="mini-chart-value" style="color:#ffd32a;">10 saídas</span>
     </div>
     <div class="mini-chart-row">
       <span class="mini-chart-label">Outros</span>
       <div class="mini-chart-bar-wrap">
-        <div class="mini-chart-bar" style="width:8.7%;background:#00e5a0;">8,7%</div>
+        <div class="mini-chart-bar" style="width:8.7%;background:#00e5a0;">8.7%</div>
       </div>
       <span class="mini-chart-value" style="color:#00e5a0;">6 saídas</span>
     </div>
@@ -23802,7 +23737,7 @@ const TEMPLATE_DIAGNOSTICO = `<!DOCTYPE html>
 
   <div class="highlight">
     <h3>💡 Mensagem-chave para a Diretoria</h3>
-    <p>O resultado operacional acumulado está <strong style="color:var(--red)">negativo (déficit)</strong> — a receita líquida ficou abaixo do orçado e as despesas operacionais acima do orçado, o que exige contenção de custos e recomposição de receita. No <strong style="color:var(--yellow)">quadro social</strong>, setembro trouxe recuperação (saldo mensal positivo), mas o acumulado do ano ainda é negativo; frear a inadimplência e manter os sócios engajados e frequentando o clube segue sendo prioridade, pois quem frequenta, fica.</p>
+    <p>{{MENSAGEM_CHAVE}}</p>
   </div>
 
 </div>
@@ -23907,81 +23842,7 @@ const TEMPLATE_DIAGNOSTICO = `<!DOCTYPE html>
 
   <div class="section-title">Diagnóstico consolidado · O que fazer agora</div>
 
-  <div class="msg-card green">
-    <div class="msg-icon">🏆</div>
-    <div>
-      <div class="msg-title">PONTO FORTE — Manter e ampliar</div>
-      <div class="msg-body">
-        <strong>Resultado financeiro e ticket médio acima da meta.</strong> O clube tem boa saúde operacional.
-        A estratégia de precificação funcionou — o reajuste foi absorvido sem gerar saídas extraordinárias.
-        Continuar monitorando mensalmente para garantir que o ticket se sustente no 2° semestre.
-      </div>
-    </div>
-  </div>
-
-  <div class="msg-card green">
-    <div class="msg-icon">🏊</div>
-    <div>
-      <div class="msg-title">PONTO FORTE — Alta frequência ao clube</div>
-      <div class="msg-body">
-        <strong>285 mil acessos em 5 meses — média de 3,5 visitas por frequentador.</strong>
-        Quem é sócio, usa o clube. Isso é um ativo valioso: significa que a infraestrutura e os serviços satisfazem.
-        Oportunidade: usar esse dado para comunicação com sócios inativos — "seu clube te espera".
-      </div>
-    </div>
-  </div>
-
-  <div class="msg-card red">
-    <div class="msg-icon">🚨</div>
-    <div>
-      <div class="msg-title">PRIORIDADE — Inadimplência em nível de atenção</div>
-      <div class="msg-body">
-        <strong>Permanece acima da meta histórica e é o principal motor de exclusões.</strong>
-        A inadimplência é o principal motor de exclusões. Cada sócio excluído representa perda dupla:
-        de receita imediata e de vínculo com o clube. Ação urgente: acionar plano estruturado de cobrança,
-        oferecer parcelamento e identificar perfil dos inadimplentes para abordagem personalizada.
-      </div>
-    </div>
-  </div>
-
-  <div class="msg-card yellow">
-    <div class="msg-icon">📉</div>
-    <div>
-      <div class="msg-title">ATENÇÃO — Quadro social com saldo acumulado negativo</div>
-      <div class="msg-body">
-        <strong>No acumulado do ano o saldo de movimentação é negativo, embora setembro tenha fechado positivo. Parte é sazonal, parte é estrutural.</strong>
-        O motivo principal de saída é "não utilização" (46%) — sócios que pagam mas não vêm.
-        Ação: programa de boas-vindas reforçado, comunicação proativa com sócios que não frequentam há
-        mais de 30 dias, e eventos de reativação.
-      </div>
-    </div>
-  </div>
-
-  <div class="msg-card yellow">
-    <div class="msg-icon">🔄</div>
-    <div>
-      <div class="msg-title">ATENÇÃO — Retenção abaixo da meta, mas melhorando</div>
-      <div class="msg-body">
-        <strong>83,5% vs meta 86,6% — gap de 3,1 pontos. Porém melhor que Mai/2025 (82,9%).</strong>
-        A tendência é positiva — estamos retendo mais que no ano anterior. O desafio é fechar o gap
-        com a meta. Cada ponto percentual recuperado representa dezenas de sócios mantidos e
-        receita preservada. A equipe de relacionamento tem papel central nessa evolução.
-      </div>
-    </div>
-  </div>
-
-  <div class="msg-card yellow">
-    <div class="msg-icon">📊</div>
-    <div>
-      <div class="msg-title">OPORTUNIDADE — Captação precisa ser acelerada</div>
-      <div class="msg-body">
-        <strong>A captação precisa ser sustentada para compensar as saídas e reverter o saldo acumulado negativo.</strong>
-        Para compensar as saídas naturais do 2° semestre, é fundamental intensificar a captação
-        agora. Canais sugeridos: indicação de sócio (programa de embaixadores), campanhas sazonais
-        (inverno / férias escolares), e parcerias com empresas para planos coletivos.
-      </div>
-    </div>
-  </div>
+  {{FAZER_AGORA}}
 
   <div class="section-title">Resumo executivo — semáforo dos indicadores</div>
 
@@ -23997,72 +23858,20 @@ const TEMPLATE_DIAGNOSTICO = `<!DOCTYPE html>
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td><strong>Resultado Operacional</strong></td>
-        <td><span class="badge green">✅ Ótimo</span></td>
-        <td>{{RESULTADO_VALOR}}</td>
-        <td>Positivo</td>
-        <td>Estável</td>
-        <td>Manter controle de custos</td>
-      </tr>
-      <tr>
-        <td><strong>Ticket Médio</strong></td>
-        <td><span class="badge green">✅ Acima</span></td>
-        <td>{{TICKET_VALOR}}</td>
-        <td>R$ 210 (meta)</td>
-        <td>Estável</td>
-        <td>Manter estratégia atual</td>
-      </tr>
-      <tr>
-        <td><strong>Frequência ao clube</strong></td>
-        <td><span class="badge green">✅ Bom</span></td>
-        <td>285 mil acessos</td>
-        <td>Alta frequência</td>
-        <td>Estável</td>
-        <td>Explorar para fidelização</td>
-      </tr>
-      <tr>
-        <td><strong>Quadro social</strong></td>
-        <td><span class="badge yellow">⚠ Atenção</span></td>
-        <td>−141 sócios (acum.)</td>
-        <td>Crescimento</td>
-        <td>Queda</td>
-        <td>Captação + reativação</td>
-      </tr>
-      <tr>
-        <td><strong>Retenção</strong></td>
-        <td><span class="badge yellow">⚠ Atenção</span></td>
-        <td>{{RETENCAO_VALOR}}</td>
-        <td>86,6% (meta)</td>
-        <td>▲ vs 2025</td>
-        <td>Programa de relacionamento</td>
-      </tr>
-      <tr>
-        <td><strong>Inadimplência</strong></td>
-        <td><span class="badge red">❌ Crítico</span></td>
-        <td>{{INADIM_VALOR}}</td>
-        <td>11,45% (meta)</td>
-        <td>Atenção</td>
-        <td>Plano urgente de cobrança</td>
-      </tr>
+      {{SEMAFORO_ROWS}}
     </tbody>
   </table>
 
   <div class="highlight">
-    <h3>🎯 Foco para o 2° semestre 2026</h3>
-    <p>
-      1. <strong style="color:var(--red)">Reduzir inadimplência</strong> abaixo de 13% — é a alavanca que mais impacta o quadro social e a receita.<br>
-      2. <strong style="color:var(--yellow)">Reativar sócios inativos</strong> — 46% saem por não utilização. Um programa de engajamento pode reter dezenas de sócios/mês.<br>
-      3. <strong style="color:var(--green)">Manter o ticket médio</strong> em crescimento e conter as despesas operacionais — essenciais para recompor o resultado e reduzir o déficit.<br>
-      4. <strong style="color:var(--blue)">Intensificar captação</strong> — o 2° semestre historicamente tem mais entradas. Preparar campanhas agora.
-    </p>
+    <h3>🎯 Foco — ações prioritárias no período</h3>
+    <p>{{FOCO_ACOES}}</p>
   </div>
 
 </div>
 </div>
 
 <div class="footer">
-  SOGIPA · Dashboard Institucional · Painel 01 · v141 · Diagnóstico {{PERIODO_TITULO}} · Documento interno
+  SOGIPA · Dashboard Institucional · Painel 01 · v148 · Diagnóstico {{PERIODO_TITULO}} · Documento interno
 </div>
 
 <script>
@@ -24145,6 +23954,9 @@ const DADOS = {
     10: { rl:3810, orcRL:3888, rl_ant:3661, do_:3608, orcDO:3513, do_ant:3166,  // DRE oficial Out/2026 (Controladoria — R$ mil); RO = 202 (RL−DO fecha exato neste mês)
           compRL:{ 'Associações':1972, 'Esporte':956, 'Proj. Criança':235, 'Venda Serviços':264, 'Eventos':302, 'Outras Receitas':138, 'Outras / Ajustes':-57 },
           compDO:{ 'Pessoal de Apoio':1779, 'Funcionamento':904, 'Esporte':261, 'Proj. Criança':47, 'Eventos':263, 'Tributárias':61, 'Financeiras':25, 'Contingências':112, 'Outras / Ajustes':156 } },  // Outras/Ajustes = Conservação/manutenção 149 + Outras despesas 7
+    11: { rl:4042, orcRL:3764, rl_ant:3482, do_:3349, orcDO:3216, do_ant:2917,  // DRE oficial Nov/2026 (Controladoria — R$ mil); RO oficial 694 (RL−DO arred. = 693 → camada DRE_OFICIAL)
+          compRL:{ 'Associações':2248, 'Esporte':933, 'Proj. Criança':242, 'Venda Serviços':379, 'Eventos':35, 'Outras Receitas':265, 'Outras / Ajustes':-60 },
+          compDO:{ 'Pessoal de Apoio':1851, 'Funcionamento':913, 'Esporte':158, 'Proj. Criança':60, 'Eventos':13, 'Tributárias':10, 'Financeiras':33, 'Contingências':4, 'Outras / Ajustes':307 } },  // Outras/Ajustes = Conservação/manutenção 166 + Outras despesas 141; Financeiras 33 = (Trib+Fin 43 − Trib 10)
   },
 };
 
@@ -24162,16 +23974,46 @@ const DRE_OFICIAL = {
   mensal: {
     2026: {
       9: { rl:3339, do_:3539, ro:-201, orcRL:3499, orcDO:3525, orcRO:-26, rlAnt:3191, doAnt:3033, roAnt:158 },
-      10:{ rl:3810, do_:3608, ro:202, orcRL:3888, orcDO:3513, orcRO:375, rlAnt:3661, doAnt:3166, roAnt:494 }  // Out/26: RO 2025 oficial 494 (RL−DO arred. = 495)
+      10:{ rl:3810, do_:3608, ro:202, orcRL:3888, orcDO:3513, orcRO:375, rlAnt:3661, doAnt:3166, roAnt:494 },  // Out/26: RO 2025 oficial 494 (RL−DO arred. = 495)
+      11:{ rl:4042, do_:3349, ro:694, orcRL:3764, orcDO:3216, orcRO:548, rlAnt:3482, doAnt:2917, roAnt:565, margem:17.1, juros:0, jurosAnt:57, gerencial:694, gerencialAnt:508, orcGerencial:548 }  // Nov/26: RO oficial 694; result. líquido gerencial 694 (juros nov não reportado); margem 17,1%
     }
   },
   acumulado: {
     2026: {
       9: { rl:29645, do_:30102, ro:-456, orcRL:30318, orcDO:29760, orcRO:558, rlAnt:29133, doAnt:25186, roAnt:3947 },
-      10:{ rl:33460, do_:33713, ro:-253, orcRL:34206, orcDO:33273, orcRO:933, rlAnt:32794, doAnt:28352, roAnt:4442 }  // Jan–Out/26 oficial Controladoria
+      10:{ rl:33460, do_:33713, ro:-253, orcRL:34206, orcDO:33273, orcRO:933, rlAnt:32794, doAnt:28352, roAnt:4442 },  // Jan–Out/26 oficial Controladoria
+      11:{ rl:37498, do_:37053, ro:445, orcRL:37969, orcDO:36487, orcRO:1482, rlAnt:36294, doAnt:31268, roAnt:5026, margem:1.19, juros:33, jurosAnt:1349, orcJuros:25, gerencial:412, gerencialAnt:3677, orcGerencial:1457 }  // Jan–Nov/26 oficial; juros da dívida 33 → result. líquido gerencial 412 (445−33); margem 1,19%
     }
   }
 };
+
+// ═══════════════════════════════════════════════════════════
+//  COMP_OFICIAL_ACUM — composição ACUMULADA oficial da Controladoria.
+//  Concilia o gráfico de composição nos cortes acumulados publicados (ex.: Eventos
+//  acumulado oficial 1.186 ≠ soma mensal 1.276,67), SEM alterar os lançamentos mensais
+//  de DADOS nem distribuir diferenças. Saldo não discriminado fica em slice próprio.
+// ═══════════════════════════════════════════════════════════
+const COMP_OFICIAL_ACUM = {
+  2026: {
+    11: {
+      // Receitas (soma rubricas = 38.091 bruta; RL oficial 37.498 → deduções/ajustes -593)
+      brutaOficial: 38092,  // receita bruta oficial declarada (soma das rubricas = 38.091 → diferença de arredondamento R$ 1 mil)
+      compRL: { 'Associações':20831, 'Esporte':8856, 'Proj. Criança':2470, 'Venda Serviços':2987, 'Eventos':1186, 'Outras Receitas':1761, 'Outras / Ajustes':-593 },
+      // Despesas (rubricas discriminadas 34.760; DO oficial 37.053 → 2.293 não discriminado em slice próprio)
+      compDO: { 'Pessoal de Apoio':18778, 'Funcionamento':10181, 'Esporte':2442, 'Eventos':1771, 'Contingências':226, 'Financeiras':273, 'Outras / Ajustes':1089, 'Não discriminado':2293 }
+    }
+  }
+};
+// Composição oficial acumulada aplicável ao conjunto de meses (só corte Jan→mês publicado).
+function compOficialAcum(meses) {
+  if (!meses || meses.length < 2) return null;
+  const first = meses[0], last = meses[meses.length - 1];
+  if (first.mes === 1 && first.ano === last.ano &&
+      COMP_OFICIAL_ACUM[last.ano] && COMP_OFICIAL_ACUM[last.ano][last.mes]) {
+    return COMP_OFICIAL_ACUM[last.ano][last.mes];
+  }
+  return null;
+}
 
 // Retorna o snapshot oficial aplicável ao conjunto de meses, ou null.
 // Casa dois cortes: (a) mês isolado; (b) acumulado desde Janeiro do mesmo ano até o último mês.
@@ -24447,8 +24289,9 @@ const QS = {
     6:  { vendR:23, reingR:31, conv:7, entrOrc:33.00,  exclR:54,  deslR:55,  saiOrc:47.00,  titOrc:3695.00, titReal:3540 },
     7:  { vendR:32, reingR:39, conv:3, entrOrc:71.00, exclR:39, deslR:48, saiOrc:87.00, titOrc:3667.00, titReal:3524 },  // conv/orçado-mov. pendentes (Painel do Diretor)
     8:  { vendR:64, reingR:68, conv:1, entrOrc:132.00, exclR:28, deslR:46, saiOrc:83.00, titOrc:3681.00, titReal:3582 },  // Ago/26 RETIFICADO pela Controladoria (relatório Set/26): exclR 37→28 e titReal 3.573→3.582; conv/orçado-mov. pendentes
-    9:  { vendR:67, reingR:97, conv:null, entrOrc:null, exclR:18, deslR:25, saiOrc:null, titOrc:3728, titReal:3703 },  // Set/26 fechamento oficial (Controladoria): titReal corrigido 3.719→3.703; movimento real (vend67/reing97/excl18/desl25); conv e orçado-mov. (entrOrc/saiOrc) não constam na fonte — null
-    10: { vendR:83, reingR:89, conv:null, entrOrc:null, exclR:46, deslR:33, saiOrc:null, titOrc:3836, titReal:3796 },  // Out/26 oficial: entradas 172 / saídas 79 / saldo +93; realizado 3.796 (orç 3.836, var -40); conv e orçado-mov. não constam — null
+    9:  { vendR:67, reingR:97, conv:null, entrOrc:85.23245740687264, saiOrc:38, exclR:18, deslR:25, titOrc:3728, titReal:3703 },  // Set/26 fechamento oficial (Controladoria): titReal 3.703; movimento real (vend67/reing97/excl18/desl25); orçado-mov. CPE (Associações L/B 116-118); conv não consta — null
+    10: { vendR:83, reingR:89, conv:1, entrOrc:136.73462315911058, saiOrc:29.601689800844902, exclR:46, deslR:33, titOrc:3836, titReal:3796 },  // Out/26 oficial: entradas 172 / saídas 79 / saldo +93; realizado 3.796 (orç 3.836, var -40); conv=1 (aba Conversão G24/J24); orçado-mov. CPE (Associações L/B 116-118)
+    11: { vendR:121, reingR:113, conv:null, entrOrc:191.50101068437772, saiOrc:35, exclR:31, deslR:15, titOrc:3992, titReal:3984 },  // Nov/26 oficial: entradas 234 / saídas 46 / saldo +188 (maior de 2026); realizado 3.984 (orç 3.992, var -8); orçado-mov. CPE (Associações L/B 116-118); conv não consta — null
   }
 };
 
@@ -24466,7 +24309,8 @@ const ISENTOS = {
     6: { total: 488 },                        // Jun/26: 3.540 + 488 = 4.028 (sem detalhe de Conv. Especial)
     7: { total: 487 },                        // Jul/26: 3.524 + 487 = 4.011 (sem detalhe de Conv. Especial)
     8: { total: 489, convidadoEspecial: 90 },  // Ago/26: 489 inclui 90 Conv.Esp. → card usa 399 → 3.573 + 399 = 3.972
-    9: { total: 401 }                          // Set/26: 401 (Laureados 87 + Remido 7 + Veterano 307) — NÃO há Conv.Esp. na fonte → card usa 401 → 3.719 + 401 = 4.120
+    9: { total: 401 },                         // Set/26: 401 (Laureados 87 + Remido 7 + Veterano 307) — NÃO há Conv.Esp. na fonte → card usa 401 → 3.719 + 401 = 4.120
+    10: { total: 487, convidadoEspecial: 91 }   // Out/26: 487 (Conv.Esp. 91 + Laureados 86 + Remidos 7 + Veteranos 303) → card exclui Conv.Esp. → 396 → 3.796 + 396 = 4.192
   }
 };
 
@@ -24508,6 +24352,9 @@ const FREQ = {
     4:  { F:{q:8121,t:2474,d:5647}, I:{q:673,t:655,d:18},  G:{q:2206,t:1050,d:1156}, U:{q:2233,t:2159,d:74},  C:{q:654,t:644,d:10} },
     5:  { F:{q:9025,t:2474,d:6551}, I:{q:672,t:428,d:244},  G:{q:941, t:313, d:628},  U:{q:2325,t:1630,d:695}, C:{q:638,t:638,d:0}  },
     6:  { F:{q:7812,t:2550,d:5262}, I:{q:445,t:443,d:2},   G:{q:2029,t:947,d:1082}, U:{q:2354,t:2267,d:87}, C:{q:642,t:642,d:0} },
+    8:  { F:{q:8772,t:2877,d:5895}, I:{q:712,t:705,d:7},   G:{q:945,t:489,d:456},   U:{q:2476,t:2386,d:90}, C:{q:643,t:641,d:2} },  // Ago/26: total 13.548 (CPE conciliado)
+    9:  { F:{q:9092,t:2984,d:6108}, I:{q:739,t:737,d:2},   G:{q:946,t:492,d:454},   U:{q:2498,t:2410,d:88}, C:{q:643,t:641,d:2} },  // Set/26: total 13.918 (CPE conciliado)
+    10: { F:{q:9273,t:3057,d:6216}, I:{q:743,t:739,d:4},   G:{q:941,t:487,d:454},   U:{q:2479,t:2390,d:89}, C:{q:649,t:647,d:2} },  // Out/26: total 14.085 (CPE conciliado). Jul/26 sem base disponível — ausente (≠ zero)
   }
 };
 const FREQ_CAT_NAMES  = { F:'Familiar', I:'Individual', G:'Vitalício', U:'Usuário Não Sócio', C:'Convênios' };
@@ -24587,6 +24434,7 @@ const ACESSO = {
     5:  { F:{a:33777,s:0}, I:{a:2984,s:0}, G:{a:1850,s:0}, U:{a:12753,s:0}, E:{a:1366,s:0}, EV:{a:5317,s:0} },
     6:  { F:{a:37438,s:0}, I:{a:2815,s:0}, G:{a:1647,s:0}, U:{a:10508,s:0}, E:{a:953,s:0},  EV:{a:4912,s:0} },
     8:  { F:{a:40894,s:0}, I:{a:3023,s:0}, G:{a:1783,s:0}, U:{a:8670,s:0} },  // Ago/26 (base catraca, 59.303 reg.). E/EV omitidos (fonte ticket suspeita de duplicar Junho). Jul/26 sem base disponível.
+    10: { F:{a:37414,s:0}, I:{a:3410,s:0}, G:{a:2046,s:0}, U:{a:12545,s:0}, E:{a:1576,s:0}, EV:{a:5419,s:0} },  // Out/26: subtotal F+I+G+U=55.415; 6 categorias=62.410 (base bruta catraca 64.687 ≠ este universo). Passagens ≠ pessoas únicas. Set/26 sem base — ausente
   }
 };
 
@@ -24632,6 +24480,19 @@ const MEDIA_ACESSOS = {
 };
 
 // ═══════════════════════════════════════════════════════════
+//  OCIOSIDADE_OFICIAL — taxa de AUSÊNCIA geral oficial (CPE, aba Frequência, linhas 11–18).
+//  Base própria da CPE (pessoas), SEPARADA das passagens pela catraca. Presença = 100 − ausência.
+//  Indicador GERAL do mês — NÃO distribuir entre categorias (agrupamentos diferentes na CPE).
+//  Valores em % (ausência). Preencher só competências com a série oficial.
+// ═══════════════════════════════════════════════════════════
+const OCIOSIDADE_OFICIAL = {
+  2026: {
+    1:55.0737, 2:53.1051, 3:43.3850, 4:43.5040, 5:43.6512,
+    6:39.1458, 7:49.9963, 8:44.9218, 9:36.4851, 10:31.3809
+  }
+};
+
+// ═══════════════════════════════════════════════════════════
 //  REINCIDENCIA — distribuição de quantos sócios acessaram
 //  1x, 2-3x, 4-6x, 7+x no PERÍODO (acumulado Jan-Jun/2026)
 //  Fonte: controle_acesso.xlsx (abas jan26–jun26) — contagem por matrícula
@@ -24669,6 +24530,10 @@ const RETENCAO = {
     3:{retReal:0.9217, retOrc:0.9346, retAnt:0.9275}, 4:{retReal:0.8741, retOrc:0.8968, retAnt:0.8803},
     5:{retReal:0.8351, retOrc:0.8656, retAnt:0.8293},
     6:{retReal:0.7970, retOrc:0.8327, retAnt:0.7973},
+    7:{retReal:0.784079, retOrc:0.816895, retAnt:0.7729},  // Jul-Out/26 (CPE, perdas acumuladas aba Associações); retAnt = mesmo mês 2025
+    8:{retReal:0.764828, retOrc:0.802624, retAnt:0.7555},
+    9:{retReal:0.753642, retOrc:0.792738, retAnt:0.7427},
+    10:{retReal:0.733091, retOrc:0.785037, retAnt:0.7330},
   }
 };
 
@@ -24690,7 +24555,8 @@ const INADIM = {
     6:{real:0.1599, meta:0.1350},
     7:{real:0.1629, meta:0.1350},
     8:{real:0.1503, meta:0.1350},
-    9:{real:0.1490, meta:0.1145}   // Set/26: realizado 14,90% · meta = realizado Set/2025 (11,45%), regra "meta = ano anterior"
+    9:{real:0.1490, meta:0.1145},  // Set/26: realizado 14,90% · meta = realizado Set/2025 (11,45%), regra "meta = ano anterior"
+    10:{real:0.1307, meta:0.1099}  // Out/26 (CPE): realizado 13,07% · referência Out/2025 10,99% (meta = ano anterior)
   }
 };
 
@@ -24750,15 +24616,17 @@ function getMesesQS(mesIni, anoIni, mesFim, anoFim) {
 
 // Soma do período: Entradas/Saídas são FLUXO (somam); Sócios Ativos é ESTOQUE (último mês)
 function somaPeriodoQS(meses) {
-  let vendR=0, reingR=0, conv=0, entrOrc=0, exclR=0, deslR=0, saiOrc=0;
+  let vendR=0, reingR=0, entrOrc=0, exclR=0, deslR=0, saiOrc=0;
   let nFluxo=0;  // nº de meses COM dados de movimento (fluxo)
+  let convSoma=0, nConv=0, nConvFaltante=0;  // conversões: cobertura (null ≠ 0)
+  let convVendBase=0; const convMesesList=[];  // vendas e meses que EFETIVAMENTE têm conversão (mesma base do %)
   meses.forEach(({ano,mes}) => {
     const d = QS[ano][mes];
     if (d.vendR == null) return;  // mês só com snapshot de sócios (ex.: Set/26) não entra no fluxo
     nFluxo++;
     vendR   += d.vendR;
     reingR  += d.reingR;
-    conv    += (d.conv || 0);
+    if (d.conv == null) nConvFaltante++; else { convSoma += d.conv; nConv++; convVendBase += d.vendR; convMesesList.push(MESES_NOMES[mes]+'/'+String(ano).slice(2)); }  // null ≠ 0 (indisponível)
     entrOrc += d.entrOrc;
     exclR   += d.exclR;
     deslR   += d.deslR;
@@ -24767,6 +24635,12 @@ function somaPeriodoQS(meses) {
   const temFluxo = nFluxo > 0;
   const entrR = temFluxo ? vendR + reingR : null;
   const saiR  = temFluxo ? exclR + deslR : null;
+  // Conversões: só há dado quando ao menos um mês do período informa conv (null não vira zero).
+  const convDisponivel = nConv > 0;
+  const convParcial    = convDisponivel && nConvFaltante > 0;   // cobertura parcial do período
+  const conv           = convDisponivel ? convSoma : null;      // null = indisponível (≠ 0)
+  const convMeses      = convMesesList.join(', ');              // meses efetivamente cobertos
+  const convBaseVend   = convVendBase;                          // vendas dos MESMOS meses (base do %)
 
   // Sócios Ativos: valor do ÚLTIMO mês do período (estoque)
   const last = meses[meses.length-1];
@@ -24797,7 +24671,7 @@ function somaPeriodoQS(meses) {
   }
 
   return {
-    vendR, reingR, conv, entrR, entrOrc, entrAnt,
+    vendR, reingR, conv, convParcial, convMeses, convBaseVend, entrR, entrOrc, entrAnt,
     exclR, deslR, saiR, saiOrc, saiAnt,
     titReal, titOrc, titRealAnt
   };
@@ -24868,6 +24742,20 @@ function renderQS() {
     arrowHTMLqs(s.titReal, s.titOrc, true, 'vs. Orçado') +
     (s.titRealAnt !== null ? arrowHTMLqs(s.titReal, s.titRealAnt, true, 'vs. Ano anterior') : '');
 
+  // Meta anual do quadro social (2026 = 4.200). Distância = meta − estoque do último mês.
+  const metaRow = document.getElementById('metaAnualRow');
+  if (metaRow) {
+    if (last.ano === 2026) {
+      const META_ANUAL = 4200;
+      const dist = META_ANUAL - s.titReal;
+      document.getElementById('valMetaAnual').textContent = fmtInt(META_ANUAL);
+      document.getElementById('valDistMeta').textContent = dist > 0 ? fmtInt(dist) : 'meta atingida';
+      metaRow.style.display = '';
+    } else {
+      metaRow.style.display = 'none';
+    }
+  }
+
   // Sócios Ativos + Isentos (estoque: usa o ÚLTIMO mês do período)
   // Total é SEMPRE calculado (ativos + isentos válidos), nunca digitado.
   // REGRA PERMANENTE: Convidado Especial é sempre excluído deste indicador.
@@ -24935,8 +24823,11 @@ function renderPizzaQS(s, meses) {
   };
   const lastM = meses[meses.length-1];
   const convCat = convCatData[lastM?.ano]?.[lastM?.mes] || null;
+  // Conversões: % sobre a MESMA base de meses que têm conversão (evita misturar competências).
   const vendExtra = s.vendR > 0
-    ? `${fmtInt(s.conv)} conversões realizadas (${(s.conv/s.vendR*100).toFixed(1)}%)${convCat ? ' · ' + convCat : ''}`
+    ? (s.conv == null
+        ? `conversões: dado indisponível no período`
+        : `${fmtInt(s.conv)} conversões realizadas (${s.convBaseVend > 0 ? (s.conv/s.convBaseVend*100).toFixed(1)+'%' : '—'})${s.convParcial ? ' · cobertura parcial ('+s.convMeses+')' : ''}${convCat ? ' · ' + convCat : ''}`)
     : null;
 
   if (selectedCardQS === 'entradas') {
@@ -25496,6 +25387,11 @@ function renderPizzaFreq(meses) {
           <div class="freq-solo-row"><span class="freq-solo-label">Dependentes</span><span class="freq-solo-val">${fmtInt(Math.max(0,x.dv))} <small>(${pctDep}%)</small></span></div>
         </div>
         ${(() => {
+          // SUBCATS = detalhamento fixo da competência Maio/2026 (único mês com detalhe comprovado).
+          // Só exibir quando o período selecionado for exatamente essa competência; caso contrário,
+          // omitir o detalhamento (não exibir categorias de competência antiga como se fossem do mês selecionado).
+          const subsCompProvada = (fMeses.length === 1 && fMeses[0].ano === 2026 && fMeses[0].mes === 5);
+          if (!subsCompProvada) return '';
           const subs = SUBCATS[x.cat];
           if (!subs || subs.length === 0) return '';
           const totalSub = subs.reduce((s,b)=>s+b.tit+b.dep,0);
@@ -25766,7 +25662,12 @@ function somaPeriodo(meses) {
     if (of.doAnt != null) DOA = of.doAnt;
     if (of.roAnt != null) ro_ant = of.roAnt;
   }
-  return { rl:RL, orcRL:ORL, rl_ant:RLA, do_:DO, orcDO:ODO, do_ant:DOA, ro, orcRO, ro_ant, compRL, compDO, oficial: !!of };
+  // Composição: nos cortes acumulados publicados, prevalece a composição oficial acumulada
+  // (concilia Eventos etc.), sem alterar os lançamentos mensais de DADOS.
+  let outCompRL = compRL, outCompDO = compDO, compOficial = false, brutaOficial = null;
+  const cof = compOficialAcum(meses);
+  if (cof) { outCompRL = cof.compRL; outCompDO = cof.compDO; compOficial = true; brutaOficial = (cof.brutaOficial != null ? cof.brutaOficial : null); }
+  return { rl:RL, orcRL:ORL, rl_ant:RLA, do_:DO, orcDO:ODO, do_ant:DOA, ro, orcRO, ro_ant, compRL:outCompRL, compDO:outCompDO, oficial: !!of, compOficial, brutaOficial };
 }
 
 // ── Arrow badge ──
@@ -25958,6 +25859,15 @@ function renderRankingFreq() {
   const pctGeralAc      = totalFreqGeral > 0 ? (totalAcessos / totalFreqGeral * 100).toFixed(1) : '—';
   const mediaGeral      = totalFreqGeral > 0 ? (totalLastMes / totalFreqGeral).toFixed(2) : '—';
 
+  // Base de PESSOAS ÚNICAS para presença/ausência/ociosidade.
+  // Os acessos de 2026 são PASSAGENS pela catraca (a >> frequentadores, s:0) e NÃO representam
+  // pessoas únicas. Só há base válida quando os acessos do último mês não excedem os frequentadores
+  // (ex.: dados de 2025, com "veio/não veio" por pessoa). s:0 não comprova ausência zero.
+  const __socioCats      = ['F','I','G','U'];
+  const __freqSociosLast = __socioCats.reduce((acc,c)=> acc + (frLast   && frLast[c]   ? frLast[c].q   : 0), 0);
+  const __acSociosLast   = __socioCats.reduce((acc,c)=> acc + (acLastMes && acLastMes[c] ? acLastMes[c].a : 0), 0);
+  const baseUnicaValida  = (__freqSociosLast > 0 && __acSociosLast > 0 && __acSociosLast <= __freqSociosLast);
+
   if (totalAcessos === 0) {
     section.style.display = 'none';
     updateRankingsRow();
@@ -25991,12 +25901,22 @@ function renderRankingFreq() {
       // % que não acessaram (último mês, sócios F+I+G+U)
       const totalFreqSocios = data.filter(x => x.cat !== 'E' && x.cat !== 'EV').reduce((s,x) => s + x.totalFreq, 0);
       const totalAcSocios   = data.filter(x => x.cat !== 'E' && x.cat !== 'EV').reduce((s,x) => s + x.aLastMes, 0);
-      const pctNaoAc = totalFreqSocios > 0 ? ((totalFreqSocios - totalAcSocios) / totalFreqSocios * 100).toFixed(1) : '—';
-      const pctAcSoc = totalFreqSocios > 0 ? (totalAcSocios / totalFreqSocios * 100).toFixed(1) : '—';
-
-      // Calcular % presença/ausência dinamicamente por último mês
-      const pctPresenca = Math.round(pctAcSoc * 1) || 56;
-      const pctAusencia = 100 - pctPresenca;
+      // Ociosidade: 1º a série OFICIAL da CPE (ausência geral do mês, base própria de pessoas);
+      // senão base de frequentadores únicos; senão indisponível. Nunca % negativo ou > 100.
+      const ocioOf = (OCIOSIDADE_OFICIAL[lastMes.ano] && OCIOSIDADE_OFICIAL[lastMes.ano][lastMes.mes] != null)
+        ? OCIOSIDADE_OFICIAL[lastMes.ano][lastMes.mes] : null;
+      let pctAcSoc, pctNaoAc, ocioFonte = null;
+      if (ocioOf != null) {
+        pctNaoAc = ocioOf.toFixed(1);
+        pctAcSoc = (100 - ocioOf).toFixed(1);
+        ocioFonte = 'indicador geral oficial da CPE (aba Frequência)';
+      } else if (baseUnicaValida && totalFreqSocios > 0) {
+        pctAcSoc = (totalAcSocios / totalFreqSocios * 100).toFixed(1);
+        pctNaoAc = ((totalFreqSocios - totalAcSocios) / totalFreqSocios * 100).toFixed(1);
+        ocioFonte = 'base de frequentadores únicos';
+      } else {
+        pctAcSoc = null; pctNaoAc = null;
+      }
 
       let legHTML = `
         <div class="freq-solo-card" style="border-left:4px solid var(--blue); gap:8px;">
@@ -26017,6 +25937,7 @@ function renderRankingFreq() {
             </div>
           </div>
 
+          ${(pctAcSoc !== null && pctNaoAc !== null) ? `
           <div style="padding-top:8px; border-top:1px solid var(--border);">
             <div style="font-size:11px; color:var(--yellow); font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-bottom:10px;">
               📋 Taxa de Ociosidade — ${MESES_NOMES[lastMes.mes]}/${lastMes.ano}
@@ -26033,7 +25954,14 @@ function renderRankingFreq() {
               <div style="width:${pctAcSoc}%; height:100%; background:var(--green);"></div>
               <div style="width:${pctNaoAc}%; height:100%; background:var(--red);"></div>
             </div>
-          </div>
+            ${ocioFonte ? `<div style="font-size:10px; color:var(--muted); margin-top:6px; line-height:1.4;">Fonte: ${ocioFonte}. Indicador geral do mês — não distribuído por categoria.</div>` : ''}
+          </div>` : `
+          <div style="padding-top:8px; border-top:1px solid var(--border);">
+            <div style="font-size:11px; color:var(--yellow); font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px;">
+              📋 Taxa de Ociosidade — ${MESES_NOMES[lastMes.mes]}/${lastMes.ano}
+            </div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.5;">Indicador <strong style="color:var(--yellow);">indisponível</strong> — os acessos do período são passagens pela catraca, que não representam pessoas únicas. Presença/ausência exige base validada de frequentadores únicos.</div>
+          </div>`}
 
           <div style="font-size:11px; color:var(--muted); border-top:1px solid var(--border); margin-top:10px; padding-top:8px;">💡 Clique em uma fatia do gráfico para detalhar por categoria</div>
         </div>`;
@@ -26078,7 +26006,15 @@ function renderRankingFreq() {
           </div>
           `}
 
-          ${(!isVisitor && x.aLastMes > 0 && x.totalFreq > 0) ? (() => {
+          ${(() => {
+            if (isVisitor) return '';
+            // Presença/ausência por categoria só com base validada de pessoas únicas.
+            const temBaseCat = baseUnicaValida && x.aLastMes > 0 && x.totalFreq > 0 && x.aLastMes <= x.totalFreq;
+            if (!temBaseCat) {
+              return '<div style="padding-top:8px; border-top:1px solid var(--border);">'
+                + '<div style="font-size:10px; color:var(--yellow); font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px;">📋 Taxa de Ociosidade ('+MESES_NOMES[lastMes.mes]+'/'+lastMes.ano+')</div>'
+                + '<div style="font-size:11px; color:var(--muted); line-height:1.5;">Indisponível — acessos são passagens de catraca, não pessoas únicas.</div></div>';
+            }
             const pPres = Math.round(x.aLastMes / x.totalFreq * 100);
             const pAus  = 100 - pPres;
             return '<div style="padding-top:8px; border-top:1px solid var(--border);">'
@@ -26093,7 +26029,7 @@ function renderRankingFreq() {
               + '<div style="width:'+pPres+'%; height:100%; background:var(--green);"></div>'
               + '<div style="width:'+pAus+'%; height:100%; background:var(--red);"></div>'
               + '</div></div>';
-          })() : ''}
+          })()}
 
           ${(() => {
             if (isVisitor) return '';
@@ -26277,6 +26213,15 @@ function miniBarSVG(vals, labels, color, w=300, h=80) {
 function gerarDiagnostico() {
   const { mesIni, anoIni, mesFim, anoFim } = currentPeriod;
   const meses = getMeses(mesIni, anoIni, mesFim, anoFim);
+  // Guard (v148): competência sem dados (ex.: dezembro) não pode gerar erro JS — exibe aviso e retorna.
+  if (meses.length === 0) {
+    const tituloVazio = (anoIni === anoFim && mesIni === mesFim)
+      ? `${MESES_NOMES[mesFim]}/${anoFim}`
+      : `${MESES_NOMES[mesIni]}\u2013${MESES_NOMES[mesFim]}/${anoFim}`;
+    document.getElementById('ovFrame').srcdoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>body{background:#0b0e14;color:#e8e8f4;font-family:Inter,system-ui,sans-serif;margin:0;padding:40px;}.box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:32px;max-width:680px;margin:48px auto;text-align:center;}h2{color:#3d7bff;margin:0 0 14px;font-size:20px;}p{color:#8888aa;line-height:1.7;font-size:14px;margin:0;}</style></head><body><div class="box"><h2>Diagnóstico Institucional — ${tituloVazio}</h2><p>Não há competências fechadas no período selecionado (${tituloVazio}). Selecione um intervalo com dados disponíveis. Informação indisponível não significa zero.</p></div></body></html>`;
+    abrirOverlay('diag', 'Diagnóstico Institucional — ' + document.getElementById('headerPeriod').textContent);
+    return;
+  }
   // Inadimplência tem fonte própria (pode ter competência além da DRE, ex.: Set/26).
   // Lista de meses do intervalo que possuem dado em INADIM (independe da DRE).
   const mesesInad = (() => {
@@ -26336,14 +26281,14 @@ function gerarDiagnostico() {
   const saldoQS = entradas - saidas;
   const saldoValor = `${saldoQS>=0?'+':'\u2212'}${fmtInt(Math.abs(saldoQS))}`;
   const saldoEntSai = `${fmtInt(entradas)} entradas \u00b7 ${fmtInt(saidas)} sa\u00eddas`;
-  const saldoTend = saldoQS >= 0 ? '\u2197 Quadro em crescimento' : saldoQS > -100 ? '\u26a0\ufe0f Redu\u00e7\u00e3o controlada' : '\u2198 Redu\u00e7\u00e3o acelerada \u2014 aten\u00e7\u00e3o';
-  const saldoMeta = `${saldoEntSai} \u00b7 Tend\u00eancia: ${saldoTend}`;
+  const saldoTend = saldoQS >= 0 ? '\u2191 Saldo positivo no per\u00edodo' : '\u2193 Saldo negativo no per\u00edodo';
+  const saldoMeta = `${saldoEntSai} \u00b7 ${saldoTend}`;
   const saldoClass = saldoQS >= 0 ? 'green' : 'yellow';
   const saldoTrendClass = saldoQS >= 0 ? 'trend-up-good' : 'trend-neutral';
-  const saldoTrend = saldoQS >= 0 ? '\u25b2 Saldo positivo no per\u00edodo' : '\u26a0 Aten\u00e7\u00e3o necess\u00e1ria';
+  const saldoTrend = saldoQS >= 0 ? '\u25b2 Saldo positivo no per\u00edodo' : '\u26a0 Saldo negativo no per\u00edodo';
   const saldoDesc = saldoQS >= 0
-    ? 'Entradas superam sa\u00eddas no per\u00edodo selecionado \u2014 quadro social em recupera\u00e7\u00e3o.'
-    : 'Sa\u00eddas superam entradas no acumulado do per\u00edodo \u2014 saldo ainda negativo, com acompanhamento m\u00eas a m\u00eas.';
+    ? 'Entradas superam sa\u00eddas no per\u00edodo selecionado.'
+    : 'Sa\u00eddas superam entradas no per\u00edodo selecionado.';
 
   let inadimValor = '\u2014', inadimMeta = '\u2014', inadimMes = '';
   // Calcular tendência de inadimplência (crescendo/estável/caindo)
@@ -26401,33 +26346,41 @@ function gerarDiagnostico() {
 
   // Labels dos meses
   const mesLabels = meses.map(({mes}) => MESES_NOMES[mes]);
+  // REGRA (v148): tendência só com ≥ 2 competências. Com 0–1 ponto → "dados insuficientes",
+  // sem afirmar estabilidade, alta ou queda. Mini-gráfico some quando não há ao menos 2 pontos.
+  const SEM_TEND = 'Dados insuficientes para determinar tendência no período.';
+
   // Ticket médio histórico
   const tkVals = meses.map(({ano,mes}) => SUST[ano]&&SUST[ano][mes] ? SUST[ano][mes].tkReal : null).filter(v=>v!==null);
   const tkLbls = tkVals.map((_,i) => mesLabels[i] || '');
+  const tkTend = tkVals.length >= 2;
   const tkSlope = calcTendencia(tkVals);
   const tkFirst = tkVals[0]||0, tkLast = tkVals[tkVals.length-1]||0;
-  const tkCorT  = tkSlope > 0.5 ? 'green' : tkSlope < -0.5 ? 'red' : 'yellow';
+  const tkCorT  = !tkTend ? 'yellow' : tkSlope > 0.5 ? 'green' : tkSlope < -0.5 ? 'red' : 'yellow';
   const tkHex = tkSlope > 0.5 ? '#00e5a0' : tkSlope < -0.5 ? '#e8192c' : '#ffd32a';
-  const tkSetaT = tkSlope > 0.5 ? '↗' : tkSlope < -0.5 ? '↘' : '→';
+  const tkSetaT = !tkTend ? '•' : tkSlope > 0.5 ? '↗' : tkSlope < -0.5 ? '↘' : '→';
   const tkValT  = tkLast > 0 ? `R$ ${Math.round(tkLast)}` : '—';
-  const tkTextT = tkSlope > 0.5 ? `Tendência de alta: +R$ ${tkSlope.toFixed(0)}/mês. Se mantida, chega a R$ ${Math.round(tkLast + tkSlope*3)} em 3 meses.`
+  const tkTextT = !tkTend ? (tkVals.length===1 ? `Ticket de R$ ${Math.round(tkLast)} na única competência com dado no período. ${SEM_TEND}` : SEM_TEND)
+                : tkSlope > 0.5 ? `Tendência de alta: +R$ ${tkSlope.toFixed(0)}/mês. Se mantida, chega a R$ ${Math.round(tkLast + tkSlope*3)} em 3 meses.`
                 : tkSlope < -0.5 ? `Tendência de queda: ${tkSlope.toFixed(0)}/mês. Monitorar precificação.`
                 : `Ticket estável no período. Variação de R$ ${Math.round(Math.abs(tkLast-tkFirst))}.`;
-  const tkSvgT = miniBarSVG(tkVals, tkLbls||[], tkHex, 300, 80);
+  const tkSvgT = tkTend ? miniBarSVG(tkVals, tkLbls||[], tkHex, 300, 80) : '';
 
   // Inadimplência (usa mesesInad — competência própria, pode ir além da DRE)
   const inadVals = mesesInad.map(({ano,mes}) => inadReal(INADIM[ano][mes])*100);
   const inadLbls = mesesInad.map(({mes}) => MESES_NOMES[mes]);
+  const inadTend = inadVals.length >= 2;
   const inadSlope = calcTendencia(inadVals);
   const inadLast = inadVals[inadVals.length-1]||0;
-  const inadCorT  = inadSlope > 0.3 ? 'red' : inadSlope < -0.3 ? 'green' : 'yellow';
+  const inadCorT  = !inadTend ? 'yellow' : inadSlope > 0.3 ? 'red' : inadSlope < -0.3 ? 'green' : 'yellow';
   const inadHex = inadSlope > 0.3 ? '#e8192c' : inadSlope < -0.3 ? '#00e5a0' : '#ffd32a';
-  const inadSetaT = inadSlope > 0.3 ? '↗' : inadSlope < -0.3 ? '↘' : '→';
+  const inadSetaT = !inadTend ? '•' : inadSlope > 0.3 ? '↗' : inadSlope < -0.3 ? '↘' : '→';
   const inadValT  = inadLast > 0 ? `${inadLast.toFixed(1)}%` : '—';
-  const inadTextT = inadSlope > 0.3 ? `Alta de +${inadSlope.toFixed(2)} p.p./mês. Projeção: ${Math.min(inadLast + inadSlope*3, 25).toFixed(1)}% em 3 meses se não houver intervenção.`
+  const inadTextT = !inadTend ? (inadVals.length===1 ? `Inadimplência de ${inadLast.toFixed(1)}% na única competência com dado no período. ${SEM_TEND}` : SEM_TEND)
+                  : inadSlope > 0.3 ? `Alta de +${inadSlope.toFixed(2)} p.p./mês. Projeção: ${Math.min(inadLast + inadSlope*3, 25).toFixed(1)}% em 3 meses se não houver intervenção.`
                   : inadSlope < -0.3 ? `Queda de ${inadSlope.toFixed(2)} p.p./mês. Ações de cobrança surtindo efeito.`
-                  : `Inadimplência oscilando. Manter atenção no controle.`;
-  const inadSvgT = miniBarSVG(inadVals, inadLbls||[], inadHex, 300, 80);
+                  : `Inadimplência estável no período, sem tendência definida.`;
+  const inadSvgT = inadTend ? miniBarSVG(inadVals, inadLbls||[], inadHex, 300, 80) : '';
 
   // Saldo QS mensal
   const qsMeses = meses.map(({ano,mes}) => {
@@ -26435,30 +26388,34 @@ function gerarDiagnostico() {
     return (q && q.vendR != null) ? (q.vendR + q.reingR - q.exclR - q.deslR) : null;
   }).filter(v=>v!==null);
   const qsLbls = qsMeses.map((_,i) => mesLabels[i] || '');
+  const qsTend = qsMeses.length >= 2;
   const qsSlope = calcTendencia(qsMeses);
   const qsLast = qsMeses[qsMeses.length-1]||0;
-  const qsCorT  = qsSlope > 0 ? 'green' : qsSlope < -5 ? 'red' : 'yellow';
+  const qsCorT  = !qsTend ? (saldoQS>=0?'green':'yellow') : qsSlope > 0 ? 'green' : qsSlope < -5 ? 'red' : 'yellow';
   const qsHex = qsSlope > 0 ? '#00e5a0' : qsSlope < -5 ? '#e8192c' : '#ffd32a';
-  const qsSetaT = qsSlope > 0 ? '↗' : qsSlope < -5 ? '↘' : '→';
-  const qsValT  = `${qsLast>=0?'+':''}${Math.round(qsLast)} sócios/mês`;
-  const qsTextT = qsSlope > 0 ? `Saldo mensal em melhora. Tendência de recuperação do quadro.`
+  const qsSetaT = !qsTend ? '•' : qsSlope > 0 ? '↗' : qsSlope < -5 ? '↘' : '→';
+  const qsValT  = qsMeses.length>0 ? `${qsLast>=0?'+':''}${Math.round(qsLast)} sócios/mês` : '—';
+  const qsTextT = !qsTend ? (qsMeses.length===1 ? `Saldo de ${qsLast>=0?'+':''}${Math.round(qsLast)} no único mês com dado no período. ${SEM_TEND}` : SEM_TEND)
+                : qsSlope > 0 ? `Saldo mensal em melhora. Tendência de recuperação do quadro.`
                 : qsSlope < -5 ? `Perda acelerada de ${Math.abs(qsSlope).toFixed(0)} sócios/mês adicionais a cada mês. Ação urgente.`
-                : `Saldo oscilando. Entradas precisam superar saídas para reversão.`;
-  const qsSvgT = miniBarSVG(qsMeses, qsLbls||[], qsHex, 300, 80);
+                : `Saldo oscilando sem tendência clara no período.`;
+  const qsSvgT = qsTend ? miniBarSVG(qsMeses, qsLbls||[], qsHex, 300, 80) : '';
 
   // Retenção
   const retValsT = meses.map(({ano,mes}) => RETENCAO[ano]&&RETENCAO[ano][mes] ? RETENCAO[ano][mes].retReal*100 : null).filter(v=>v!==null);
   const retLbls = retValsT.map((_,i) => mesLabels[i] || '');
+  const retTend = retValsT.length >= 2;
   const retSlopeT = calcTendencia(retValsT);
   const retLastT = retValsT[retValsT.length-1]||0;
-  const retCorT  = retSlopeT > 0 ? 'green' : retSlopeT < -0.5 ? 'red' : 'yellow';
+  const retCorT  = !retTend ? 'yellow' : retSlopeT > 0 ? 'green' : retSlopeT < -0.5 ? 'red' : 'yellow';
   const retHex = retSlopeT > 0 ? '#00e5a0' : retSlopeT < -0.5 ? '#e8192c' : '#ffd32a';
-  const retSetaT = retSlopeT > 0 ? '↗' : retSlopeT < -0.5 ? '↘' : '→';
+  const retSetaT = !retTend ? '•' : retSlopeT > 0 ? '↗' : retSlopeT < -0.5 ? '↘' : '→';
   const retValT  = retLastT > 0 ? `${retLastT.toFixed(1)}%` : '—';
-  const retTextT = retSlopeT < -0.5 ? `Queda de ${Math.abs(retSlopeT).toFixed(2)} p.p./mês. Natural no 1º semestre, mas requer atenção.`
-                 : retSlopeT > 0 ? `Retenção em recuperação. Ações de relacionamento funcionando.`
-                 : `Retenção estabilizando. Monitorar no 2º semestre.`;
-  const retSvgT = miniBarSVG(retValsT, retLbls||[], retHex, 300, 80);
+  const retTextT = !retTend ? (retValsT.length===1 ? `Retenção de ${retLastT.toFixed(1)}% na única competência com dado no período. ${SEM_TEND}` : SEM_TEND)
+                 : retSlopeT < -0.5 ? `Queda de ${Math.abs(retSlopeT).toFixed(2)} p.p./mês no período.`
+                 : retSlopeT > 0 ? `Retenção em recuperação no período.`
+                 : `Retenção estável no período, sem tendência definida.`;
+  const retSvgT = retTend ? miniBarSVG(retValsT, retLbls||[], retHex, 300, 80) : '';
 
   // Projeções narrativas
   const projFinanceiro = !hasDRE
@@ -26468,25 +26425,175 @@ function gerarDiagnostico() {
         : `Resultado operacional positivo no período. Manter o controle de despesas é fundamental para sustentar o superávit no restante do ano.`);
   const projFinanceiroCor = !hasDRE ? 'yellow' : (resultado < 0 ? 'red' : 'green');
 
-  const projSocial = qsSlope > 0
-    ? `Saldo social em recuperação no período. Se a tendência de entradas se mantiver, o clube tende a reduzir a perda acumulada do quadro social.`
-    : `Saídas ainda superam entradas. Para reverter, é necessário intensificar captação e reduzir desligamentos por inadimplência. Projeção: ${Math.round(Math.abs(saldoQS) + qsSlope * 3 * -1)} sócios adicionais em risco nos próximos 3 meses se não houver ação.`;
-  const projSocialCor = qsSlope > 0 ? 'green' : 'red';
+  // Projeção social: baseada no SALDO real do período (corrige afirmar "saídas superam entradas"
+  // quando o saldo é positivo, ex.: novembro +188); tendência só com ≥ 2 meses.
+  let projSocial, projSocialCor;
+  if ((entradas + saidas) === 0) { projSocial = 'Sem movimento de quadro social no período selecionado.'; projSocialCor = 'yellow'; }
+  else {
+    const baseSoc = saldoQS >= 0
+      ? `Saldo social positivo no período (${saldoValor}): entradas superam saídas.`
+      : `Saldo social negativo no período (${saldoValor}): saídas superam entradas.`;
+    const tendSoc = !qsTend ? ' Período de um mês — sem tendência a projetar.'
+      : qsSlope > 0 ? ' Tendência de melhora no saldo mensal; manter a captação reduz a perda do ano.'
+      : qsSlope < -5 ? ` Tendência de piora (perda adicional de ${Math.abs(qsSlope).toFixed(0)} sócios/mês); intensificar captação e reduzir exclusões.`
+      : ' Saldo oscilando sem tendência clara no período.';
+    projSocial = baseSoc + tendSoc;
+    projSocialCor = saldoQS >= 0 ? 'green' : 'yellow';
+  }
 
-  const projInadim = inadSlope > 0.3
+  const projInadim = !inadTend
+    ? (inadVals.length === 1 ? `Inadimplência de ${inadLast.toFixed(1)}% na competência disponível. ${SEM_TEND}` : `Sem dados suficientes de inadimplência para projeção no período.`)
+    : inadSlope > 0.3
     ? `Inadimplência em trajetória preocupante. Se mantida a taxa atual de crescimento (+${inadSlope.toFixed(2)} p.p./mês), pode atingir ${Math.min(inadLast + inadSlope*6, 25).toFixed(1)}% em 6 meses. Plano de cobrança ativo é essencial agora.`
     : inadSlope < -0.3
     ? `Inadimplência em queda. Ações de cobrança apresentando resultados. Manter pressão para consolidar a tendência.`
-    : `Inadimplência oscilando sem tendência clara. Vigilância contínua recomendada.`;
-  const projInadimCor = inadSlope > 0.3 ? 'red' : inadSlope < -0.3 ? 'green' : 'yellow';
+    : `Inadimplência estável no período, sem tendência definida. Vigilância contínua recomendada.`;
+  const projInadimCor = !inadTend ? 'yellow' : inadSlope > 0.3 ? 'red' : inadSlope < -0.3 ? 'green' : 'yellow';
 
   // Set meta strings using tendency text (now that all tendency vars are defined)
   if (inadimValor !== '\u2014') inadimMeta = inadTextT;
   if (retValor !== '\u2014') retMeta = retTextT;
 
+  // ═══════ DIAGNÓSTICO DINÂMICO — textos, semáforo e recomendações do PERÍODO ═══════
+  // Tudo abaixo usa os mesmos dados dos cards e respeita o filtro de competência.
+  const _fmtMil = fmtMil, _fmtInt = fmtInt;
+  const diagItem = (dot, tit, txt) => `<div class="diag-item"><div class="diag-dot ${dot}"></div><div class="diag-text"><strong>${tit}</strong><span>${txt}</span></div></div>`;
+  const msgCard = (cor, icon, tit, corpo) => `<div class="msg-card ${cor}"><div class="msg-icon">${icon}</div><div><div class="msg-title">${tit}</div><div class="msg-body">${corpo}</div></div></div>`;
+  const badge = (cor, txt) => `<span class="badge ${cor}">${txt}</span>`;
+  const badgeNA = `<span class="badge" style="background:rgba(255,255,255,.06);color:var(--muted);">Não disponível</span>`;
+  const rowT = (ind, bdg, real, meta, tend, acao) => `<tr><td><strong>${ind}</strong></td><td>${bdg}</td><td>${real}</td><td>${meta}</td><td>${tend}</td><td>${acao}</td></tr>`;
+
+  // Disponibilidade e avaliações por indicador (sem avaliar sem dado)
+  const orcRO = orcRLSoma - orcDOSoma;
+  const resVsOrc = resultado - orcRO;
+  const temMov = (entradas + saidas) > 0;
+  const ticketDisp = sustData.ticketMedio > 0;
+  const ticketStr  = ticketDisp ? `R$ ${Math.round(sustData.ticketMedio)}` : 'Não disponível';
+  const metaDisp   = sustData.metaMedia > 0 && sustData.atingimento != null;
+  const ating      = sustData.atingimento;
+  const retLM = meses[meses.length-1];
+  const retR  = RETENCAO[retLM.ano] && RETENCAO[retLM.ano][retLM.mes];
+  const retDisp = retValor !== '\u2014' && !!retR;
+  const retVsMeta = retDisp ? (retR.retReal - retR.retOrc) : null;
+  const inadLM = mesesInad[mesesInad.length-1];
+  const inadObj = inadLM ? INADIM[inadLM.ano][inadLM.mes] : null;
+  const inadMetaVal = (inadObj && typeof inadObj === 'object') ? inadObj.meta : null;
+  const inadRealLast = inadLM ? inadReal(INADIM[inadLM.ano][inadLM.mes]) : null;
+  const inadDisp = inadimValor !== '\u2014' && inadRealLast != null;
+  const acDisp = totalAcessosGeral > 0;
+
+  // ── STATUS CARDS superiores — classe/descrição/tendência dinâmicas (sem afirmação sem dado) ──
+  // Ticket
+  let ticketClass, ticketDescS, ticketTrend, ticketTrendCls;
+  if (!ticketDisp) { ticketClass=''; ticketDescS='Sem dado de ticket médio no período selecionado.'; ticketTrend='— Não disponível'; ticketTrendCls='trend-neutral'; }
+  else if (metaDisp) {
+    ticketClass = ating>=100?'green':'yellow';
+    ticketDescS = ating>=100 ? `Ticket ${ticketStr} · atingimento ${ating.toFixed(1)}% da meta (R$ ${Math.round(sustData.metaMedia)}).` : `Ticket ${ticketStr} · ${ating.toFixed(1)}% da meta — ${(100-ating).toFixed(1)} p.p. abaixo.`;
+    ticketTrend = ating>=100 ? `▲ ${(ating-100).toFixed(1)}% acima da meta` : `▼ ${(100-ating).toFixed(1)}% abaixo da meta`;
+    ticketTrendCls = ating>=100?'trend-up-good':'trend-up-bad';
+  } else { ticketClass=''; ticketDescS=`Ticket médio ${ticketStr} no período. Meta não disponível para comparação.`; ticketTrend='— Sem meta para comparação'; ticketTrendCls='trend-neutral'; }
+
+  // Acessos — identificar meses efetivamente cobertos pelos dados
+  const acMesesList = meses.filter(({ano,mes}) => ACESSO[ano] && ACESSO[ano][mes]).map(({mes,ano}) => `${MESES_NOMES[mes]}/${String(ano).slice(2)}`);
+  const acCobertura = acMesesList.length ? acMesesList.join(', ') : '—';
+  let acClass, acDescS, acTrend, acTrendCls;
+  if (!acDisp) { acClass=''; acDescS='Sem dados de acessos no período selecionado.'; acTrend='— Não disponível'; acTrendCls='trend-neutral'; }
+  else { acClass=''; acDescS=`${acessosValor} acessos (passagens de catraca) no período — passagens não representam pessoas únicas.`; acTrend=`Cobertura: ${acCobertura}`; acTrendCls='trend-neutral'; }
+
+  // Retenção
+  let retClass, retDescS, retTrendS, retTrendClsS;
+  if (!retDisp) { retClass=''; retDescS='Sem dado de retenção no período selecionado.'; retTrendS='— Não disponível'; retTrendClsS='trend-neutral'; }
+  else {
+    retClass = retVsMeta>=0?'green':'yellow';
+    retDescS = retVsMeta>=0 ? `Retenção ${retValor} — acima da meta orçada da competência (${(retR.retOrc*100).toFixed(1)}%).` : `Retenção ${retValor} — ${Math.abs(retVsMeta*100).toFixed(1)} p.p. abaixo da meta orçada (${(retR.retOrc*100).toFixed(1)}%).`;
+    retTrendS = retVsMeta>=0 ? `▲ acima da meta orçada` : `▼ ${Math.abs(retVsMeta*100).toFixed(1)} p.p. abaixo da meta`;
+    retTrendClsS = retVsMeta>=0?'trend-up-good':'trend-up-bad';
+  }
+
+  // Inadimplência
+  const inadMesLabel = inadDisp ? inadimMes : 'sem dado';
+  let inadClass, inadDescS, inadTrend, inadTrendCls;
+  if (!inadDisp) { inadClass=''; inadDescS='Sem dado de inadimplência no período selecionado.'; inadTrend='— Não disponível'; inadTrendCls='trend-neutral'; }
+  else {
+    const acima = inadMetaVal!=null && inadRealLast>inadMetaVal;
+    inadClass = acima?'red':'yellow';
+    inadDescS = `Inadimplência ${inadimValor} em ${inadimMes}${inadMetaVal!=null?` · referência ${(inadMetaVal*100).toFixed(1)}%`:''}. Principal fator gerador de exclusões.`;
+    if (inadTend) { inadTrend = inadSetaT+' '+(inadSlope>0.3?`Alta (+${inadSlope.toFixed(2)} p.p./mês)`:inadSlope<-0.3?`Queda (${inadSlope.toFixed(2)} p.p./mês)`:'Estável no período'); inadTrendCls = inadSlope>0.3?'trend-up-bad':inadSlope<-0.3?'trend-up-good':'trend-neutral'; }
+    else { inadTrend = inadMetaVal!=null?(acima?'▲ Acima da referência':'▼ Abaixo da referência'):'— Mês isolado'; inadTrendCls = acima?'trend-up-bad':'trend-neutral'; }
+  }
+
+  // O QUE ESTÁ BEM
+  const bem = [];
+  if (hasDRE && resultado >= 0) bem.push(diagItem('green','Resultado operacional positivo (superávit)', `Superávit de ${resultadoValor} no período (receita ${_fmtMil(rlSoma)} · despesa ${_fmtMil(doSoma)})${resVsOrc>=0?', acima do orçado':''}.`));
+  if (temMov && saldoQS >= 0) bem.push(diagItem('green','Saldo social positivo', `Entradas (${_fmtInt(entradas)}) superam saídas (${_fmtInt(saidas)}) no período — saldo ${saldoValor}.`));
+  if (ticketDisp && metaDisp && ating >= 100) bem.push(diagItem('green','Ticket médio acima da meta', `Ticket médio ${ticketStr} · atingimento ${ating.toFixed(1)}% da meta no período.`));
+  if (retDisp && retVsMeta >= 0) bem.push(diagItem('green','Retenção acima da meta', `Retenção ${retValor} na competência — acima da meta orçada.`));
+  if (acDisp) bem.push(diagItem('green','Frequência ao clube', `${acessosValor} acessos no período. ${mediaAcessoStr}.`));
+  if (bem.length === 0) bem.push(diagItem('yellow','Sem destaques positivos no período', 'Nenhum indicador atingiu desempenho de destaque com os dados disponíveis no período selecionado.'));
+
+  // O QUE PRECISA DE ATENÇÃO
+  const aten = [];
+  if (hasDRE && resultado < 0) aten.push(diagItem('red','Resultado operacional negativo (déficit)', `Déficit de ${resultadoValor} no período${(rlVsOrc<0&&doVsOrc>0)?' — receita abaixo do orçado e despesas acima do orçado':''}.`));
+  else if (hasDRE && resultado >= 0 && resVsOrc < 0) aten.push(diagItem('yellow','Resultado abaixo do orçado', `Superávit de ${resultadoValor}, porém ${_fmtMil(Math.abs(resVsOrc))} abaixo do orçado para o período.`));
+  if (temMov && saldoQS < 0) aten.push(diagItem('yellow','Saldo social negativo', `Saídas (${_fmtInt(saidas)}) superam entradas (${_fmtInt(entradas)}) no período — saldo ${saldoValor}.`));
+  if (inadDisp && (inadMetaVal == null || inadRealLast > inadMetaVal)) aten.push(diagItem('red','Inadimplência acima da referência', `Inadimplência ${inadimValor} (${inadimMes})${inadMetaVal!=null?' · referência '+(inadMetaVal*100).toFixed(1)+'%':''} — principal gerador de exclusões.`));
+  if (retDisp && retVsMeta < 0) aten.push(diagItem('yellow','Retenção abaixo da meta', `Retenção ${retValor} — ${Math.abs(retVsMeta*100).toFixed(1)} p.p. abaixo da meta orçada da competência.`));
+  if (aten.length === 0) aten.push(diagItem('green','Nenhum ponto crítico no período', 'Com os dados disponíveis, não há indicadores em nível de atenção no período selecionado.'));
+
+  // MENSAGEM-CHAVE
+  let mensagemChave;
+  if (!hasDRE) mensagemChave = `Sem dados de DRE no período selecionado (${periodoExtenso}). Selecione um intervalo com competências fechadas para o diagnóstico financeiro.`;
+  else {
+    const resClause = resultado>=0 ? `<strong style="color:var(--green)">positivo (superávit de ${resultadoValor})</strong>` : `<strong style="color:var(--red)">negativo (déficit de ${resultadoValor})</strong>`;
+    const orcClause = resVsOrc>=0 ? ` e acima do orçado` : ` e ${_fmtMil(Math.abs(resVsOrc))} abaixo do orçado`;
+    const qsClause = temMov ? ` No <strong style="color:var(--yellow)">quadro social</strong>, o saldo do período é ${saldoQS>=0?'positivo':'negativo'} (${saldoValor}, ${_fmtInt(entradas)} entradas e ${_fmtInt(saidas)} saídas).` : '';
+    mensagemChave = `No período selecionado (${periodoExtenso}), o resultado operacional é ${resClause}${orcClause}.${qsClause} Manter o controle de despesas, frear a inadimplência e sustentar a captação seguem como prioridades.`;
+  }
+
+  // O QUE FAZER AGORA (cards dinâmicos)
+  const fazer = [];
+  if (hasDRE) fazer.push(resultado>=0
+    ? msgCard('green','🏆','PONTO FORTE — Resultado operacional positivo', `<strong>Superávit de ${resultadoValor} no período.</strong> ${projFinanceiro}`)
+    : msgCard('red','🚨','PRIORIDADE — Resultado operacional negativo', `<strong>Déficit de ${resultadoValor} no período.</strong> ${projFinanceiro}`));
+  if (inadDisp) fazer.push(msgCard(inadCorT==='red'?'red':inadCorT==='green'?'green':'yellow','💳','INADIMPLÊNCIA — '+inadimValor+' ('+inadimMes+')', projInadim));
+  if (temMov) fazer.push(msgCard(saldoQS>=0?'green':'yellow','👥','QUADRO SOCIAL — saldo '+saldoValor, projSocial));
+  if (retDisp) fazer.push(msgCard(retVsMeta>=0?'green':'yellow','🔄','RETENÇÃO — '+retValor, retTextT));
+  if (fazer.length === 0) fazer.push(msgCard('yellow','📊','SEM DADOS SUFICIENTES','Sem dados suficientes no período selecionado para recomendações.'));
+
+  // SEMÁFORO (linhas dinâmicas; "Não disponível" quando sem dado)
+  const semRows = [];
+  semRows.push(hasDRE
+    ? rowT('Resultado Operacional', resultado>=0?badge('green','✅ Superávit'):badge('red','❌ Déficit'), resultadoValor, `Orçado ${_fmtMil(orcRO)}`, resVsOrc>=0?'Acima do orçado':'Abaixo do orçado', resultado>=0?'Manter controle de custos':'Conter despesas / recompor receita')
+    : rowT('Resultado Operacional', badgeNA, 'Não disponível','—','—','—'));
+  semRows.push(ticketDisp
+    ? rowT('Ticket Médio', metaDisp?(ating>=100?badge('green','✅ Acima'):badge('yellow','⚠ Abaixo')):badgeNA, ticketStr, metaDisp?('Meta R$ '+Math.round(sustData.metaMedia)):'Meta não disponível', metaDisp?ating.toFixed(1)+'%':'—','Acompanhar precificação')
+    : rowT('Ticket Médio', badgeNA,'Não disponível','—','—','—'));
+  semRows.push(acDisp
+    ? rowT('Frequência ao clube', badge('green','✅ Registrada'), acessosValor+' acessos', mediaAcessoStr, '—','Explorar para fidelização')
+    : rowT('Frequência ao clube', badgeNA,'Não disponível','—','—','—'));
+  semRows.push(temMov
+    ? rowT('Quadro social', saldoQS>=0?badge('green','✅ Positivo'):badge('yellow','⚠ Negativo'), saldoValor+' (saldo)', `${_fmtInt(entradas)} ent · ${_fmtInt(saidas)} saí`, qsTend?(qsSlope>0?'Crescimento':qsSlope<-5?'Redução':'Estável'):'Mês isolado','Captação + reativação')
+    : rowT('Quadro social', badgeNA,'Não disponível','—','—','—'));
+  semRows.push(retDisp
+    ? rowT('Retenção', retVsMeta>=0?badge('green','✅ Acima'):badge('yellow','⚠ Abaixo'), retValor, 'Meta orçada da competência', retVsMeta>=0?'Acima da meta':'Abaixo da meta','Programa de relacionamento')
+    : rowT('Retenção', badgeNA,'Não disponível','—','—','—'));
+  semRows.push(inadDisp
+    ? rowT('Inadimplência', (inadMetaVal!=null&&inadRealLast>inadMetaVal)?badge('red','❌ Acima da meta'):badge('yellow','⚠ Monitorar'), inadimValor+' ('+inadimMes+')', inadMetaVal!=null?((inadMetaVal*100).toFixed(1)+'% (meta)'):'—', inadTend?(inadSetaT+' '+(inadSlope>0.3?'Alta':inadSlope<-0.3?'Queda':'Estável')):'Mês isolado','Plano de cobrança')
+    : rowT('Inadimplência', badgeNA,'Não disponível','—','—','—'));
+
+  // FOCO — ações prioritárias
+  const foco = [];
+  if (inadDisp) foco.push(`<strong style="color:var(--red)">Reduzir inadimplência</strong> — ${inadimValor} em ${inadimMes}; principal alavanca sobre exclusões e receita.`);
+  if (hasDRE && resultado < 0) foco.push(`<strong style="color:var(--yellow)">Recompor o resultado</strong> — déficit de ${resultadoValor}; conter despesas e recompor receita.`);
+  else if (hasDRE && resVsOrc < 0) foco.push(`<strong style="color:var(--yellow)">Fechar o gap frente ao orçado</strong> — superávit ${resultadoValor}, ${_fmtMil(Math.abs(resVsOrc))} abaixo do orçado.`);
+  if (temMov && saldoQS < 0) foco.push(`<strong style="color:var(--blue)">Intensificar captação</strong> — saldo ${saldoValor} no período; reverter as saídas.`);
+  else if (temMov) foco.push(`<strong style="color:var(--green)">Sustentar a captação</strong> — saldo ${saldoValor} no período.`);
+  if (foco.length === 0) foco.push('Sem ações prioritárias destacáveis com os dados do período selecionado.');
+  const focoAcoes = foco.map((f,i)=>`${i+1}. ${f}`).join('<br>');
+
   let html = TEMPLATE_DIAGNOSTICO;
   html = html.split('{{PERIODO_TITULO}}').join(periodoTitulo);
-  html = html.split('{{VERSAO}}').join('v141');
+  html = html.split('{{VERSAO}}').join('v148');
   const _st = getStatusDados();
   html = html.split('{{STATUS_TEXTO}}').join(_st.texto);
   html = html.split('{{STATUS_CLASS}}').join(_st.atualizando ? 'updating' : '');
@@ -26509,7 +26616,24 @@ function gerarDiagnostico() {
   html = html.split('{{SALDO_TREND}}').join(saldoTrend);
   html = html.split('{{RETENCAO_VALOR}}').join(retValor);
   html = html.split('{{RETENCAO_META}}').join(retMeta);
-  html = html.split('{{INADIM_MES}}').join(inadimMes);
+  html = html.split('{{INADIM_MES}}').join(inadMesLabel);
+  // Status cards dinâmicos (classe/descrição/tendência)
+  html = html.split('{{TICKET_CLASS}}').join(ticketClass);
+  html = html.split('{{TICKET_DESC}}').join(ticketDescS);
+  html = html.split('{{TICKET_TRENDCLASS}}').join(ticketTrendCls);
+  html = html.split('{{TICKET_TREND}}').join(ticketTrend);
+  html = html.split('{{ACESSOS_CLASS}}').join(acClass);
+  html = html.split('{{ACESSOS_DESC}}').join(acDescS);
+  html = html.split('{{ACESSOS_TRENDCLASS}}').join(acTrendCls);
+  html = html.split('{{ACESSOS_TREND}}').join(acTrend);
+  html = html.split('{{RETENCAO_CLASS}}').join(retClass);
+  html = html.split('{{RETENCAO_DESC}}').join(retDescS);
+  html = html.split('{{RETENCAO_TRENDCLASS}}').join(retTrendClsS);
+  html = html.split('{{RETENCAO_TREND}}').join(retTrendS);
+  html = html.split('{{INADIM_CLASS}}').join(inadClass);
+  html = html.split('{{INADIM_DESC}}').join(inadDescS);
+  html = html.split('{{INADIM_TRENDCLASS}}').join(inadTrendCls);
+  html = html.split('{{INADIM_TREND}}').join(inadTrend);
   html = html.split('{{INADIM_VALOR}}').join(inadimValor);
   html = html.split('{{INADIM_META}}').join(inadimMeta);
   html = html.split('{{TICKET_MES_META}}').join(ticketMeta);
@@ -26540,6 +26664,13 @@ function gerarDiagnostico() {
   html = html.split('{{TEND_PROJ_SOCIAL_COR}}').join(projSocialCor);
   html = html.split('{{TEND_PROJ_INADIM}}').join(projInadim);
   html = html.split('{{TEND_PROJ_INADIM_COR}}').join(projInadimCor);
+  // Blocos dinâmicos do diagnóstico
+  html = html.split('{{BEM_ITEMS}}').join(bem.join(''));
+  html = html.split('{{ATENCAO_ITEMS}}').join(aten.join(''));
+  html = html.split('{{MENSAGEM_CHAVE}}').join(mensagemChave);
+  html = html.split('{{FAZER_AGORA}}').join(fazer.join('\n'));
+  html = html.split('{{SEMAFORO_ROWS}}').join(semRows.join('\n'));
+  html = html.split('{{FOCO_ACOES}}').join(focoAcoes);
 
   // Abre DENTRO do painel (overlay), sem abrir aba externa do navegador
   document.getElementById('ovFrame').srcdoc = html;
@@ -26652,8 +26783,17 @@ function renderPizza(s) {
 
   if (isRL) {
     data = s.compRL;
-    title = 'Composição da Receita Líquida';
-    subtitle = `Total do período: <strong>${fmtMil(s.rl)}</strong>`;
+    title = 'Composição da Receita Bruta';
+    // Fatias e percentuais usam a MESMA base (receita bruta = soma das rubricas positivas).
+    // Deduções e receita líquida oficial são identificadas separadamente no subtítulo.
+    const brutaTot = Object.values(s.compRL).reduce((a,v) => a + (v > 0 ? v : 0), 0);
+    const deducoes = brutaTot - s.rl;
+    // Diferença de arredondamento entre a soma das rubricas e a bruta oficial declarada (sem alterar a fonte).
+    const difArred = (s.brutaOficial != null) ? (s.brutaOficial - brutaTot) : 0;
+    const notaArred = (difArred !== 0)
+      ? ` <span style="color:var(--muted);">(bruta oficial ${fmtMil(s.brutaOficial)}; soma das rubricas difere ${fmtMil(Math.abs(difArred))} por arredondamento)</span>`
+      : '';
+    subtitle = `Receita bruta <strong>${fmtMil(brutaTot)}</strong> − deduções <strong>${fmtMil(deducoes)}</strong> = receita líquida oficial <strong>${fmtMil(s.rl)}</strong>${notaArred}`;
   } else if (isDO) {
     data = s.compDO;
     title = 'Composição das Despesas Operacionais';
@@ -26677,10 +26817,10 @@ function renderPizza(s) {
   }
 
   const slices = entries.map(([name,v],i) => ({ label: name, value: v, color: PIZZA_COLORS[i % PIZZA_COLORS.length] }));
-  // Centro do donut = TOTAL OFICIAL (igual ao card e ao subtítulo). As fatias são a composição
-  // (rubricas arredondadas); seu somatório pode diferir do oficial em poucos R$ mil.
-  const centroTotal = isRL ? s.rl : isDO ? s.do_ : total;
-  drawDonut('pizzaCanvas', slices, fmtMil(centroTotal), 'TOTAL');
+  // Centro do donut = soma das fatias exibidas (mesma base dos percentuais). Para receita isso é a
+  // receita BRUTA (rubricas positivas); a receita líquida oficial fica explícita no subtítulo.
+  const centroTotal = isDO ? s.do_ : total;
+  drawDonut('pizzaCanvas', slices, fmtMil(centroTotal), isRL ? 'BRUTA' : 'TOTAL');
 
   // Legend — 2 colunas quando há mais de 4 itens
   const legEl = document.getElementById('pizzaLegend');
