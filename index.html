@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ════════════════════════════════════════════════════════════════════════
-     SOGIPA · PAINEL DO GERENTE GERAL · v452 · 28/12/2026
+     SOGIPA · PAINEL DO GERENTE GERAL · v453 · 28/12/2026
      Fluxo de Caixa: novembro FECHADO em 30/11 (oper. +196,8 mil, liquido
      -379,6 mil, saldo 1.071,3 mil) e dezembro ABERTO na posicao 04/12
      (oper. tendencia -297,3 mil, liquido -388,1 mil, saldo 721,2 mil).
@@ -23072,7 +23072,7 @@ header {
     </div>
     <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
       <div class="live-pill" id="livePill">DADOS ATUALIZADOS</div>
-      <div style="font-size:11px; color:rgba(255,255,255,0.55); letter-spacing:1.2px; font-weight:700;">01 · v148</div>
+      <div style="font-size:11px; color:rgba(255,255,255,0.55); letter-spacing:1.2px; font-weight:700;">01 · v151</div>
     </div>
   </div>
 </header>
@@ -23083,7 +23083,7 @@ header {
   font-size:10px; font-weight:700; letter-spacing:1.5px;
   color:rgba(255,255,255,0.45); pointer-events:none;
   font-family:'Inter',sans-serif;
-">SOGIPA · PAINEL 01 · v148</div>
+">SOGIPA · PAINEL 01 · v151</div>
 
 <main>
 
@@ -23253,7 +23253,9 @@ header {
   </div>
 
   <!-- ═══════ ÍNDICES CONSTRUTIVOS (posição 30/11/2026) ═══════ -->
-  <div class="section-block">
+  <!-- OCULTA no Painel do Presidente (ajuste v150) — markup e dados preservados na íntegra para uso futuro.
+       A seção de Índices Construtivos e Obras permanece no Painel do Gerente Geral. display:none não deixa espaço vazio. -->
+  <div class="section-block" style="display:none;" data-oculto="indices-construtivos">
     <div class="section-title">Índices Construtivos</div>
     <div class="chart-subtitle" style="margin:-6px 0 12px;">Controladoria — posição de 30/11/2026. Valores de investimento não representam desembolsos de caixa, percentual físico de execução nem saldo livre.</div>
 
@@ -23871,7 +23873,7 @@ const TEMPLATE_DIAGNOSTICO = `<!DOCTYPE html>
 </div>
 
 <div class="footer">
-  SOGIPA · Dashboard Institucional · Painel 01 · v148 · Diagnóstico {{PERIODO_TITULO}} · Documento interno
+  SOGIPA · Dashboard Institucional · Painel 01 · v151 · Diagnóstico {{PERIODO_TITULO}} · Documento interno
 </div>
 
 <script>
@@ -24080,6 +24082,7 @@ const SUST = {
     8:  { F:{g:2362721.03, tk:269.35}, I:{g:297783.76, tk:418.24}, G:{g:77498.60, tk:82.01}, N:{g:366345.35, tk:117.46}, tkReal:240.52, meta:236, doReal:3986.43, rlReal:3400.98, doOrc:3751.39, rlOrc:3344.24 },  // ticket Ago/2026 importado (planilha corrigida); Julho segue pendente (duplicado de Maio)
     9:  { F:{g:2007389.97, tk:220.79}, I:{g:289061.42, tk:391.15}, G:{g:64596.50, tk:68.28}, N:{g:349567.74, tk:111.29}, tkReal:204.17, meta:null, doReal:3539, rlReal:3339, doOrc:3525, rlOrc:3499 },  // ticket Set/2026 — CPE OUT26 'Ticket médio' cols 82-85 (SUBTOTAL F+I+G+N = 204,17); meta NÃO consta na CPE → null (sem atingimento)
     10: { F:{g:2057464.00, tk:221.88}, I:{g:287181.00, tk:386.52}, G:{g:61735.00, tk:65.61}, N:{g:336012.00, tk:107.42}, tkReal:204.09, meta:null, doReal:3608, rlReal:3810, doOrc:3513, rlOrc:3888 },  // ticket Out/2026 — CPE OUT26 cols 86-89 (SUBTOTAL = 204,09); meta NÃO consta na CPE → null
+    11: { F:{g:2057464.00, tk:221.88}, I:{g:287181.00, tk:386.52}, G:{g:61735.00, tk:65.61}, N:{g:336012.00, tk:107.42}, tkReal:204.09, meta:260.02, doReal:3349, rlReal:4042, doOrc:3216, rlOrc:3764 },  // ticket Nov/2026 — CPE NOV26 (SUBTOTAL F+I+G+N = 204,09; meta 260,02 → atingimento 78,5%). OBS: colunas de Nov coincidem com Out na fonte (extração literal autorizada). N já inclui convênios R$198 (sem dupla contagem)
   }
 };
 
@@ -24310,7 +24313,8 @@ const ISENTOS = {
     7: { total: 487 },                        // Jul/26: 3.524 + 487 = 4.011 (sem detalhe de Conv. Especial)
     8: { total: 489, convidadoEspecial: 90 },  // Ago/26: 489 inclui 90 Conv.Esp. → card usa 399 → 3.573 + 399 = 3.972
     9: { total: 401 },                         // Set/26: 401 (Laureados 87 + Remido 7 + Veterano 307) — NÃO há Conv.Esp. na fonte → card usa 401 → 3.719 + 401 = 4.120
-    10: { total: 487, convidadoEspecial: 91 }   // Out/26: 487 (Conv.Esp. 91 + Laureados 86 + Remidos 7 + Veteranos 303) → card exclui Conv.Esp. → 396 → 3.796 + 396 = 4.192
+    10: { total: 487, convidadoEspecial: 91 },  // Out/26: 487 (Conv.Esp. 91 + Laureados 86 + Remidos 7 + Veteranos 303) → card exclui Conv.Esp. → 396 → 3.796 + 396 = 4.192
+    11: { total: 487, convidadoEspecial: 91 }   // Nov/26: 487 (Conv.Esp. 91 + Laureados 86 + Remidos 7 + Veteranos 303) → válido 396 → 3.984 + 396 = 4.380
   }
 };
 
@@ -24355,6 +24359,7 @@ const FREQ = {
     8:  { F:{q:8772,t:2877,d:5895}, I:{q:712,t:705,d:7},   G:{q:945,t:489,d:456},   U:{q:2476,t:2386,d:90}, C:{q:643,t:641,d:2} },  // Ago/26: total 13.548 (CPE conciliado)
     9:  { F:{q:9092,t:2984,d:6108}, I:{q:739,t:737,d:2},   G:{q:946,t:492,d:454},   U:{q:2498,t:2410,d:88}, C:{q:643,t:641,d:2} },  // Set/26: total 13.918 (CPE conciliado)
     10: { F:{q:9273,t:3057,d:6216}, I:{q:743,t:739,d:4},   G:{q:941,t:487,d:454},   U:{q:2479,t:2390,d:89}, C:{q:649,t:647,d:2} },  // Out/26: total 14.085 (CPE conciliado). Jul/26 sem base disponível — ausente (≠ zero)
+    11: { F:{q:9273,t:3057,d:6216}, I:{q:743,t:739,d:4},   G:{q:941,t:487,d:454},   U:{q:2479,t:2390,d:89}, C:{q:649,t:647,d:2} },  // Nov/26: total 14.085 (CPE NOV26). OBS: colunas de Nov coincidem com Out na fonte (extração literal autorizada)
   }
 };
 const FREQ_CAT_NAMES  = { F:'Familiar', I:'Individual', G:'Vitalício', U:'Usuário Não Sócio', C:'Convênios' };
@@ -24534,6 +24539,7 @@ const RETENCAO = {
     8:{retReal:0.764828, retOrc:0.802624, retAnt:0.7555},
     9:{retReal:0.753642, retOrc:0.792738, retAnt:0.7427},
     10:{retReal:0.733091, retOrc:0.785037, retAnt:0.7330},
+    11:{retReal:0.721124, retOrc:0.775932, retAnt:0.7248},  // Nov/26 (CPE NOV26): base 3.844, saídas acum. 1.072 → (3844-1072)/3844 = 72,1%; orç 77,6%; Nov/25 72,48%
   }
 };
 
@@ -26593,7 +26599,7 @@ function gerarDiagnostico() {
 
   let html = TEMPLATE_DIAGNOSTICO;
   html = html.split('{{PERIODO_TITULO}}').join(periodoTitulo);
-  html = html.split('{{VERSAO}}').join('v148');
+  html = html.split('{{VERSAO}}').join('v151');
   const _st = getStatusDados();
   html = html.split('{{STATUS_TEXTO}}').join(_st.texto);
   html = html.split('{{STATUS_CLASS}}').join(_st.atualizando ? 'updating' : '');
@@ -26879,9 +26885,10 @@ setCurrentDate();
 // (fechamento dos números antes da reunião de fim de mês) → amarelo "EM ATUALIZAÇÃO".
 // A partir do dia 25 os dados estão consolidados → verde "ATUALIZADOS".
 function getStatusDados() {
-  // TEMPORÁRIO: forçado em "EM ATUALIZAÇÃO" enquanto os dados estão sendo atualizados.
-  // Para restaurar a regra automática por data, reative o bloco abaixo e remova este return.
-  return { texto: 'DADOS EM ATUALIZAÇÃO', atualizando: true };
+  // Status atual: dados de novembro homologados → "DADOS ATUALIZADOS" (sinal verde pulsante).
+  // Para futuras atualizações, trocar o return abaixo por { texto: 'DADOS EM ATUALIZAÇÃO', atualizando: true }
+  // ou reativar a regra automática por data (bloco comentado).
+  return { texto: 'DADOS ATUALIZADOS', atualizando: false };
   // const dia = new Date().getDate();
   // return dia <= 24
   //   ? { texto: 'DADOS EM ATUALIZAÇÃO', atualizando: true }
